@@ -1,0 +1,377 @@
+﻿/* 姓名：杨紫涵 | 学号：24001010129 | 微博模仿 - 暗色主题样式 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --yz_page: #101012;
+  --yz_panel: #19191c;
+  --yz_panel_r: #202024;
+  --yz_panel_h: #28282d;
+  --yz_line: #29292e;
+  --yz_text: #dedee2;
+  --yz_muted: #89898f;
+  --yz_subtle: #606067;
+  --yz_hot: #ff8200;
+  --yz_hot_s: rgba(255, 130, 0, 0.12);
+  --yz_blue: #6ea9ff;
+  --yz_green: #5bb85b;
+  --yz_red: #ff5a5f;
+  --yz_radius: 10px;
+  --yz_shell: 1220px;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--yz_page);
+  color: var(--yz_text);
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration: none; transition: color 0.15s; }
+a:hover { color: var(--yz_hot); }
+
+.yz_shell {
+  max-width: var(--yz_shell);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ========== 顶部导航 ========== */
+.yz_topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(16,16,18,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--yz_line);
+  height: 52px; display: flex; align-items: center;
+}
+.yz_topbar_inner {
+  width: 100%; display: flex; align-items: center; gap: 24px;
+}
+.yz_logo {
+  color: var(--yz_hot);
+  display: flex; align-items: center; gap: 6px;
+}
+.yz_logo .iconfont { font-size: 26px; }
+.yz_topnav { display: flex; gap: 22px; flex: 1; }
+.yz_topnav a { font-size: 14px; color: var(--yz_muted); }
+.yz_topnav a.yz_active { color: var(--yz_text); font-weight: 600; }
+.yz_topnav a:hover { color: var(--yz_hot); }
+
+.yz_topsearch {
+  position: relative; width: 280px;
+}
+.yz_topsearch input {
+  width: 100%; height: 34px; border-radius: 17px;
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  color: var(--yz_text); padding: 0 16px 0 36px; font-size: 13px;
+  outline: none; transition: border-color 0.2s;
+}
+.yz_topsearch input:focus { border-color: var(--yz_hot); }
+.yz_topsearch::before {
+  content: "🔍"; position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%); font-size: 13px; opacity: 0.6;
+}
+.yz_top_actions { display: flex; gap: 16px; align-items: center; }
+.yz_top_actions button {
+  background: var(--yz_hot); color: #fff; border: none;
+  padding: 8px 18px; border-radius: 16px; font-size: 13px;
+  cursor: pointer; transition: transform 0.15s;
+}
+.yz_top_actions button:hover { transform: scale(1.05); }
+.yz_avatar_small {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--yz_hot), var(--yz_blue));
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+
+/* ========== 三栏布局 ========== */
+.yz_main {
+  display: grid;
+  grid-template-columns: 200px 1fr 300px;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+/* ========== 左侧导航 ========== */
+.yz_leftnav { position: sticky; top: 72px; align-self: start; }
+.yz_leftnav ul { list-style: none; }
+.yz_leftnav li a {
+  display: block; padding: 10px 14px; border-radius: var(--yz_radius);
+  color: var(--yz_muted); font-size: 14px; margin-bottom: 2px;
+  transition: all 0.15s;
+}
+.yz_leftnav li a:hover { background: var(--yz_panel); color: var(--yz_text); }
+.yz_leftnav li a.yz_active { background: var(--yz_hot_s); color: var(--yz_hot); font-weight: 600; }
+.yz_leftnav li a .iconfont { margin-right: 10px; font-size: 18px; }
+
+/* ========== 主内容 ========== */
+.yz_content { min-width: 0; }
+.yz_panel {
+  background: var(--yz_panel); border-radius: var(--yz_radius);
+  border: 1px solid var(--yz_line); padding: 16px; margin-bottom: 16px;
+}
+.yz_panel_title {
+  font-size: 15px; font-weight: 700; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.yz_panel_title::before {
+  content: ""; width: 3px; height: 16px; background: var(--yz_hot); border-radius: 2px;
+}
+
+/* ========== 微博卡片 ========== */
+.yz_post {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: var(--yz_radius); padding: 16px; margin-bottom: 12px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.yz_post:hover { border-color: var(--yz_hot); transform: translateY(-1px); }
+.yz_post_pinned { border-left: 3px solid var(--yz_hot); }
+.yz_post_head { display: flex; gap: 12px; margin-bottom: 10px; }
+.yz_post_avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; font-size: 16px;
+}
+.yz_post_meta { flex: 1; min-width: 0; }
+.yz_post_name { font-weight: 600; font-size: 15px; color: var(--yz_text); }
+.yz_post_name:hover { color: var(--yz_hot); }
+.yz_post_sub { font-size: 12px; color: var(--yz_subtle); margin-top: 2px; }
+.yz_post_content { font-size: 15px; line-height: 1.75; color: var(--yz_text); word-break: break-word; }
+.yz_post_content.yz_collapsed {
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+  overflow: hidden; cursor: pointer;
+}
+.yz_post_footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--yz_line);
+}
+.yz_post_action {
+  display: flex; gap: 20px;
+}
+.yz_post_action span {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--yz_subtle); font-size: 13px; cursor: pointer;
+  transition: color 0.15s;
+}
+.yz_post_action span:hover { color: var(--yz_hot); }
+.yz_liked { color: var(--yz_hot) !important; }
+.yz_like_anim { animation: yz_heart 0.4s ease; }
+@keyframes yz_heart {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ========== 右侧边栏 ========== */
+.yz_sidebar { position: sticky; top: 72px; align-self: start; }
+.yz_hot_item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--yz_line); cursor: pointer;
+  transition: padding-left 0.15s;
+}
+.yz_hot_item:hover { padding-left: 4px; }
+.yz_hot_item:last-child { border-bottom: none; }
+.yz_hot_rank {
+  width: 22px; font-weight: 700; font-size: 15px; text-align: center; flex-shrink: 0;
+}
+.yz_hot_rank.top1 { color: #ff4d4f; }
+.yz_hot_rank.top2 { color: #ff7a45; }
+.yz_hot_rank.top3 { color: #ffa940; }
+.yz_hot_rank.top4, .yz_hot_rank.top5 { color: var(--yz_hot); }
+.yz_hot_info { flex: 1; min-width: 0; }
+.yz_hot_title { font-size: 14px; color: var(--yz_text); }
+.yz_hot_title:hover { color: var(--yz_hot); }
+.yz_hot_value { font-size: 11px; color: var(--yz_subtle); margin-top: 2px; }
+
+/* ========== 加载骨架 ========== */
+.yz_skeleton {
+  background: linear-gradient(90deg, var(--yz_panel) 25%, var(--yz_panel_h) 50%, var(--yz_panel) 75%);
+  background-size: 200% 100%;
+  animation: yz_skew 1.5s infinite; border-radius: 6px;
+}
+@keyframes yz_skew {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========== Tab 切换 ========== */
+.yz_tabs {
+  display: flex; gap: 4px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--yz_line); padding-bottom: 0;
+}
+.yz_tab {
+  padding: 10px 16px; cursor: pointer; font-size: 14px; color: var(--yz_muted);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s;
+}
+.yz_tab:hover { color: var(--yz_text); }
+.yz_tab.yz_tab_active { color: var(--yz_text); font-weight: 600; border-bottom-color: var(--yz_hot); }
+
+/* ========== 模态框 ========== */
+.yz_modal_mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200;
+  display: none; align-items: center; justify-content: center;
+}
+.yz_modal_mask.yz_show { display: flex; animation: yz_fadeIn 0.2s; }
+@keyframes yz_fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.yz_modal {
+  background: var(--yz_panel_r); border-radius: 12px; padding: 24px;
+  width: 560px; max-width: 95vw; border: 1px solid var(--yz_line);
+  animation: yz_slideIn 0.25s;
+}
+@keyframes yz_slideIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.yz_modal h3 { margin-bottom: 16px; font-size: 16px; }
+.yz_modal textarea {
+  width: 100%; min-height: 120px; background: var(--yz_page);
+  border: 1px solid var(--yz_line); border-radius: 8px; padding: 12px;
+  color: var(--yz_text); font-size: 14px; resize: vertical; outline: none;
+}
+.yz_modal textarea:focus { border-color: var(--yz_hot); }
+.yz_modal_actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.yz_modal button {
+  padding: 8px 20px; border-radius: 16px; border: none; font-size: 13px; cursor: pointer;
+}
+.yz_btn_primary { background: var(--yz_hot); color: #fff; }
+.yz_btn_primary:hover { opacity: 0.9; }
+.yz_btn_ghost { background: transparent; color: var(--yz_muted); border: 1px solid var(--yz_line) !important; }
+
+/* ========== 评论区 ========== */
+.yz_comment {
+  padding: 12px 0; border-bottom: 1px solid var(--yz_line);
+  display: flex; gap: 10px;
+}
+.yz_comment:last-child { border-bottom: none; }
+.yz_comment_avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--yz_panel_h); color: var(--yz_muted); font-weight: 700; font-size: 13px;
+}
+.yz_comment_body { flex: 1; min-width: 0; }
+.yz_comment_name { font-weight: 600; font-size: 13px; color: var(--yz_blue); }
+.yz_comment_text { font-size: 14px; color: var(--yz_text); margin: 4px 0; }
+.yz_comment_time { font-size: 11px; color: var(--yz_subtle); }
+
+/* ========== 新闻/文章列表 ========== */
+.yz_list_item {
+  display: flex; gap: 14px; padding: 16px;
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: var(--yz_radius); margin-bottom: 12px;
+  transition: border-color 0.2s; cursor: pointer;
+}
+.yz_list_item:hover { border-color: var(--yz_hot); }
+.yz_list_body { flex: 1; min-width: 0; }
+.yz_list_title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.yz_list_title:hover { color: var(--yz_hot); }
+.yz_list_summary { font-size: 13px; color: var(--yz_muted); line-height: 1.6; }
+.yz_list_meta {
+  display: flex; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--yz_subtle);
+}
+.yz_list_tag {
+  display: inline-block; padding: 2px 8px; border-radius: 3px;
+  background: var(--yz_hot_s); color: var(--yz_hot); font-size: 11px;
+}
+
+/* ========== 详情页 ========== */
+.yz_detail_title { font-size: 22px; font-weight: 700; margin-bottom: 14px; line-height: 1.4; }
+.yz_detail_meta {
+  display: flex; gap: 16px; color: var(--yz_subtle); font-size: 13px; margin-bottom: 20px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--yz_line);
+}
+.yz_detail_content { font-size: 15px; line-height: 2; color: var(--yz_text); }
+.yz_detail_content p { margin-bottom: 14px; }
+
+/* ========== 分页 ========== */
+.yz_pager {
+  display: flex; justify-content: center; gap: 6px; margin-top: 20px;
+}
+.yz_pager button {
+  min-width: 36px; height: 36px; border-radius: 6px;
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  color: var(--yz_muted); cursor: pointer; font-size: 13px;
+}
+.yz_pager button:hover { color: var(--yz_text); border-color: var(--yz_hot); }
+.yz_pager button.yz_active { background: var(--yz_hot); border-color: var(--yz_hot); color: #fff; }
+.yz_pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ========== 回到顶部 ========== */
+.yz_back_top {
+  position: fixed; bottom: 40px; right: 40px; width: 46px; height: 46px;
+  border-radius: 50%; background: var(--yz_hot); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s; z-index: 150; font-size: 18px;
+  box-shadow: 0 4px 12px rgba(255,130,0,0.4);
+}
+.yz_back_top.yz_show { opacity: 1; pointer-events: auto; }
+.yz_back_top:hover { transform: translateY(-3px); }
+
+/* ========== 底部 ========== */
+.yz_footer {
+  margin-top: 40px; padding: 30px 0; text-align: center;
+  border-top: 1px solid var(--yz_line); color: var(--yz_subtle); font-size: 12px;
+}
+
+/* ========== 后台管理 ========== */
+.yz_admin_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.yz_admin_table th, .yz_admin_table td {
+  padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--yz_line);
+}
+.yz_admin_table th { color: var(--yz_muted); font-weight: 600; }
+.yz_admin_table tr:hover td { background: var(--yz_panel_h); }
+.yz_admin_stat {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;
+}
+.yz_admin_stat .yz_stat_card {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: var(--yz_radius); padding: 18px;
+}
+.yz_admin_stat .yz_stat_num { font-size: 28px; font-weight: 700; color: var(--yz_hot); }
+.yz_admin_stat .yz_stat_label { font-size: 12px; color: var(--yz_muted); margin-top: 4px; }
+
+/* ========== 个人页 ========== */
+.yz_profile_header {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: var(--yz_radius); padding: 30px; margin-bottom: 20px;
+  display: flex; gap: 24px; align-items: center;
+}
+.yz_profile_avatar {
+  width: 90px; height: 90px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--yz_hot), var(--yz_blue));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 32px; font-weight: 700;
+}
+.yz_profile_info h2 { font-size: 20px; margin-bottom: 6px; }
+.yz_profile_info p { color: var(--yz_muted); font-size: 13px; margin-bottom: 10px; }
+.yz_profile_stats { display: flex; gap: 20px; font-size: 13px; color: var(--yz_subtle); }
+.yz_profile_stats span strong { color: var(--yz_text); margin-right: 4px; }
+
+/* ========== 空状态 ========== */
+
+  /* iconfont 图标基础样式 */
+  .iconfont { font-size: 14px; vertical-align: middle; }
+  .yz_panel_title .iconfont { margin-right: 6px; font-size: 16px; }
+  .yz_post_action .iconfont { font-size: 15px; }
+  .yz_like_icon .iconfont { font-size: 15px; }
+  .yz_empty_icon .iconfont { font-size: 48px; margin-bottom: 10px; opacity: 0.5; }
+  .yz_empty {
+    text-align: center; padding: 40px 20px; color: var(--yz_subtle);
+}
+.yz_empty .yz_empty_icon { font-size: 48px; margin-bottom: 10px; opacity: 0.5; }
+
+/* ========== 工具 ========== */
+.yz_text_truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yz_hide { display: none !important; }
+.yz_btn_link {
+  background: none; border: none; color: var(--yz_blue); cursor: pointer; font-size: 13px;
+  padding: 0;
+}
+.yz_btn_link:hover { text-decoration: underline; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 960px) {
+  .yz_main { grid-template-columns: 1fr; }
+  .yz_leftnav { display: none; }
+  .yz_sidebar { display: none; }
+  .yz_admin_stat { grid-template-columns: repeat(2, 1fr); }
+}

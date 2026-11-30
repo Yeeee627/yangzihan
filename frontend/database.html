@@ -1,0 +1,122 @@
+﻿<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-11-23 | 大模型：Claude -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库测试 · 杨紫涵微博模仿</title>
+  <link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+  <style>
+    body { background: linear-gradient(135deg, #0c1445 0%, #1a2a6c 50%, #2d4a9e 100%); }
+    .yangzihan-db-wrap {
+      max-width: 520px; margin: 60px auto; padding: 0 24px;
+    }
+    .yangzihan-db-box {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    .yangzihan-db-box h2 { font-size: 22px; color: #0c1445; margin-bottom: 6px; text-align: center; }
+    .yangzihan-db-box .yangzihan-sub { color: #888; font-size: 13px; margin-bottom: 26px; text-align: center; }
+    .yangzihan-db-box label { display: block; font-size: 14px; color: #444; margin-bottom: 4px; margin-top: 14px; }
+    .yangzihan-db-box input {
+      width: 100%; padding: 10px 14px;
+      border: 1px solid #d0d6e0;
+      border-radius: 8px; font-size: 14px; outline: none;
+      transition: border-color .2s;
+    }
+    .yangzihan-db-box input:focus { border-color: #1a2a6c; }
+    .yangzihan-btn {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #1a2a6c, #2d4a9e);
+      color: #fff; border: none; border-radius: 8px;
+      font-size: 15px; cursor: pointer; margin-top: 22px;
+      transition: opacity .2s;
+    }
+    .yangzihan-btn:hover { opacity: 0.9; }
+    .yangzihan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .yangzihan-result {
+      margin-top: 16px; padding: 14px; border-radius: 8px;
+      font-size: 13px; white-space: pre-wrap;
+      background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f;
+      display: none;
+    }
+    .yangzihan-result.error { background: #fff2f0; color: #cf1322; border-color: #ffccc7; }
+    .yangzihan-back {
+      display: block; text-align: center; margin-top: 18px;
+      color: #fff; text-decoration: none; font-size: 13px; opacity: 0.85;
+    }
+    .yangzihan-back:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="yangzihan-db-wrap">
+    <div class="yangzihan-db-box">
+      <h2>🗄️ MySQL 数据库连接测试</h2>
+      <p class="yangzihan-sub">填写数据库凭据，点击测试连接</p>
+
+      <label>用户名</label>
+      <input type="text" id="yangzihanUser" value="root">
+
+      <label>密码</label>
+      <input type="password" id="yangzihanPass" value="root">
+
+      <label>主机地址</label>
+      <input type="text" id="yangzihanHost" value="localhost">
+
+      <label>数据库名（可选）</label>
+      <input type="text" id="yangzihanDbName" placeholder="留空则只测试服务器连接">
+
+      <button class="yangzihan-btn" id="yangzihanTestBtn">🔌 测试连接</button>
+      <div class="yangzihan-result" id="yangzihanResult"></div>
+    </div>
+    <a class="yangzihan-back" href="index.html">← 返回项目首页</a>
+  </div>
+
+  <script src="js/yangzihan_api.js"></script>
+  <script>
+    // 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-11-23 | 大模型：Claude
+    var btn = document.getElementById('yangzihanTestBtn');
+    var result = document.getElementById('yangzihanResult');
+
+    btn.addEventListener('click', async function () {
+      btn.disabled = true;
+      btn.textContent = '⏳ 连接中...';
+      result.style.display = 'none';
+      result.className = 'yangzihan-result';
+
+      var body = {
+        username: document.getElementById('yangzihanUser').value.trim(),
+        password: document.getElementById('yangzihanPass').value,
+        host: document.getElementById('yangzihanHost').value.trim(),
+        dbName: document.getElementById('yangzihanDbName').value.trim()
+      };
+
+      try {
+        var res = await fetch('/api/db/test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        var data = await res.json();
+        console.log('[DB Test]', data);
+
+        result.style.display = 'block';
+        result.textContent = '✅ ' + data.msg;
+        if (data.data) result.textContent += '\n' + JSON.stringify(data.data, null, 2);
+        if (data.code !== 0) result.classList.add('error');
+      } catch (e) {
+        result.style.display = 'block';
+        result.classList.add('error');
+        result.textContent = '❌ 网络错误：' + e.message + '\n（请确认后端已启动）';
+        console.error('[DB Test Error]', e);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔌 测试连接';
+      }
+    });
+  </script>
+</body>
+</html>

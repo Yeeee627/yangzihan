@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<head>
+<meta charset="UTF-8">
+<title>图文详情 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="article.html" class="yz_active">图文</a>
+      <a href="profile.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索...">
+    </div>
+    <div class="yz_top_actions">
+      <a href="profile.html" class="yz_avatar_small">杨</a>
+    </div>
+  </div>
+</header>
+
+<div class="yz_shell yz_main" style="grid-template-columns: 1fr 300px;">
+  <main class="yz_content">
+    <div class="yz_panel" id="yz_art_panel">
+      <div class="yz_skeleton" style="height:40px;margin-bottom:10px"></div>
+      <div class="yz_skeleton" style="height:20px;margin-bottom:20px"></div>
+      <div class="yz_skeleton" style="height:300px"></div>
+    </div>
+  </main>
+  <aside class="yz_sidebar">
+    <div class="yz_panel">
+      <div class="yz_panel_title">相关图文</div>
+      <div id="yz_related_articles"></div>
+    </div>
+    <div class="yz_panel">
+      <div class="yz_panel_title">热门微博</div>
+      <div id="yz_related_posts"></div>
+    </div>
+  </aside>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 图文详情页脚本 */
+var artId = yz_getQuery('id');
+
+async function loadArtDetail() {
+  if (!artId) { document.getElementById('yz_art_panel').innerHTML = '<div class="yz_empty">缺少图文 ID</div>'; return; }
+  try {
+    var a = await yz_api_get('/api/article/' + artId);
+    document.title = a.title + ' - 微博';
+    var paragraphs = (a.content || '').split(/\n+/).filter(function (s) { return s.trim().length > 0; });
+    var contentHtml = paragraphs.map(function (p) { return '<p>' + yz_escape(p.trim()) + '</p>'; }).join('');
+    document.getElementById('yz_art_panel').innerHTML =
+      '<h1 class="yz_detail_title">' + yz_escape(a.title) + '</h1>' +
+      '<div class="yz_detail_meta">' +
+        (a.category ? '<span class="yz_list_tag">' + yz_escape(a.category) + '</span>' : '') +
+        '<span>' + yz_escape(a.author || '佚名') + '</span>' +
+        '<span>' + yz_timeAgo(a.created_at) + '</span>' +
+        '<span>' + yz_num(a.views || 0) + ' 阅读</span>' +
+      '</div>' +
+      '<div class="yz_detail_content">' + contentHtml + '</div>';
+  } catch (err) {
+    document.getElementById('yz_art_panel').innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+
+async function loadSideArt() {
+  try {
+    var [articles, posts] = await Promise.all([
+      yz_api_get('/api/article?size=5'),
+      yz_api_get('/api/post?size=5')
+    ]);
+    document.getElementById('yz_related_articles').innerHTML = (articles.list || []).filter(function (a) { return String(a.id) !== String(artId); }).slice(0, 5).map(function (a) {
+      return '<a class="yz_hot_item" href="article_detail.html?id=' + a.id + '"><div class="yz_hot_info"><div class="yz_hot_title">' + yz_escape(a.title) + '</div></div></a>';
+    }).join('');
+    document.getElementById('yz_related_posts').innerHTML = (posts.list || []).slice(0, 5).map(function (p) {
+      return '<div class="yz_hot_item"><div class="yz_hot_info"><div class="yz_hot_title">' + yz_escape(p.content || '').substring(0, 50) + '</div><div class="yz_hot_value">' + yz_escape(p.nickname || p.username || '') + '</div></div></div>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+loadArtDetail();
+loadSideArt();
+</script>
+</body>
+</html>

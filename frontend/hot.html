@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<head>
+<meta charset="UTF-8">
+<title>热搜榜 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html" class="yz_active">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="article.html">图文</a>
+      <a href="profile.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索...">
+    </div>
+    <div class="yz_top_actions">
+      <a href="profile.html" class="yz_avatar_small">杨</a>
+    </div>
+  </div>
+</header>
+
+<div class="yz_shell yz_main">
+  <aside class="yz_leftnav">
+    <ul>
+      <li><a href="index.html"><i class="iconfont icon-shouyechangguishouye"></i>首页</a></li>
+      <li><a href="hot.html" class="yz_active"><i class="iconfont icon-remen"></i>热搜榜</a></li>
+      <li><a href="news.html"><i class="iconfont icon-diqiu"></i>新闻中心</a></li>
+      <li><a href="article.html"><i class="iconfont icon-shenghuo"></i>图文明录</a></li>
+      <li><a href="profile.html"><i class="iconfont icon-wode"></i>个人中心</a></li>
+      <li><a href="admin.html"><i class="iconfont icon-a-088_wenyu"></i>后台管理</a></li>
+    </ul>
+  </aside>
+
+  <main class="yz_content">
+    <div class="yz_panel">
+      <div class="yz_panel_title"><i class="iconfont icon-remen"></i> 微博热搜榜</div>
+      <div class="yz_tabs" id="yz_hot_tabs">
+        <div class="yz_tab yz_tab_active" data-cat="all">全部</div>
+        <div class="yz_tab" data-cat="娱乐">娱乐</div>
+        <div class="yz_tab" data-cat="科技">科技</div>
+        <div class="yz_tab" data-cat="社会">社会</div>
+        <div class="yz_tab" data-cat="体育">体育</div>
+      </div>
+      <div id="yz_hot_container"></div>
+    </div>
+  </main>
+
+  <aside class="yz_sidebar">
+    <div class="yz_panel">
+      <div class="yz_panel_title">新闻速递</div>
+      <div id="yz_side_news2"></div>
+    </div>
+  </aside>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 热搜页脚本 */
+async function loadHot(category) {
+  var el = document.getElementById('yz_hot_container');
+  el.innerHTML = '<div class="yz_skeleton" style="height:60px;margin-bottom:10px"></div>'.repeat(10);
+  try {
+    var cat = category && category !== 'all' ? category : '';
+    var url = '/api/hot' + (cat ? '?category=' + encodeURIComponent(cat) : '');
+    var data = await yz_api_get(url);
+    var items = data.list || [];
+    if (items.length === 0) {
+      el.innerHTML = '<div class="yz_empty">该分类暂无热搜</div>';
+    } else {
+      el.innerHTML = items.map(function (h) {
+        var rankCls = h.rank_num <= 5 ? 'top' + h.rank_num : '';
+        var tag = h.category ? '<span class="yz_list_tag">' + yz_escape(h.category) + '</span>' : '';
+        return '<div class="yz_hot_item">' +
+          '<div class="yz_hot_rank ' + rankCls + '">' + h.rank_num + '</div>' +
+          '<div class="yz_hot_info">' +
+            '<div class="yz_hot_title" style="font-size:15px;font-weight:600">' + yz_escape(h.title) + ' ' + tag + '</div>' +
+            '<div class="yz_hot_value"><i class="iconfont icon-remen"></i> ' + yz_num(h.hot_value) + ' 热度</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+  } catch (err) {
+    el.innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+
+async function loadSideNews2() {
+  try {
+    var data = await yz_api_get('/api/news?size=5');
+    document.getElementById('yz_side_news2').innerHTML = (data.list || []).map(function (n) {
+      return '<a class="yz_hot_item" href="news_detail.html?id=' + n.id + '">' +
+        '<div class="yz_hot_info"><div class="yz_hot_title">' + yz_escape(n.title) + '</div></div>' +
+      '</a>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+document.getElementById('yz_hot_tabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.yz_tab');
+  if (!tab) return;
+  document.querySelectorAll('#yz_hot_tabs .yz_tab').forEach(function (t) { t.classList.remove('yz_tab_active'); });
+  tab.classList.add('yz_tab_active');
+  loadHot(tab.getAttribute('data-cat'));
+});
+
+loadHot('all');
+loadSideNews2();
+</script>
+</body>
+</html>

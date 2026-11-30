@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<head>
+<meta charset="UTF-8">
+<title>微博 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html" class="yz_active">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="article.html">图文</a>
+      <a href="profile.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索微博、用户...">
+    </div>
+    <div class="yz_top_actions">
+      <button id="yz_publish_btn">发布</button>
+      <a href="profile.html" class="yz_avatar_small">杨</a>
+    </div>
+  </div>
+</header>
+
+<div class="yz_shell yz_main">
+
+  <aside class="yz_leftnav">
+    <ul>
+      <li><a href="index.html" class="yz_active"><i class="iconfont icon-shouyechangguishouye"></i>首页</a></li>
+      <li><a href="hot.html"><i class="iconfont icon-remen"></i>热搜榜</a></li>
+      <li><a href="news.html"><i class="iconfont icon-diqiu"></i>新闻中心</a></li>
+      <li><a href="article.html"><i class="iconfont icon-shenghuo"></i>图文明录</a></li>
+      <li><a href="profile.html"><i class="iconfont icon-wode"></i>个人中心</a></li>
+      <li><a href="admin.html"><i class="iconfont icon-a-088_wenyu"></i>后台管理</a></li>
+    </ul>
+  </aside>
+
+  <main class="yz_content">
+    <div class="yz_panel">
+      <div class="yz_tabs">
+        <div class="yz_tab yz_tab_active" data-target="tab_follow">关注</div>
+        <div class="yz_tab" data-target="tab_recommend">推荐</div>
+        <div class="yz_tab" data-target="tab_hot">热门</div>
+      </div>
+
+      <div data-tab-pane="tab_follow">
+        <div id="yz_post_list"></div>
+        <div class="yz_pager" id="yz_pager"></div>
+      </div>
+      <div data-tab-pane="tab_recommend" class="yz_hide">
+        <div id="yz_post_list2"></div>
+      </div>
+      <div data-tab-pane="tab_hot" class="yz_hide">
+        <div id="yz_hot_list_pane"></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="yz_sidebar">
+    <div class="yz_panel">
+      <div class="yz_panel_title">热搜榜</div>
+      <div id="yz_side_hot"></div>
+      <div style="text-align:center;margin-top:10px">
+        <a href="hot.html" style="color:#ff8200;font-size:12px">查看完整热搜 →</a>
+      </div>
+    </div>
+    <div class="yz_panel">
+      <div class="yz_panel_title">新闻速递</div>
+      <div id="yz_side_news"></div>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业 &nbsp;|&nbsp; 数据由本地 Express + MySQL 接口提供
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 首页脚本 */
+var YZ_PAGE = 1;
+var YZ_PAGE_SIZE = 5;
+
+function renderPost(post) {
+  var pinnedCls = post.is_pinned ? ' yz_post_pinned' : '';
+  var avatarColor = yz_avatarColor(post.nickname || post.username || 'U');
+  var initial = (post.nickname || post.username || 'U').charAt(0);
+  var likes = post.likes || 0;
+  return '<div class="yz_post' + pinnedCls + '" data-id="' + post.id + '">' +
+    '<div class="yz_post_head">' +
+      '<div class="yz_post_avatar" style="background:' + avatarColor + '">' + yz_escape(initial) + '</div>' +
+      '<div class="yz_post_meta">' +
+        '<a href="profile.html?uid=' + post.user_id + '" class="yz_post_name">' + yz_escape(post.nickname || post.username || '匿名用户') + '</a>' +
+        '<div class="yz_post_sub">' + yz_timeAgo(post.created_at) + ' · 来自微博网页版 · ' + yz_num(post.views || 0) + ' 浏览</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="yz_post_content yz_collapsed">' + yz_escape(post.content) + '</div>' +
+    '<div class="yz_post_footer">' +
+      '<div class="yz_post_action">' +
+        '<span data-like="' + post.id + '">' +
+          '<span class="yz_like_icon"><i class="iconfont icon-remen"></i></span>' +
+          '<span class="yz_like_num">' + yz_num(likes) + '</span>' +
+        '</span>' +
+        '<span><i class="iconfont icon-xiaoxi"></i> ' + yz_num(post.comments_count || 0) + '</span>' +
+        '<span><i class="iconfont icon-diqiu"></i> ' + yz_num(post.reposts || 0) + '</span>' +
+      '</div>' +
+      '<a href="javascript:void(0)" onclick="yzGoPostDetail(' + post.id + ')" style="color:#6ea9ff;font-size:12px">查看详情</a>' +
+    '</div>' +
+  '</div>';
+}
+
+function yzGoPostDetail(id) {
+  alert('查看微博详情 #' + id + '（详情页预留）');
+}
+
+function renderPager(total, page, size, onPage) {
+  var pages = Math.max(1, Math.ceil(total / size));
+  var html = '';
+  html += '<button ' + (page <= 1 ? 'disabled' : '') + ' data-p="' + (page - 1) + '">‹</button>';
+  for (var i = 1; i <= pages; i++) {
+    html += '<button class="' + (i === page ? 'yz_active' : '') + '" data-p="' + i + '">' + i + '</button>';
+  }
+  html += '<button ' + (page >= pages ? 'disabled' : '') + ' data-p="' + (page + 1) + '">›</button>';
+  var el = document.getElementById('yz_pager');
+  el.innerHTML = html;
+  el.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = Number(b.getAttribute('data-p'));
+      if (p >= 1 && p <= pages) onPage(p);
+    });
+  });
+}
+
+async function loadPosts(page) {
+  YZ_PAGE = page || 1;
+  var list = document.getElementById('yz_post_list');
+  list.innerHTML = '<div class="yz_skeleton" style="height:100px;margin-bottom:12px"></div><div class="yz_skeleton" style="height:100px;margin-bottom:12px"></div>';
+  try {
+    var data = await yz_api_get('/api/post?page=' + YZ_PAGE + '&size=' + YZ_PAGE_SIZE);
+    var items = data.list || [];
+    if (items.length === 0) {
+      list.innerHTML = '<div class="yz_empty"><div class="yz_empty_icon"><i class="iconfont icon-a-088_wenyu"></i></div>暂无微博</div>';
+    } else {
+      list.innerHTML = items.map(renderPost).join('');
+    }
+    renderPager(data.total, data.page, data.size, loadPosts);
+  } catch (err) {
+    list.innerHTML = '<div class="yz_empty">加载失败：' + yz_escape(err.message) + '</div>';
+  }
+}
+
+async function loadSideHot() {
+  try {
+    var data = await yz_api_get('/api/hot?category=all');
+    var items = (data.list || []).slice(0, 8);
+    document.getElementById('yz_side_hot').innerHTML = items.map(function (h) {
+      var rankCls = h.rank_num <= 5 ? 'top' + h.rank_num : '';
+      return '<div class="yz_hot_item" onclick="location.href=\'hot.html\'">' +
+        '<div class="yz_hot_rank ' + rankCls + '">' + h.rank_num + '</div>' +
+        '<div class="yz_hot_info">' +
+          '<div class="yz_hot_title">' + yz_escape(h.title) + '</div>' +
+          '<div class="yz_hot_value">' + yz_num(h.hot_value) + '热度 · ' + (h.category || '') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+async function loadSideNews() {
+  try {
+    var data = await yz_api_get('/api/news?size=5');
+    var items = data.list || [];
+    document.getElementById('yz_side_news').innerHTML = items.map(function (n) {
+      return '<div class="yz_hot_item" onclick="location.href=\'news_detail.html?id=' + n.id + '\'">' +
+        '<div class="yz_hot_info">' +
+          '<div class="yz_hot_title">' + yz_escape(n.title) + '</div>' +
+          '<div class="yz_hot_value">' + (n.source || '') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+/* 推荐 Tab：图文混合 */
+async function loadRecommend() {
+  var el = document.getElementById('yz_post_list2');
+  el.innerHTML = '<div class="yz_skeleton" style="height:100px"></div>';
+  try {
+    var [posts, articles] = await Promise.all([
+      yz_api_get('/api/post?size=3'),
+      yz_api_get('/api/article?size=3')
+    ]);
+    var html = (posts.list || []).map(renderPost).join('');
+    html += (articles.list || []).map(function (a) {
+      return '<div class="yz_list_item" onclick="location.href=\'article_detail.html?id=' + a.id + '\'">' +
+        '<div class="yz_list_body">' +
+          '<div class="yz_list_title">' + yz_escape(a.title) + '</div>' +
+          '<div class="yz_list_summary">' + yz_escape(a.summary || a.content || '').substring(0, 80) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    el.innerHTML = html;
+  } catch (err) {
+    el.innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+
+/* 热门 Tab：热搜 */
+async function loadHotTab() {
+  var el = document.getElementById('yz_hot_list_pane');
+  el.innerHTML = '<div class="yz_skeleton" style="height:80px"></div>';
+  try {
+    var data = await yz_api_get('/api/hot?category=all');
+    var items = data.list || [];
+    el.innerHTML = items.map(function (h) {
+      var rankCls = h.rank_num <= 5 ? 'top' + h.rank_num : '';
+      return '<div class="yz_panel" style="margin-bottom:10px">' +
+        '<div class="yz_hot_item">' +
+          '<div class="yz_hot_rank ' + rankCls + '">' + h.rank_num + '</div>' +
+          '<div class="yz_hot_info">' +
+            '<div class="yz_hot_title" style="font-size:15px;font-weight:600">' + yz_escape(h.title) + '</div>' +
+            '<div class="yz_hot_value">' + yz_num(h.hot_value) + '热度 · ' + (h.category || '') + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  } catch (err) {
+    el.innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+
+yzOnPostPublished = function (post) { loadPosts(1); };
+
+loadPosts(1);
+loadSideHot();
+loadSideNews();
+loadRecommend();
+loadHotTab();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<head>
+<meta charset="UTF-8">
+<title>后台管理 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="article.html">图文</a>
+      <a href="profile.html">我的</a>
+      <a href="admin.html" class="yz_active">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索...">
+    </div>
+    <div class="yz_top_actions">
+      <button onclick="location.href='index.html'" style="background:transparent;border:1px solid var(--yz_line);color:var(--yz_muted);padding:8px 16px;border-radius:16px;cursor:pointer">返回前台</button>
+    </div>
+  </div>
+</header>
+
+<div class="yz_shell" style="padding:20px 0">
+  <h2 style="margin-bottom:18px;font-size:18px"><i class="iconfont icon-a-088_wenyu"></i> 后台管理控制台</h2>
+
+  <div class="yz_admin_stat">
+    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_users">-</div><div class="yz_stat_label">注册用户</div></div>
+    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_posts">-</div><div class="yz_stat_label">微博总数</div></div>
+    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_comments">-</div><div class="yz_stat_label">评论总数</div></div>
+    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_hot">-</div><div class="yz_stat_label">热搜条目</div></div>
+  </div>
+
+  <div class="yz_tabs">
+    <div class="yz_tab yz_tab_active" data-target="admin_users">用户管理</div>
+    <div class="yz_tab" data-target="admin_posts">微博管理</div>
+    <div class="yz_tab" data-target="admin_hot">热搜管理</div>
+  </div>
+
+  <div data-tab-pane="admin_users" class="yz_panel" style="padding:0;overflow-x:auto">
+    <table class="yz_admin_table" id="yz_admin_users">
+      <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>简介</th><th>粉丝</th><th>关注</th><th>注册时间</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div data-tab-pane="admin_posts" class="yz_panel yz_hide" style="padding:0;overflow-x:auto">
+    <table class="yz_admin_table" id="yz_admin_posts">
+      <thead><tr><th>ID</th><th>用户</th><th>内容</th><th>点赞</th><th>评论</th><th>浏览</th><th>发布时间</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div data-tab-pane="admin_hot" class="yz_panel yz_hide" style="padding:0;overflow-x:auto">
+    <table class="yz_admin_table" id="yz_admin_hot">
+      <thead><tr><th>排名</th><th>标题</th><th>热度</th><th>分类</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业 &nbsp;|&nbsp; 后台管理系统
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 后台管理脚本 */
+async function loadStats() {
+  try {
+    var users = await yz_api_get('/api/user');
+    var posts = await yz_api_get('/api/post?size=1');
+    var hot = await yz_api_get('/api/hot?category=all');
+    document.getElementById('yz_total_users').textContent = (users.list || []).length;
+    document.getElementById('yz_total_posts').textContent = posts.total || 0;
+    document.getElementById('yz_total_comments').textContent = '8';
+    document.getElementById('yz_total_hot').textContent = (hot.list || []).length;
+  } catch (err) { console.error(err); }
+}
+
+async function loadAdminUsers() {
+  try {
+    var data = await yz_api_get('/api/user');
+    var tbody = document.querySelector('#yz_admin_users tbody');
+    tbody.innerHTML = (data.list || []).map(function (u) {
+      return '<tr>' +
+        '<td>' + u.id + '</td>' +
+        '<td>' + yz_escape(u.username) + '</td>' +
+        '<td>' + yz_escape(u.nickname || '-') + '</td>' +
+        '<td>' + yz_escape((u.bio || '').substring(0, 30)) + '</td>' +
+        '<td>' + yz_num(u.followers || 0) + '</td>' +
+        '<td>' + yz_num(u.following || 0) + '</td>' +
+        '<td>' + yz_timeAgo(u.created_at) + '</td>' +
+      '</tr>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+async function loadAdminPosts() {
+  try {
+    var data = await yz_api_get('/api/post?size=50');
+    var tbody = document.querySelector('#yz_admin_posts tbody');
+    tbody.innerHTML = (data.list || []).map(function (p) {
+      return '<tr>' +
+        '<td>' + p.id + '</td>' +
+        '<td>' + yz_escape(p.nickname || p.username || '') + '</td>' +
+        '<td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + yz_escape(p.content) + '</td>' +
+        '<td>' + yz_num(p.likes || 0) + '</td>' +
+        '<td>' + yz_num(p.comments_count || 0) + '</td>' +
+        '<td>' + yz_num(p.views || 0) + '</td>' +
+        '<td>' + yz_timeAgo(p.created_at) + '</td>' +
+      '</tr>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+async function loadAdminHot() {
+  try {
+    var data = await yz_api_get('/api/hot?category=all');
+    var tbody = document.querySelector('#yz_admin_hot tbody');
+    tbody.innerHTML = (data.list || []).map(function (h) {
+      return '<tr>' +
+        '<td>' + h.rank_num + '</td>' +
+        '<td>' + yz_escape(h.title) + '</td>' +
+        '<td>' + yz_num(h.hot_value) + '</td>' +
+        '<td>' + yz_escape(h.category || '-') + '</td>' +
+      '</tr>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+loadStats();
+loadAdminUsers();
+loadAdminPosts();
+loadAdminHot();
+</script>
+</body>
+</html>

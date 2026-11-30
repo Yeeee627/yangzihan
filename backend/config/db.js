@@ -28,7 +28,7 @@ async function yangzihan_ensureDatabase() {
   const dbName = process.env.DB_NAME || 'yangzihan_weibo';
   await tmp.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
   await tmp.end();
-  console.log('[DB] 数据库已确保存在:', dbName);
+  console.log('[DB] Database ready:', dbName);
 }
 
 async function yangzihan_testConnection(user, password, host, dbName) {

@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<head>
+<meta charset="UTF-8">
+<title>新闻详情 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html" class="yz_active">新闻</a>
+      <a href="article.html">图文</a>
+      <a href="profile.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索...">
+    </div>
+    <div class="yz_top_actions">
+      <a href="profile.html" class="yz_avatar_small">杨</a>
+    </div>
+  </div>
+</header>
+
+<div class="yz_shell yz_main" style="grid-template-columns: 1fr 300px;">
+  <main class="yz_content">
+    <div class="yz_panel" id="yz_detail_panel">
+      <div class="yz_skeleton" style="height:40px;margin-bottom:10px"></div>
+      <div class="yz_skeleton" style="height:20px;margin-bottom:20px"></div>
+      <div class="yz_skeleton" style="height:300px"></div>
+    </div>
+    <div class="yz_panel">
+      <div class="yz_panel_title">评论</div>
+      <div id="yz_detail_comments">
+        <div class="yz_skeleton" style="height:60px;margin-bottom:10px"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px">
+        <input id="yz_comment_input" placeholder="写下你的评论..." style="flex:1;background:var(--yz_page);border:1px solid var(--yz_line);border-radius:20px;padding:8px 16px;color:var(--yz_text);outline:none">
+        <button id="yz_comment_submit" class="yz_btn_primary" style="border:none;padding:8px 18px;border-radius:16px;cursor:pointer">发布</button>
+      </div>
+    </div>
+  </main>
+  <aside class="yz_sidebar">
+    <div class="yz_panel">
+      <div class="yz_panel_title">相关新闻</div>
+      <div id="yz_related_news"></div>
+    </div>
+    <div class="yz_panel">
+      <div class="yz_panel_title">热搜榜</div>
+      <div id="yz_related_hot"></div>
+    </div>
+  </aside>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 新闻详情页脚本 */
+var newsId = yz_getQuery('id');
+
+async function loadNewsDetail() {
+  if (!newsId) { document.getElementById('yz_detail_panel').innerHTML = '<div class="yz_empty">缺少新闻 ID</div>'; return; }
+  try {
+    var n = await yz_api_get('/api/news/' + newsId);
+    document.title = n.title + ' - 微博';
+    var paragraphs = (n.content || '').split(/\n+/).filter(function (s) { return s.trim().length > 0; });
+    var contentHtml = paragraphs.map(function (p) { return '<p>' + yz_escape(p.trim()) + '</p>'; }).join('');
+    document.getElementById('yz_detail_panel').innerHTML =
+      '<h1 class="yz_detail_title">' + yz_escape(n.title) + '</h1>' +
+      '<div class="yz_detail_meta">' +
+        '<span>' + yz_escape(n.source || '网络') + '</span>' +
+        '<span>' + yz_timeAgo(n.published_at || n.created_at) + '</span>' +
+        '<span>' + yz_num(n.views || 0) + ' 阅读</span>' +
+      '</div>' +
+      '<div class="yz_detail_content">' + contentHtml + '</div>';
+  } catch (err) {
+    document.getElementById('yz_detail_panel').innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+
+async function loadRelated() {
+  try {
+    var [news, hot] = await Promise.all([
+      yz_api_get('/api/news?size=5'),
+      yz_api_get('/api/hot?category=all')
+    ]);
+    var items = (news.list || []).filter(function (n) { return String(n.id) !== String(newsId); }).slice(0, 5);
+    document.getElementById('yz_related_news').innerHTML = items.map(function (n) {
+      return '<a class="yz_hot_item" href="news_detail.html?id=' + n.id + '"><div class="yz_hot_info"><div class="yz_hot_title">' + yz_escape(n.title) + '</div></div></a>';
+    }).join('');
+    document.getElementById('yz_related_hot').innerHTML = (hot.list || []).slice(0, 5).map(function (h) {
+      var rankCls = h.rank_num <= 5 ? 'top' + h.rank_num : '';
+      return '<div class="yz_hot_item"><div class="yz_hot_rank ' + rankCls + '">' + h.rank_num + '</div><div class="yz_hot_info"><div class="yz_hot_title">' + yz_escape(h.title) + '</div></div></div>';
+    }).join('');
+  } catch (err) { console.error(err); }
+}
+
+/* 评论 —— 复用微博评论 API */
+async function loadComments() {
+  var el = document.getElementById('yz_detail_comments');
+  try {
+    var data = await yz_api_get('/api/comment?post_id=' + newsId);
+    var items = data.list || [];
+    if (items.length === 0) { el.innerHTML = '<div class="yz_empty" style="padding:20px">暂无评论，沙发是你的！</div>'; return; }
+    el.innerHTML = items.map(function (c) {
+      var color = yz_avatarColor(c.nickname || c.username || 'U');
+      return '<div class="yz_comment">' +
+        '<div class="yz_comment_avatar" style="background:' + color + '">' + ((c.nickname || c.username || 'U').charAt(0)) + '</div>' +
+        '<div class="yz_comment_body">' +
+          '<div class="yz_comment_name">' + yz_escape(c.nickname || c.username || '匿名') + '</div>' +
+          '<div class="yz_comment_text">' + yz_escape(c.content) + '</div>' +
+          '<div class="yz_comment_time">' + yz_timeAgo(c.created_at) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  } catch (err) {
+    el.innerHTML = '<div class="yz_empty">评论加载失败</div>';
+  }
+}
+
+document.getElementById('yz_comment_submit').addEventListener('click', async function () {
+  var input = document.getElementById('yz_comment_input');
+  var text = input.value.trim();
+  if (!text) return;
+  try {
+    await yz_api_post('/api/comment', { post_id: newsId, user_id: 1, content: text });
+    input.value = '';
+    loadComments();
+  } catch (err) { alert('评论失败：' + err.message); }
+});
+
+loadNewsDetail();
+loadRelated();
+loadComments();
+</script>
+</body>
+</html>

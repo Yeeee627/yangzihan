@@ -1,14 +1,26 @@
-// 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-11-23 | 大模型：Claude
+﻿// 姓名：杨紫涵 | 学号：24001010129
+if (process.platform === 'win32') {
+  process.stdout.setEncoding('utf8');
+  process.stderr.setEncoding('utf8');
+  try { process.stdout._handle && process.stdout._handle.setEncoding && process.stdout._handle.setEncoding('utf8'); } catch(e) {}
+}
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
 const { yangzihan_ensureDatabase } = require('./config/db');
+const { yangzihan_initTables } = require('./config/yangzihan_db_init');
 const { yangzihan_requestLogger, yangzihan_errorHandler, yangzihan_notFoundHandler } = require('./middleware/yangzihan_logger');
 const { yangzihan_success } = require('./utils/yangzihan_response');
 
 const yangzihan_dbRouter = require('./routes/yangzihan_db');
+const yangzihan_newsRouter = require('./routes/yangzihan_news');
+const yangzihan_articleRouter = require('./routes/yangzihan_article');
+const yangzihan_userRouter = require('./routes/yangzihan_user');
+const yangzihan_postRouter = require('./routes/yangzihan_post');
+const yangzihan_commentRouter = require('./routes/yangzihan_comment');
+const yangzihan_hotRouter = require('./routes/yangzihan_hot');
 
 const app = express();
 const PORT = 8129;
@@ -24,6 +36,12 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/db', yangzihan_dbRouter);
+app.use('/api/news', yangzihan_newsRouter);
+app.use('/api/article', yangzihan_articleRouter);
+app.use('/api/user', yangzihan_userRouter);
+app.use('/api/post', yangzihan_postRouter);
+app.use('/api/comment', yangzihan_commentRouter);
+app.use('/api/hot', yangzihan_hotRouter);
 
 app.use(yangzihan_notFoundHandler);
 app.use(yangzihan_errorHandler);
@@ -31,16 +49,17 @@ app.use(yangzihan_errorHandler);
 async function yangzihan_start() {
   try {
     await yangzihan_ensureDatabase();
+    await yangzihan_initTables();
     app.listen(PORT, () => {
       console.log('\n====================================');
-      console.log('  微博模仿项目后端已启动');
-      console.log('  端口: ' + PORT);
-      console.log('  前端: http://localhost:' + PORT + '/');
+      console.log('  Weibo Mock Backend Running');
+      console.log('  Port : ' + PORT);
+      console.log('  Web  : http://localhost:' + PORT + '/');
       console.log('  API:  http://localhost:' + PORT + '/api/health');
       console.log('====================================\n');
     });
   } catch (err) {
-    console.error('[Startup] 启动失败:', err);
+    console.error('[Startup] Failed:', err);
     process.exit(1);
   }
 }

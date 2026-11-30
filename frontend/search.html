@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<head>
+<meta charset="UTF-8">
+<title>搜索结果 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="article.html">图文</a>
+      <a href="profile.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索..." value="">
+    </div>
+    <div class="yz_top_actions">
+      <button onclick="doSearch()" id="yz_search_btn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<div class="yz_shell" style="padding:20px 0">
+  <div class="yz_panel">
+    <div class="yz_panel_title" id="yz_search_title">搜索结果</div>
+    <div id="yz_search_results">
+      <div class="yz_skeleton" style="height:80px"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 搜索页脚本 */
+var q = yz_getQuery('q');
+document.getElementById('yz_topsearch_input').value = q;
+
+function doSearch() {
+  var v = document.getElementById('yz_topsearch_input').value.trim();
+  if (!v) return;
+  location.href = 'search.html?q=' + encodeURIComponent(v);
+}
+
+document.getElementById('yz_search_btn').addEventListener('click', doSearch);
+document.getElementById('yz_topsearch_input').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') doSearch();
+});
+
+async function runSearch() {
+  if (!q) {
+    document.getElementById('yz_search_title').textContent = '搜索结果 - 请输入关键词';
+    document.getElementById('yz_search_results').innerHTML = '<div class="yz_empty"><div class="yz_empty_icon"><i class="iconfont icon-sousuo"></i></div>请输入搜索关键词</div>';
+    return;
+  }
+  document.getElementById('yz_search_title').textContent = '搜索结果：' + q;
+  var el = document.getElementById('yz_search_results');
+  el.innerHTML = '<div class="yz_skeleton" style="height:80px"></div>'.repeat(3);
+  try {
+    var [posts, news, articles] = await Promise.all([
+      yz_api_get('/api/post?size=50'),
+      yz_api_get('/api/news?size=50'),
+      yz_api_get('/api/article?size=50')
+    ]);
+    var kw = q.toLowerCase();
+    var matchedPosts = (posts.list || []).filter(function (p) { return (p.content || '').toLowerCase().indexOf(kw) !== -1; });
+    var matchedNews = (news.list || []).filter(function (n) {
+      return (n.title || '').toLowerCase().indexOf(kw) !== -1 || (n.content || '').toLowerCase().indexOf(kw) !== -1;
+    });
+    var matchedArticles = (articles.list || []).filter(function (a) {
+      return (a.title || '').toLowerCase().indexOf(kw) !== -1 || (a.content || '').toLowerCase().indexOf(kw) !== -1;
+    });
+
+    if (matchedPosts.length === 0 && matchedNews.length === 0 && matchedArticles.length === 0) {
+      el.innerHTML = '<div class="yz_empty"><div class="yz_empty_icon">😶</div>没有找到相关结果</div>';
+      return;
+    }
+
+    var html = '';
+    if (matchedPosts.length > 0) {
+      html += '<div style="font-size:13px;color:#ff8200;margin-bottom:8px;font-weight:600">相关微博 (' + matchedPosts.length + ')</div>';
+      html += matchedPosts.slice(0, 5).map(function (p) {
+        var color = yz_avatarColor(p.nickname || p.username || 'U');
+        return '<div class="yz_post">' +
+          '<div class="yz_post_head">' +
+            '<div class="yz_post_avatar" style="background:' + color + '">' + ((p.nickname || p.username || 'U').charAt(0)) + '</div>' +
+            '<div class="yz_post_meta">' +
+              '<a class="yz_post_name">' + yz_escape(p.nickname || p.username || '') + '</a>' +
+              '<div class="yz_post_sub">' + yz_timeAgo(p.created_at) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="yz_post_content">' + yz_escape(p.content) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    if (matchedNews.length > 0) {
+      html += '<div style="font-size:13px;color:#ff8200;margin:16px 0 8px;font-weight:600">相关新闻 (' + matchedNews.length + ')</div>';
+      html += matchedNews.slice(0, 5).map(function (n) {
+        return '<div class="yz_list_item" onclick="location.href=\'news_detail.html?id=' + n.id + '\'">' +
+          '<div class="yz_list_body"><div class="yz_list_title">' + yz_escape(n.title) + '</div></div></div>';
+      }).join('');
+    }
+    if (matchedArticles.length > 0) {
+      html += '<div style="font-size:13px;color:#ff8200;margin:16px 0 8px;font-weight:600">相关图文 (' + matchedArticles.length + ')</div>';
+      html += matchedArticles.slice(0, 5).map(function (a) {
+        return '<div class="yz_list_item" onclick="location.href=\'article_detail.html?id=' + a.id + '\'">' +
+          '<div class="yz_list_body"><div class="yz_list_title">' + yz_escape(a.title) + '</div></div></div>';
+      }).join('');
+    }
+    el.innerHTML = html;
+  } catch (err) {
+    el.innerHTML = '<div class="yz_empty">搜索失败</div>';
+  }
+}
+
+runSearch();
+</script>
+</body>
+</html>
