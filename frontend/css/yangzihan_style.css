@@ -329,22 +329,124 @@ a:hover { color: var(--yz_hot); }
 .yz_admin_stat .yz_stat_num { font-size: 28px; font-weight: 700; color: var(--yz_hot); }
 .yz_admin_stat .yz_stat_label { font-size: 12px; color: var(--yz_muted); margin-top: 4px; }
 
-/* ========== 个人页 ========== */
-.yz_profile_header {
+/* ========== 个人主页 ========== */
+.yz_profile_main { grid-template-columns: 180px 1fr 300px; }
+.yz_profile_nav_title {
+  font-size: 20px; font-weight: 700; padding: 4px 14px 14px; letter-spacing: 1px;
+}
+.yz_profile_card {
   background: var(--yz_panel); border: 1px solid var(--yz_line);
-  border-radius: var(--yz_radius); padding: 30px; margin-bottom: 20px;
-  display: flex; gap: 24px; align-items: center;
+  border-radius: 12px; overflow: hidden; margin-bottom: 16px;
 }
+.yz_profile_cover {
+  position: relative; height: 220px;
+  background: linear-gradient(120deg, #6fb9d6 0%, #b9e2ea 32%, #f3ddad 68%, #d7a468 100%);
+}
+.yz_profile_back {
+  position: absolute; left: 14px; top: 14px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 12px; border-radius: 14px;
+  background: rgba(0,0,0,0.3); color: #fff; font-size: 12px;
+  backdrop-filter: blur(4px);
+}
+.yz_profile_back:hover { color: #fff; background: rgba(0,0,0,0.5); }
 .yz_profile_avatar {
-  width: 90px; height: 90px; border-radius: 50%; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--yz_hot), var(--yz_blue));
+  position: absolute; left: 20px; bottom: -42px; z-index: 2;
+  width: 86px; height: 86px; border-radius: 50%;
+  border: 4px solid var(--yz_panel);
   display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 32px; font-weight: 700;
+  color: #fff; font-size: 30px; font-weight: 700;
+  background: linear-gradient(135deg, var(--yz_hot), var(--yz_blue));
 }
-.yz_profile_info h2 { font-size: 20px; margin-bottom: 6px; }
-.yz_profile_info p { color: var(--yz_muted); font-size: 13px; margin-bottom: 10px; }
-.yz_profile_stats { display: flex; gap: 20px; font-size: 13px; color: var(--yz_subtle); }
-.yz_profile_stats span strong { color: var(--yz_text); margin-right: 4px; }
+.yz_profile_body { padding: 52px 20px 12px; }
+.yz_profile_name_row { display: flex; align-items: center; gap: 8px; }
+.yz_profile_name_row h2 { font-size: 20px; }
+.yz_v_badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--yz_hot); color: #fff; font-size: 10px; font-weight: 700;
+}
+.yz_profile_stats {
+  display: flex; gap: 22px; flex-wrap: wrap;
+  margin-top: 8px; font-size: 13px; color: var(--yz_muted);
+}
+.yz_profile_stats strong { color: var(--yz_text); font-size: 14px; margin-right: 4px; }
+.yz_profile_chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 12px; padding: 3px 10px; border-radius: 12px;
+  background: var(--yz_hot_s); color: var(--yz_hot); font-size: 12px;
+}
+.yz_profile_bio {
+  display: flex; align-items: flex-start; gap: 6px;
+  margin-top: 10px; color: var(--yz_muted); font-size: 13px;
+}
+.yz_profile_bio .iconfont { color: var(--yz_subtle); margin-top: 3px; }
+.yz_profile_tabs {
+  display: flex; gap: 34px; padding: 0 20px;
+  border-top: 1px solid var(--yz_line);
+}
+.yz_ptab {
+  padding: 13px 2px; margin-bottom: -1px; cursor: pointer;
+  font-size: 15px; color: var(--yz_muted);
+  border-bottom: 2px solid transparent; transition: all 0.15s;
+}
+.yz_ptab:hover { color: var(--yz_text); }
+.yz_ptab.yz_ptab_active { color: var(--yz_hot); font-weight: 600; border-bottom-color: var(--yz_hot); }
+
+.yz_profile_feed { padding: 16px 16px 8px; }
+.yz_feed_toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.yz_feed_title { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
+.yz_feed_title .yz_feed_count { color: var(--yz_muted); font-size: 13px; font-weight: 400; }
+.yz_feed_search { position: relative; }
+.yz_feed_search::before {
+  content: "🔍"; position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); font-size: 12px; opacity: 0.6;
+}
+.yz_feed_search input {
+  width: 190px; height: 32px; border-radius: 16px;
+  background: var(--yz_page); border: 1px solid var(--yz_line);
+  color: var(--yz_text); font-size: 13px; padding: 0 14px 0 30px;
+  outline: none; transition: border-color 0.2s;
+}
+.yz_feed_search input:focus { border-color: var(--yz_hot); }
+
+.yz_reco_head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
+}
+.yz_reco_head .yz_panel_title { margin-bottom: 0; }
+.yz_reco_refresh { font-size: 12px; color: var(--yz_muted); cursor: pointer; }
+.yz_reco_refresh:hover { color: var(--yz_hot); }
+.yz_reco_item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 0; border-bottom: 1px solid var(--yz_line);
+}
+.yz_reco_item:last-child { border-bottom: none; }
+.yz_reco_avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 15px; font-weight: 700;
+}
+.yz_reco_info { flex: 1; min-width: 0; }
+.yz_reco_name {
+  font-size: 14px; font-weight: 600; color: var(--yz_text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yz_reco_desc {
+  font-size: 12px; color: var(--yz_subtle);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yz_reco_follow {
+  flex-shrink: 0; padding: 4px 12px; border-radius: 14px;
+  border: 1px solid var(--yz_hot); background: transparent;
+  color: var(--yz_hot); font-size: 12px; cursor: pointer; transition: all 0.15s;
+}
+.yz_reco_follow:hover { background: var(--yz_hot_s); }
+.yz_reco_follow.yz_followed { border-color: var(--yz_line); color: var(--yz_subtle); }
+.yz_profile_links { font-size: 12px; color: var(--yz_subtle); line-height: 2.2; }
+.yz_profile_links a { margin-right: 12px; }
 
 /* ========== 空状态 ========== */
 
@@ -368,10 +470,180 @@ a:hover { color: var(--yz_hot); }
 }
 .yz_btn_link:hover { text-decoration: underline; }
 
-/* ========== 响应式 ========== */
+/* ========== 移动端底部导航 ========== */
+.yz_mobile_tabbar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+  background: rgba(16,16,18,0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--yz_line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.yz_mobile_tabbar ul {
+  display: flex; list-style: none; height: 56px;
+}
+.yz_mobile_tabbar li {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+}
+.yz_mobile_tabbar a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; color: var(--yz_muted); font-size: 10px; transition: color 0.15s;
+  width: 100%; height: 100%;
+}
+.yz_mobile_tabbar a .iconfont { font-size: 22px; }
+.yz_mobile_tabbar a.yz_active { color: var(--yz_hot); }
+
+.yz_mobile_nav_btn {
+  display: none;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  align-items: center; justify-content: center; cursor: pointer;
+  color: var(--yz_text); font-size: 16px;
+}
+
+.yz_mobile_menu_mask {
+  display: none;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 180;
+}
+.yz_mobile_menu_mask.yz_show { display: block; animation: yz_fadeIn 0.2s; }
+
+.yz_mobile_side_menu {
+  display: none;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 190;
+  width: 260px; max-width: 80vw;
+  background: var(--yz_panel_r); border-right: 1px solid var(--yz_line);
+  padding: 60px 0 0; transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+  overflow-y: auto;
+}
+.yz_mobile_side_menu.yz_show { transform: translateX(0); }
+.yz_mobile_side_menu .yz_side_close {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--yz_panel_h); display: flex; align-items: center;
+  justify-content: center; cursor: pointer; color: var(--yz_muted); font-size: 18px;
+}
+.yz_mobile_side_menu ul { list-style: none; }
+.yz_mobile_side_menu li a {
+  display: block; padding: 14px 24px; color: var(--yz_text);
+  border-bottom: 1px solid var(--yz_line);
+  display: flex; align-items: center; gap: 12px;
+  font-size: 15px;
+}
+.yz_mobile_side_menu li a .iconfont { font-size: 20px; color: var(--yz_hot); }
+.yz_mobile_side_menu li a.yz_active { color: var(--yz_hot); background: var(--yz_hot_s); }
+
+/* ========== 响应式：平板 ≤ 960px ========== */
 @media (max-width: 960px) {
-  .yz_main { grid-template-columns: 1fr; }
+  .yz_main { grid-template-columns: 1fr !important; }
   .yz_leftnav { display: none; }
   .yz_sidebar { display: none; }
   .yz_admin_stat { grid-template-columns: repeat(2, 1fr); }
+  .yz_topnav { display: none; }
+  .yz_topbar_inner { gap: 12px; }
+  .yz_topsearch { width: 200px; }
+}
+
+/* ========== 响应式：手机 ≤ 768px ========== */
+@media (max-width: 768px) {
+  :root { --yz_shell: 100%; }
+  html, body { font-size: 15px; }
+
+  body { padding-bottom: 60px; }
+
+  .yz_shell { padding: 0 12px; }
+
+  .yz_topbar {
+    height: 48px; padding: 0 12px;
+    position: fixed; top: 0; left: 0; right: 0;
+  }
+  .yz_topbar_inner { gap: 8px; }
+  .yz_logo .iconfont { font-size: 22px; }
+
+  .yz_topsearch {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+    background: var(--yz_page); padding: 10px 12px;
+    transform: translateY(-100%); opacity: 0;
+    transition: transform 0.28s ease, opacity 0.25s;
+    border-bottom: 1px solid var(--yz_line);
+    width: 100%;
+  }
+  .yz_topsearch.yz_show { transform: translateY(48px); opacity: 1; }
+  .yz_topsearch input { height: 36px; }
+
+  .yz_top_actions { gap: 8px; }
+  .yz_top_actions button {
+    padding: 6px 14px; font-size: 12px;
+  }
+  .yz_avatar_small { width: 30px; height: 30px; font-size: 12px; }
+
+  .yz_mobile_nav_btn { display: inline-flex; }
+
+  .yz_main {
+    padding: 60px 0 20px; gap: 12px;
+  }
+
+  .yz_panel { padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+
+  .yz_post { padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+  .yz_post_avatar { width: 38px; height: 38px; font-size: 14px; }
+  .yz_post_name { font-size: 14px; }
+  .yz_post_sub { font-size: 11px; }
+  .yz_post_content { font-size: 14px; }
+  .yz_post_action { gap: 14px; font-size: 12px; }
+
+  .yz_tabs { gap: 0; }
+  .yz_tab { padding: 8px 10px; font-size: 13px; flex: 1; text-align: center; }
+
+  .yz_pager button { min-width: 32px; height: 32px; font-size: 12px; }
+
+  .yz_modal { width: 100%; max-width: 100%; border-radius: 12px 12px 0 0; }
+  .yz_modal_mask { align-items: flex-end; }
+
+  .yz_list_item { padding: 12px; gap: 10px; border-radius: 8px; margin-bottom: 10px; }
+  .yz_list_title { font-size: 15px; }
+  .yz_list_summary { font-size: 12px; -webkit-line-clamp: 3; }
+
+  .yz_hot_item { padding: 10px 0; }
+  .yz_hot_rank { width: 20px; font-size: 13px; }
+
+  .yz_detail_title { font-size: 18px; }
+  .yz_detail_content { font-size: 14px; line-height: 1.8; }
+
+  .yz_profile_cover { height: 150px; }
+  .yz_profile_avatar {
+    left: 16px; bottom: -36px; width: 72px; height: 72px; font-size: 24px;
+  }
+  .yz_profile_body { padding: 46px 16px 10px; }
+  .yz_profile_name_row h2 { font-size: 18px; }
+  .yz_profile_stats { gap: 16px; }
+  .yz_profile_tabs { gap: 0; justify-content: space-around; padding: 0 8px; }
+  .yz_ptab { font-size: 14px; padding: 11px 6px; }
+  .yz_feed_search input { width: 160px; }
+
+  .yz_admin_stat { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .yz_admin_stat .yz_stat_card { padding: 14px; }
+  .yz_admin_stat .yz_stat_num { font-size: 22px; }
+
+  .yz_admin_table th, .yz_admin_table td { padding: 8px; font-size: 12px; }
+
+  .yz_back_top {
+    bottom: 72px; right: 16px; width: 40px; height: 40px; font-size: 16px;
+  }
+
+  .yz_footer { padding: 20px 16px; font-size: 11px; line-height: 1.6; }
+
+  .yz_mobile_tabbar { display: block; }
+  .yz_mobile_side_menu { display: block; }
+}
+
+/* ========== 响应式：小屏手机 ≤ 480px ========== */
+@media (max-width: 480px) {
+  .yz_top_actions .yz_avatar_small { display: none; }
+  .yz_admin_stat { grid-template-columns: 1fr 1fr; }
+  .yz_list_title { font-size: 14px; }
+  .yz_profile_avatar { width: 64px; height: 64px; font-size: 22px; bottom: -32px; }
+  .yz_profile_body { padding-top: 42px; }
+  .yz_profile_name_row h2 { font-size: 17px; }
+  .yz_profile_chip { font-size: 11px; }
 }

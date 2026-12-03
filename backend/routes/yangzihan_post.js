@@ -9,13 +9,19 @@ router.get('/', async (req, res) => {
     const page = parseInt(req.query.page) || 1;
     const size = parseInt(req.query.size) || 10;
     const keyword = (req.query.keyword || '').trim();
+    const userId = parseInt(req.query.user_id) || 0;
     const offset = (page - 1) * size;
-    let where = '';
+    const conditions = [];
     const params = [];
     if (keyword) {
-      where = 'WHERE p.content LIKE ?';
+      conditions.push('p.content LIKE ?');
       params.push('%' + keyword + '%');
     }
+    if (userId) {
+      conditions.push('p.user_id = ?');
+      params.push(userId);
+    }
+    const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
     const pool = yangzihan_getPool();
     const [[totalRow]] = await pool.query(`SELECT COUNT(*) AS c FROM yangzihan_post p ${where}`, params);
     const [rows] = await pool.query(

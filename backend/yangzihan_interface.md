@@ -160,3 +160,77 @@
 { "code": 0, "msg": "点赞成功", "data": { "likes": 329 } }
 ```
 - 修改时间：2026-11-23
+
+---
+
+## 接口路径：/api/hot
+- HTTP 方法：GET
+- 请求参数：category（可选，传 all 或留空表示全部；其他值为分类名，如 科技）、limit（可选，默认 10）
+- 示例：`/api/hot?category=all`、`/api/hot?category=科技&limit=5`
+- 响应格式：
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "list": [
+      { "id": 1, "rank_num": 1, "title": "三只松鼠致歉声明", "hot_value": 893994, "category": "综合", "tag": "", "created_at": "2026-11-27T01:28:10.000Z" }
+    ],
+    "total": 10
+  }
+}
+```
+- 修改时间：2026-12-03
+
+---
+
+## 接口路径：/api/user
+- HTTP 方法：GET
+- 请求参数：无
+- 响应格式：
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "list": [
+      { "id": 1, "username": "yangzihan", "nickname": "杨紫涵", "avatar_url": "/images/avatar1.png", "bio": "学号24001010129 · 2026级计科学生", "followers": 128, "following": 56 }
+    ],
+    "total": 8
+  }
+}
+```
+- 修改时间：2026-12-03
+
+---
+
+## 接口路径：/api/post
+- HTTP 方法：GET
+- 请求参数：page（可选，默认 1）、size（可选，默认 10）、keyword（可选，按内容模糊搜索）、user_id（可选，按用户筛选）
+- 示例：`/api/post?user_id=1&size=10`、`/api/post?keyword=咖啡&page=1&size=10`
+- 响应格式：
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "list": [
+      {
+        "id": 3,
+        "user_id": 1,
+        "content": "今天第一次尝试手冲咖啡……",
+        "likes": 456,
+        "comments_count": 34,
+        "views": 3200,
+        "created_at": "2026-11-27T01:28:10.000Z",
+        "nickname": "杨紫涵",
+        "username": "yangzihan"
+      }
+    ],
+    "total": 3,
+    "page": 1,
+    "size": 10
+  }
+}
+```
+- 修改时间：2026-12-03

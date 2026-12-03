@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <!-- 姓名：杨紫涵 | 学号：24001010129 -->
 <head>
@@ -47,10 +47,6 @@
       <div class="yz_panel_title"><i class="iconfont icon-remen"></i> 微博热搜榜</div>
       <div class="yz_tabs" id="yz_hot_tabs">
         <div class="yz_tab yz_tab_active" data-cat="all">全部</div>
-        <div class="yz_tab" data-cat="娱乐">娱乐</div>
-        <div class="yz_tab" data-cat="科技">科技</div>
-        <div class="yz_tab" data-cat="社会">社会</div>
-        <div class="yz_tab" data-cat="体育">体育</div>
       </div>
       <div id="yz_hot_container"></div>
     </div>
@@ -70,6 +66,7 @@
 
 <script src="js/yangzihan_api.js"></script>
 <script src="js/yangzihan_main.js"></script>
+<script src="js/yangzihan_mobile.js"></script>
 <script>
 /* 姓名：杨紫涵 | 学号：24001010129 | 热搜页脚本 */
 async function loadHot(category) {
@@ -111,6 +108,20 @@ async function loadSideNews2() {
   } catch (err) { console.error(err); }
 }
 
+async function loadHotCategories() {
+  try {
+    var cats = await yz_api_get('/api/hot/categories');
+    var box = document.getElementById('yz_hot_tabs');
+    (cats || []).forEach(function (c) {
+      var div = document.createElement('div');
+      div.className = 'yz_tab';
+      div.setAttribute('data-cat', c);
+      div.textContent = c;
+      box.appendChild(div);
+    });
+  } catch (err) { console.error(err); }
+}
+
 document.getElementById('yz_hot_tabs').addEventListener('click', function (e) {
   var tab = e.target.closest('.yz_tab');
   if (!tab) return;
@@ -119,6 +130,7 @@ document.getElementById('yz_hot_tabs').addEventListener('click', function (e) {
   loadHot(tab.getAttribute('data-cat'));
 });
 
+loadHotCategories();
 loadHot('all');
 loadSideNews2();
 </script>

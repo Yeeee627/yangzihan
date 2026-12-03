@@ -1,7 +1,7 @@
 ﻿// 姓名：杨紫涵 | 学号：24001010129
 if (process.platform === 'win32') {
-  process.stdout.setEncoding('utf8');
-  process.stderr.setEncoding('utf8');
+  if (typeof process.stdout.setEncoding === 'function') process.stdout.setEncoding('utf8');
+  if (typeof process.stderr.setEncoding === 'function') process.stderr.setEncoding('utf8');
   try { process.stdout._handle && process.stdout._handle.setEncoding && process.stdout._handle.setEncoding('utf8'); } catch(e) {}
 }
 const express = require('express');

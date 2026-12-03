@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <!-- 姓名：杨紫涵 | 学号：24001010129 -->
 <head>
 <meta charset="UTF-8">
-<title>个人中心 - 杨紫涵微博模仿 24001010129</title>
+<title>个人主页 - 杨紫涵微博模仿 24001010129</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/yangzihan_style.css">
 <link rel="stylesheet" href="fonts/iconfont.css">
@@ -30,64 +30,68 @@
   </div>
 </header>
 
-<div class="yz_shell yz_main">
-  <aside class="yz_leftnav">
+<div class="yz_shell yz_main yz_profile_main">
+  <aside class="yz_leftnav yz_profile_nav">
+    <div class="yz_profile_nav_title">个人主页</div>
     <ul>
-      <li><a href="index.html"><i class="iconfont icon-shouyechangguishouye"></i>首页</a></li>
-      <li><a href="hot.html"><i class="iconfont icon-remen"></i>热搜榜</a></li>
-      <li><a href="news.html"><i class="iconfont icon-diqiu"></i>新闻中心</a></li>
-      <li><a href="article.html"><i class="iconfont icon-shenghuo"></i>图文明录</a></li>
-      <li><a href="profile.html" class="yz_active"><i class="iconfont icon-wode"></i>个人中心</a></li>
-      <li><a href="admin.html"><i class="iconfont icon-a-088_wenyu"></i>后台管理</a></li>
+      <li><a href="profile.html?uid=1" class="yz_active"><i class="iconfont icon-wode"></i>我的主页</a></li>
+      <li><a href="#" onclick="return false"><i class="iconfont icon-remen"></i>我的关注</a></li>
+      <li><a href="#" onclick="return false"><i class="iconfont icon-weixin"></i>我的粉丝</a></li>
+      <li><a href="#" onclick="return false"><i class="iconfont icon-diqiu"></i>我的经常访问</a></li>
+      <li><a href="#" onclick="return false"><i class="iconfont icon-shenghuo"></i>我的收藏</a></li>
+      <li><a href="#" onclick="return false"><i class="iconfont icon-tiyu"></i>我的赞</a></li>
+      <li><a href="#" onclick="return false"><i class="iconfont icon-a-088_wenyu"></i>创作者中心</a></li>
     </ul>
   </aside>
 
   <main class="yz_content">
-    <div class="yz_profile_header" id="yz_profile_header">
-      <div class="yz_profile_avatar">杨</div>
-      <div class="yz_profile_info">
-        <h2>加载中...</h2>
-        <p>正在获取用户信息...</p>
+    <div class="yz_profile_card">
+      <div class="yz_profile_cover">
+        <a class="yz_profile_back" href="index.html"><i class="iconfont icon-shouyechangguishouye"></i> 返回</a>
+        <div class="yz_profile_avatar" id="yz_profile_avatar">杨</div>
+      </div>
+      <div class="yz_profile_body">
+        <div class="yz_profile_name_row">
+          <h2 id="yz_profile_name">加载中...</h2>
+          <span class="yz_v_badge">V</span>
+        </div>
         <div class="yz_profile_stats">
-          <span><strong id="yz_stat_posts">0</strong>微博</span>
           <span><strong id="yz_stat_followers">0</strong>粉丝</span>
           <span><strong id="yz_stat_following">0</strong>关注</span>
-          <span><strong id="yz_stat_likes">0</strong>获赞</span>
+          <span><strong id="yz_stat_engage">0</strong>转评赞</span>
         </div>
+        <div class="yz_profile_chip"><i class="iconfont icon-remen"></i> 微博累计阅读量 <span id="yz_stat_views">0</span></div>
+        <div class="yz_profile_bio"><i class="iconfont icon-wode"></i><span id="yz_profile_bio">这个人很懒，什么都没留下</span></div>
+      </div>
+      <div class="yz_profile_tabs" id="yz_profile_tabs">
+        <div class="yz_ptab" data-key="featured">精选</div>
+        <div class="yz_ptab yz_ptab_active" data-key="posts">微博</div>
+        <div class="yz_ptab" data-key="video">视频</div>
+        <div class="yz_ptab" data-key="album">相册</div>
       </div>
     </div>
 
-    <div class="yz_panel">
-      <div class="yz_tabs">
-        <div class="yz_tab yz_tab_active" data-target="my_posts">TA 的微博</div>
-        <div class="yz_tab" data-target="my_settings">个人设置</div>
+    <div class="yz_panel yz_profile_feed">
+      <div class="yz_feed_toolbar" id="yz_feed_toolbar">
+        <div class="yz_feed_title"><span id="yz_feed_title">全部微博</span> <span class="yz_feed_count" id="yz_feed_count">(0)</span></div>
+        <div class="yz_feed_search"><input id="yz_my_search" type="text" placeholder="搜索我的微博"></div>
       </div>
-      <div data-tab-pane="my_posts">
-        <div id="yz_user_posts"><div class="yz_skeleton" style="height:100px"></div></div>
-      </div>
-      <div data-tab-pane="my_settings" class="yz_hide">
-        <div class="yz_panel" style="border:none;padding:0;background:transparent">
-          <h3 style="margin-bottom:14px;font-size:15px">基本信息设置</h3>
-          <div style="display:grid;gap:12px">
-            <label>
-              <div style="color:#89898f;font-size:12px;margin-bottom:4px">昵称</div>
-              <input id="yz_set_nickname" style="width:100%;padding:8px 12px;background:var(--yz_page);border:1px solid var(--yz_line);border-radius:6px;color:var(--yz_text);outline:none">
-            </label>
-            <label>
-              <div style="color:#89898f;font-size:12px;margin-bottom:4px">简介</div>
-              <textarea id="yz_set_bio" style="width:100%;padding:8px 12px;background:var(--yz_page);border:1px solid var(--yz_line);border-radius:6px;color:var(--yz_text);outline:none;min-height:80px;resize:vertical"></textarea>
-            </label>
-            <button id="yz_save_settings" class="yz_btn_primary" style="border:none;padding:8px 20px;border-radius:16px;cursor:pointer;align-self:flex-start">保存设置</button>
-          </div>
-        </div>
-      </div>
+      <div id="yz_user_posts"><div class="yz_skeleton" style="height:100px"></div></div>
     </div>
   </main>
 
   <aside class="yz_sidebar">
     <div class="yz_panel">
-      <div class="yz_panel_title">热门微博</div>
-      <div id="yz_popular_posts"></div>
+      <div class="yz_reco_head">
+        <div class="yz_panel_title">你可能感兴趣的人</div>
+        <span class="yz_reco_refresh" id="yz_reco_refresh">换一换</span>
+      </div>
+      <div id="yz_reco_users"><div class="yz_skeleton" style="height:60px"></div></div>
+    </div>
+    <div class="yz_panel yz_profile_links">
+      <a href="#" onclick="return false">帮助中心</a><a href="#" onclick="return false">微博客服</a><a href="#" onclick="return false">合作&amp;服务</a><br>
+      <a href="#" onclick="return false">关于微博</a><a href="#" onclick="return false">广告营销</a><a href="#" onclick="return false">开放平台</a><br>
+      © 2026 杨紫涵 · 微博模仿课程作业
     </div>
   </aside>
 </div>
@@ -98,80 +102,152 @@
 
 <script src="js/yangzihan_api.js"></script>
 <script src="js/yangzihan_main.js"></script>
+<script src="js/yangzihan_mobile.js"></script>
 <script>
-/* 姓名：杨紫涵 | 学号：24001010129 | 个人中心脚本 */
+/* 姓名：杨紫涵 | 学号：24001010129 | 个人主页脚本 */
 var uid = yz_getQuery('uid') || 1;
+var yzAllPosts = [];
+var yzCurrentTab = 'posts';
+var yzSearchKeyword = '';
 
 async function loadProfile() {
   try {
     var u = await yz_api_get('/api/user/' + uid);
-    document.title = (u.nickname || u.username) + ' - 微博';
-    var color = yz_avatarColor(u.nickname || u.username);
-    var initial = (u.nickname || u.username).charAt(0);
-    document.getElementById('yz_profile_header').innerHTML =
-      '<div class="yz_profile_avatar" style="background:' + color + '">' + yz_escape(initial) + '</div>' +
-      '<div class="yz_profile_info">' +
-        '<h2>' + yz_escape(u.nickname || u.username) + '</h2>' +
-        '<p>' + yz_escape(u.bio || '这个人很懒，什么都没留下') + '</p>' +
-        '<div class="yz_profile_stats">' +
-          '<span><strong>' + yz_num(u.post_count || 0) + '</strong>微博</span>' +
-          '<span><strong>' + yz_num(u.followers || 0) + '</strong>粉丝</span>' +
-          '<span><strong>' + yz_num(u.following || 0) + '</strong>关注</span>' +
-        '</div>' +
-      '</div>';
-    document.getElementById('yz_set_nickname').value = u.nickname || u.username || '';
-    document.getElementById('yz_set_bio').value = u.bio || '';
+    var name = u.nickname || u.username || '';
+    document.title = name + ' - 微博';
+    var avatar = document.getElementById('yz_profile_avatar');
+    avatar.textContent = name.charAt(0);
+    avatar.style.background = yz_avatarColor(name);
+    document.getElementById('yz_profile_name').textContent = name;
+    document.getElementById('yz_profile_bio').textContent = u.bio || '这个人很懒，什么都没留下';
+    document.getElementById('yz_stat_followers').textContent = yz_num(u.followers || 0);
+    document.getElementById('yz_stat_following').textContent = yz_num(u.following || 0);
+    document.getElementById('yz_feed_count').textContent = '(' + (u.posts_count || 0) + ')';
   } catch (err) {
-    document.getElementById('yz_profile_header').innerHTML = '<div class="yz_empty">用户加载失败</div>';
+    console.error(err);
+    document.getElementById('yz_profile_name').textContent = '用户加载失败';
   }
+}
+
+function yz_postCard(p) {
+  var name = p.nickname || p.username || '用户';
+  var color = yz_avatarColor(name);
+  return '<div class="yz_post">' +
+    '<div class="yz_post_head">' +
+      '<div class="yz_post_avatar" style="background:' + color + '">' + yz_escape(name.charAt(0)) + '</div>' +
+      '<div class="yz_post_meta">' +
+        '<a class="yz_post_name">' + yz_escape(name) + '</a>' +
+        '<div class="yz_post_sub">' + yz_timeAgo(p.created_at) + ' · ' + yz_num(p.views || 0) + ' 浏览</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="yz_post_content">' + yz_escape(p.content) + '</div>' +
+    '<div class="yz_post_footer">' +
+      '<div class="yz_post_action">' +
+        '<span data-like="' + p.id + '"><span class="yz_like_icon"><i class="iconfont icon-remen"></i></span><span class="yz_like_num">' + yz_num(p.likes || 0) + '</span></span>' +
+        '<span><i class="iconfont icon-xiaoxi"></i> ' + yz_num(p.comments_count || 0) + '</span>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderUserPosts() {
+  var el = document.getElementById('yz_user_posts');
+  var list = yzAllPosts.filter(function (p) {
+    return !yzSearchKeyword || (p.content || '').indexOf(yzSearchKeyword) > -1;
+  });
+  if (yzCurrentTab === 'featured') {
+    list = list.slice().sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); });
+  }
+  if (list.length === 0) {
+    el.innerHTML = '<div class="yz_empty">' + (yzSearchKeyword ? '没有找到相关微博' : 'TA 还没发过微博') + '</div>';
+    return;
+  }
+  el.innerHTML = list.map(yz_postCard).join('');
 }
 
 async function loadUserPosts() {
-  var el = document.getElementById('yz_user_posts');
   try {
-    var data = await yz_api_get('/api/post?user_id=' + uid + '&size=10');
-    var items = data.list || [];
-    if (items.length === 0) { el.innerHTML = '<div class="yz_empty">TA 还没发过微博</div>'; return; }
-    el.innerHTML = items.map(function (p) {
-      var color = yz_avatarColor(p.nickname || p.username || 'U');
-      return '<div class="yz_post">' +
-        '<div class="yz_post_head">' +
-          '<div class="yz_post_avatar" style="background:' + color + '">' + ((p.nickname || p.username || 'U').charAt(0)) + '</div>' +
-          '<div class="yz_post_meta">' +
-            '<a class="yz_post_name">' + yz_escape(p.nickname || p.username || '') + '</a>' +
-            '<div class="yz_post_sub">' + yz_timeAgo(p.created_at) + ' · ' + yz_num(p.views || 0) + ' 浏览</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="yz_post_content">' + yz_escape(p.content) + '</div>' +
-        '<div class="yz_post_footer">' +
-          '<div class="yz_post_action">' +
-            '<span data-like="' + p.id + '"><span class="yz_like_icon"><i class="iconfont icon-remen"></i></span><span class="yz_like_num">' + yz_num(p.likes || 0) + '</span></span>' +
-            '<span><i class="iconfont icon-xiaoxi"></i> ' + yz_num(p.comments_count || 0) + '</span>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('');
+    var data = await yz_api_get('/api/post?user_id=' + uid + '&size=50');
+    yzAllPosts = data.list || [];
+    document.getElementById('yz_feed_count').textContent = '(' + (data.total || yzAllPosts.length) + ')';
+    var likes = 0, comments = 0, views = 0;
+    yzAllPosts.forEach(function (p) {
+      likes += Number(p.likes || 0);
+      comments += Number(p.comments_count || 0);
+      views += Number(p.views || 0);
+    });
+    document.getElementById('yz_stat_engage').textContent = yz_num(likes + comments);
+    document.getElementById('yz_stat_views').textContent = yz_num(views);
+    renderUserPosts();
   } catch (err) {
-    el.innerHTML = '<div class="yz_empty">加载失败</div>';
+    console.error(err);
+    document.getElementById('yz_user_posts').innerHTML = '<div class="yz_empty">加载失败</div>';
   }
 }
 
-async function loadPopularPosts() {
-  try {
-    var data = await yz_api_get('/api/post?size=5');
-    document.getElementById('yz_popular_posts').innerHTML = (data.list || []).map(function (p) {
-      return '<div class="yz_hot_item"><div class="yz_hot_info"><div class="yz_hot_title">' + yz_escape(p.content || '').substring(0, 60) + '</div><div class="yz_hot_value">' + yz_num(p.likes || 0) + '赞</div></div></div>';
-    }).join('');
-  } catch (err) { console.error(err); }
+function switchTab(key) {
+  yzCurrentTab = key;
+  var isMedia = key === 'video' || key === 'album';
+  document.getElementById('yz_feed_toolbar').style.display = isMedia ? 'none' : '';
+  var titles = { featured: '精选微博', posts: '全部微博' };
+  if (titles[key]) document.getElementById('yz_feed_title').textContent = titles[key];
+  var el = document.getElementById('yz_user_posts');
+  if (key === 'video') { el.innerHTML = '<div class="yz_empty">暂无视频内容</div>'; return; }
+  if (key === 'album') { el.innerHTML = '<div class="yz_empty">暂无相册内容</div>'; return; }
+  renderUserPosts();
 }
 
-document.getElementById('yz_save_settings').addEventListener('click', function () {
-  alert('设置保存成功！（示例功能）');
+document.getElementById('yz_profile_tabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.yz_ptab');
+  if (!tab) return;
+  this.querySelectorAll('.yz_ptab').forEach(function (t) { t.classList.remove('yz_ptab_active'); });
+  tab.classList.add('yz_ptab_active');
+  switchTab(tab.getAttribute('data-key'));
 });
+
+document.getElementById('yz_my_search').addEventListener('input', function () {
+  yzSearchKeyword = this.value.trim();
+  renderUserPosts();
+});
+
+async function loadReco() {
+  var box = document.getElementById('yz_reco_users');
+  try {
+    var data = await yz_api_get('/api/user');
+    var users = Array.isArray(data) ? data : (data.list || []);
+    var others = users.filter(function (u) { return String(u.id) !== String(uid); });
+    others.sort(function () { return Math.random() - 0.5; });
+    var picked = others.slice(0, 3);
+    if (picked.length === 0) { box.innerHTML = '<div class="yz_empty" style="padding:20px">暂无推荐</div>'; return; }
+    box.innerHTML = picked.map(function (u) {
+      var name = u.nickname || u.username || '用户';
+      return '<div class="yz_reco_item">' +
+        '<div class="yz_reco_avatar" style="background:' + yz_avatarColor(name) + '">' + yz_escape(name.charAt(0)) + '</div>' +
+        '<div class="yz_reco_info">' +
+          '<div class="yz_reco_name">' + yz_escape(name) + '</div>' +
+          '<div class="yz_reco_desc">' + yz_escape(u.bio || '微博博主') + '</div>' +
+        '</div>' +
+        '<button class="yz_reco_follow" data-follow="' + u.id + '">+关注</button>' +
+      '</div>';
+    }).join('');
+  } catch (err) {
+    console.error(err);
+    box.innerHTML = '<div class="yz_empty" style="padding:20px">推荐加载失败</div>';
+  }
+}
+
+document.getElementById('yz_reco_users').addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-follow]');
+  if (!btn) return;
+  var followed = btn.classList.toggle('yz_followed');
+  btn.textContent = followed ? '已关注' : '+关注';
+});
+
+document.getElementById('yz_reco_refresh').addEventListener('click', loadReco);
 
 loadProfile();
 loadUserPosts();
-loadPopularPosts();
+loadReco();
 </script>
 </body>
 </html>

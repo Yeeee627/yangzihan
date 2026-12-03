@@ -8,7 +8,7 @@ router.get('/', async (req, res) => {
   try {
     const pool = yangzihan_getPool();
     const [rows] = await pool.query('SELECT id, username, nickname, avatar_url, bio, followers, following FROM yangzihan_user ORDER BY id');
-    yangzihan_success(res, rows);
+    yangzihan_success(res, { list: rows, total: rows.length });
   } catch (err) {
     yangzihan_fail(res, '获取用户列表失败: ' + err.message);
   }
