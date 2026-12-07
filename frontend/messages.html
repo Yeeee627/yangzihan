@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+<meta charset="UTF-8">
+<title>消息 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+<style>
+/* 消息中心专用样式 */
+.yangzihan_msg_page { max-width: 760px; margin: 0 auto; padding: 20px 16px 10px; }
+.yangzihan_msg_card {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; padding: 4px 18px 8px;
+}
+.yangzihan_msg_tabs {
+  display: flex; align-items: center; justify-content: center; gap: 40px;
+  position: relative; padding: 8px 0 0;
+  border-bottom: 1px solid var(--yz_line);
+}
+.yangzihan_msg_tab {
+  position: relative; font-size: 16px; color: var(--yz_muted);
+  cursor: pointer; padding: 6px 2px 12px;
+}
+.yangzihan_msg_tab.yz_active { color: var(--yz_text); font-weight: 700; }
+.yangzihan_msg_tab.yz_active::after {
+  content: ""; position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%); width: 24px; height: 3px;
+  border-radius: 2px; background: var(--yz_hot);
+}
+.yangzihan_msg_count {
+  display: inline-block; min-width: 18px; height: 18px; line-height: 18px;
+  padding: 0 5px; margin-left: 4px; border-radius: 9px;
+  background: #ff3b30; color: #fff; font-size: 11px; font-weight: 400;
+  vertical-align: 2px;
+}
+.yangzihan_msg_gear {
+  position: absolute; right: 2px; top: 12px;
+  color: var(--yz_muted); font-size: 18px; cursor: pointer;
+}
+.yangzihan_msg_gear:hover { color: var(--yz_hot); }
+.yangzihan_notice {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(255, 130, 0, 0.09); color: #c9955a;
+  font-size: 12px; padding: 9px 14px; border-radius: 6px; margin: 12px 0;
+}
+.yangzihan_notice a { color: var(--yz_hot); margin-left: auto; }
+.yangzihan_notice .x { margin-left: 12px; cursor: pointer; color: var(--yz_subtle); }
+.yangzihan_msg_item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 4px; border-bottom: 1px solid var(--yz_line);
+  cursor: pointer; transition: background 0.15s;
+}
+.yangzihan_msg_item:last-child { border-bottom: none; }
+.yangzihan_msg_item:hover { background: #202024; }
+.yangzihan_msg_icon {
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 20px; font-weight: 600;
+}
+.yangzihan_msg_icon .iconfont { font-size: 21px; }
+.yangzihan_msg_body { flex: 1; min-width: 0; }
+.yangzihan_msg_title { font-size: 15px; color: var(--yz_text); }
+.yangzihan_msg_desc {
+  font-size: 12px; color: var(--yz_subtle); margin-top: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.yangzihan_msg_meta {
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 5px; flex-shrink: 0;
+}
+.yangzihan_msg_date { font-size: 11px; color: var(--yz_subtle); }
+.yangzihan_msg_badge {
+  min-width: 18px; height: 18px; line-height: 18px; text-align: center;
+  padding: 0 5px; border-radius: 9px; background: #ff3b30;
+  color: #fff; font-size: 11px;
+}
+.yangzihan_msg_chevron { color: var(--yz_subtle); font-size: 18px; margin-left: 2px; }
+.yangzihan_update_bar {
+  background: rgba(255, 255, 255, 0.05); color: var(--yz_muted);
+  text-align: center; font-size: 12px; padding: 8px;
+  border-radius: 6px; margin: 12px 0;
+}
+.yangzihan_dyn_item { padding: 16px 4px; border-bottom: 1px solid var(--yz_line); }
+.yangzihan_dyn_item:last-child { border-bottom: none; }
+.yangzihan_dyn_head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.yangzihan_dyn_avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 14px;
+}
+.yangzihan_dyn_name { font-size: 14px; color: var(--yz_hot); font-weight: 600; }
+.yangzihan_dyn_sub { font-size: 12px; color: var(--yz_subtle); }
+.yangzihan_dyn_text { font-size: 14px; color: var(--yz_text); line-height: 1.7; }
+.yangzihan_dyn_media {
+  width: 132px; height: 132px; border-radius: 8px; overflow: hidden;
+  margin-top: 8px; background: #202024;
+}
+.yangzihan_dyn_media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 768px) {
+  .yangzihan_msg_page { padding-top: 62px; }
+}
+</style>
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="discover.html">发现</a>
+      <a href="messages.html" class="yz_active">消息</a>
+      <a href="me.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索微博、用户...">
+    </div>
+    <div class="yz_top_actions">
+      <button id="yz_publish_btn">发布</button>
+      <a href="profile.html" class="yz_avatar_small">杨</a>
+    </div>
+  </div>
+</header>
+
+<div class="yangzihan_msg_page">
+  <div class="yangzihan_msg_card">
+    <div class="yangzihan_msg_tabs">
+      <div class="yangzihan_msg_tab" data-pane="dyn">动态</div>
+      <div class="yangzihan_msg_tab yz_active" data-pane="msg">消息<span class="yangzihan_msg_count">127</span></div>
+      <span class="yangzihan_msg_gear"><i class="iconfont icon-a-088_wenyu"></i></span>
+    </div>
+
+    <div id="yangzihan_pane_dyn" class="yz_hide">
+      <div class="yangzihan_update_bar">更新了 11 条动态</div>
+      <div id="yangzihan_dyn_list"></div>
+    </div>
+
+    <div id="yangzihan_pane_msg">
+      <div class="yangzihan_notice" id="yangzihan_notice">
+        打开通知，及时收到互动消息！
+        <a href="javascript:void(0)">去开启</a>
+        <span class="x" id="yangzihan_notice_close">✕</span>
+      </div>
+
+      <div class="yangzihan_msg_item" onclick="location.href='profile.html'">
+        <div class="yangzihan_msg_icon" style="background:#3f8cff">@</div>
+        <div class="yangzihan_msg_body"><div class="yangzihan_msg_title">@我的</div></div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date"></span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item" onclick="location.href='index.html'">
+        <div class="yangzihan_msg_icon" style="background:#46b06a"><i class="iconfont icon-xiaoxi"></i></div>
+        <div class="yangzihan_msg_body"><div class="yangzihan_msg_title">评论</div></div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date"></span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item" onclick="location.href='index.html'">
+        <div class="yangzihan_msg_icon" style="background:#f0a93a"><i class="iconfont icon-remen"></i></div>
+        <div class="yangzihan_msg_body"><div class="yangzihan_msg_title">赞</div></div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date"></span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item">
+        <div class="yangzihan_msg_icon" style="background:#4f9cff">活</div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">活动通知</div>
+          <div class="yangzihan_msg_desc">微博会员：【特惠】0 元 7 天会员！</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">11-25</span><span class="yangzihan_msg_badge">52</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item" onclick="location.href='news.html'">
+        <div class="yangzihan_msg_icon" style="background:#e06a4a">S</div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">新浪新闻</div>
+          <div class="yangzihan_msg_desc">俄方出席 APEC 代表团名单公布，普京将携 3 位副...</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">11-17</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item">
+        <div class="yangzihan_msg_icon" style="background:#5b8def"><i class="iconfont icon-diqiu"></i></div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">服务通知</div>
+          <div class="yangzihan_msg_desc">天气通：降雪提醒</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">11-8</span><span class="yangzihan_msg_badge">3</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item" onclick="location.href='hot.html'">
+        <div class="yangzihan_msg_icon" style="background:#c8a24a">榜</div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">热搜简报</div>
+          <div class="yangzihan_msg_desc">微博热搜：肖战站姐 抢票</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">10-16</span><span class="yangzihan_msg_badge">68</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item">
+        <div class="yangzihan_msg_icon" style="background:#6aa9ff"><i class="iconfont icon-a-088_wenyu"></i></div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">系统通知</div>
+          <div class="yangzihan_msg_desc">微博小秘书：微博请你参与问卷调研啦！</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">10-12</span><span class="yangzihan_msg_badge">1</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item">
+        <div class="yangzihan_msg_icon" style="background:#e8825a">¥</div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">钱包通知</div>
+          <div class="yangzihan_msg_desc">微博任务：余额清零通知</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">4-6</span><span class="yangzihan_msg_badge">2</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+
+      <div class="yangzihan_msg_item">
+        <div class="yangzihan_msg_icon" style="background:#ef8a4a">群</div>
+        <div class="yangzihan_msg_body">
+          <div class="yangzihan_msg_title">群推荐</div>
+          <div class="yangzihan_msg_desc">加入感兴趣的粉丝群，开启热聊模式</div>
+        </div>
+        <div class="yangzihan_msg_meta"><span class="yangzihan_msg_date">2025-1-31</span><span class="yangzihan_msg_badge">1</span></div>
+        <span class="yangzihan_msg_chevron">›</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script src="js/yangzihan_mobile.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 消息页脚本 */
+var yangzihan_mediaPool = ['images/yz_article_1.jpg', 'images/yz_article_2.jpg', 'images/yz_article_3.jpg'];
+var yangzihan_dynLoaded = false;
+
+document.querySelectorAll('.yangzihan_msg_tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.yangzihan_msg_tab').forEach(function (t) { t.classList.remove('yz_active'); });
+    tab.classList.add('yz_active');
+    var isMsg = tab.getAttribute('data-pane') === 'msg';
+    document.getElementById('yangzihan_pane_msg').classList.toggle('yz_hide', !isMsg);
+    document.getElementById('yangzihan_pane_dyn').classList.toggle('yz_hide', isMsg);
+    if (!isMsg && !yangzihan_dynLoaded) loadDynamic();
+  });
+});
+
+document.getElementById('yangzihan_notice_close').addEventListener('click', function () {
+  document.getElementById('yangzihan_notice').style.display = 'none';
+});
+
+async function loadDynamic() {
+  yangzihan_dynLoaded = true;
+  var el = document.getElementById('yangzihan_dyn_list');
+  el.innerHTML = '<div class="yz_skeleton" style="height:110px;margin:12px 0"></div>';
+  try {
+    var data = await yz_api_get('/api/post?size=5');
+    var items = data.list || [];
+    if (items.length === 0) {
+      el.innerHTML = '<div class="yz_empty">暂无动态</div>';
+      return;
+    }
+    el.innerHTML = items.map(function (p, i) {
+      var name = p.nickname || p.username || '微博用户';
+      var color = yz_avatarColor(name);
+      var img = i < 3 ? '<div class="yangzihan_dyn_media"><img src="' + yangzihan_mediaPool[i % 3] + '" alt="动态配图"></div>' : '';
+      return '<div class="yangzihan_dyn_item">' +
+        '<div class="yangzihan_dyn_head">' +
+          '<div class="yangzihan_dyn_avatar" style="background:' + color + '">' + yz_escape(name.charAt(0)) + '</div>' +
+          '<div>' +
+            '<div class="yangzihan_dyn_name">' + yz_escape(name) + '</div>' +
+            '<div class="yangzihan_dyn_sub">' + yz_timeAgo(p.created_at) + ' 来自 微博网页版</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="yangzihan_dyn_text">' + yz_escape(p.content) + '</div>' +
+        img +
+      '</div>';
+    }).join('');
+  } catch (err) {
+    console.error(err);
+    el.innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+</script>
+</body>
+</html>

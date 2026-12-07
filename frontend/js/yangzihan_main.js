@@ -44,6 +44,7 @@
         '<h3>发布一条微博</h3>' +
         '<textarea id="yz_publish_text" placeholder="分享你此刻的想法..."></textarea>' +
         '<div class="yz_modal_actions">' +
+          '<button class="yz_btn_ghost" id="yz_publish_ai">AI 生成文案</button>' +
           '<button class="yz_btn_ghost" id="yz_publish_cancel">取消</button>' +
           '<button class="yz_btn_primary" id="yz_publish_submit">发布</button>' +
         '</div>' +
@@ -53,6 +54,35 @@
     btn.addEventListener('click', function () { mask.classList.add('yz_show'); });
     mask.addEventListener('click', function (e) { if (e.target === mask) mask.classList.remove('yz_show'); });
     document.getElementById('yz_publish_cancel').addEventListener('click', function () { mask.classList.remove('yz_show'); });
+
+    /* LLM 调用：根据提示词生成微博文案 */
+    document.getElementById('yz_publish_ai').addEventListener('click', async function () {
+      var aiBtn = this;
+      var ta = document.getElementById('yz_publish_text');
+      var promptText = ta.value.trim() || '写一条分享日常生活的微博，轻松口语化，100 字以内';
+      aiBtn.disabled = true;
+      aiBtn.textContent = '生成中...';
+      try {
+        var resp = await fetch('/api/ai/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: promptText })
+        });
+        var result = await resp.json();
+        console.log('[AI 生成]', result);
+        if (result.code === 0) {
+          ta.value = result.data.text;
+        } else {
+          alert(result.msg || 'AI 生成失败');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('AI 调用失败，请检查后端配置');
+      } finally {
+        aiBtn.disabled = false;
+        aiBtn.textContent = 'AI 生成文案';
+      }
+    });
     document.getElementById('yz_publish_submit').addEventListener('click', async function () {
       var text = document.getElementById('yz_publish_text').value.trim();
       if (!text) return;
@@ -136,6 +166,34 @@
     });
   }
 
+  /* 效果 9：登录状态保持（localStorage） */
+  function yzInitLoginState() {
+    if (document.getElementById('yangzihan_login_form') || document.getElementById('yangzihan_register_form')) return;
+    if (document.getElementById('yangzihan_logout_btn')) return;
+    var actions = document.querySelector('.yz_top_actions');
+    if (!actions || actions.querySelector('.yz_login_chip')) return;
+    var token = localStorage.getItem('yangzihan_token');
+    var chip = document.createElement('a');
+    chip.className = 'yz_login_chip';
+    chip.style.cssText = 'font-size:12px;color:var(--yz_muted);border:1px solid var(--yz_line);border-radius:16px;padding:6px 14px;text-decoration:none';
+    if (token) {
+      var user = null;
+      try { user = JSON.parse(localStorage.getItem('yangzihan_user') || 'null'); } catch (e) {}
+      chip.textContent = '退出';
+      chip.title = user ? (user.nickname || user.username) : '退出登录';
+      chip.href = 'javascript:void(0)';
+      chip.addEventListener('click', function () {
+        localStorage.removeItem('yangzihan_token');
+        localStorage.removeItem('yangzihan_user');
+        location.reload();
+      });
+    } else {
+      chip.textContent = '登录';
+      chip.href = 'login.html';
+    }
+    actions.appendChild(chip);
+  }
+
   /* 初始化所有效果 */
   document.addEventListener('DOMContentLoaded', function () {
     yzInitBackTop();
@@ -145,6 +203,7 @@
     yzInitPostCollapse();
     yzInitSmoothAnchor();
     yzInitTabs();
+    yzInitLoginState();
   });
 
 })();

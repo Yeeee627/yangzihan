@@ -1,12 +1,121 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
 <head>
 <meta charset="UTF-8">
 <title>后台管理 - 杨紫涵微博模仿 24001010129</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/yangzihan_style.css">
 <link rel="stylesheet" href="fonts/iconfont.css">
+<style>
+.yangzihan_admin_page { max-width: 1180px; margin: 0 auto; padding: 18px 16px 10px; }
+.yangzihan_admin_head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.yangzihan_admin_head h1 { font-size: 20px; font-weight: 700; }
+.yangzihan_admin_head h1 .iconfont { color: var(--yz_hot); margin-right: 6px; }
+.yangzihan_admin_head .who { font-size: 12px; color: var(--yz_muted); }
+.yangzihan_admin_head .who b { color: var(--yz_hot); font-weight: 600; }
+.yangzihan_admin_head .btns { display: flex; gap: 8px; }
+.yangzihan_btn {
+  height: 32px; padding: 0 14px; border-radius: 16px; font-size: 12px;
+  cursor: pointer; border: 1px solid var(--yz_line); background: transparent;
+  color: var(--yz_muted);
+}
+.yangzihan_btn:hover { color: var(--yz_text); border-color: var(--yz_hot); }
+.yangzihan_btn.primary { background: var(--yz_hot); color: #fff; border-color: var(--yz_hot); }
+.yangzihan_btn.primary:hover { opacity: .88; }
+.yangzihan_btn.danger:hover { color: #ff6b6b; border-color: #ff6b6b; }
+.yangzihan_stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+.yangzihan_stat {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; padding: 16px;
+}
+.yangzihan_stat .num { font-size: 26px; font-weight: 700; color: var(--yz_hot); line-height: 1.2; }
+.yangzihan_stat .label { font-size: 12px; color: var(--yz_muted); margin-top: 4px; }
+.yangzihan_charts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-bottom: 16px; }
+.yangzihan_chart_card {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; padding: 14px;
+}
+.yangzihan_chart_card h3 { font-size: 14px; margin-bottom: 8px; }
+.yangzihan_chart_card canvas { width: 100%; height: 210px; display: block; }
+.yangzihan_legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.yangzihan_legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--yz_muted); }
+.yangzihan_legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.yangzihan_tabs {
+  display: flex; gap: 6px; border-bottom: 1px solid var(--yz_line); margin-bottom: 12px;
+}
+.yangzihan_tab {
+  padding: 10px 18px; font-size: 14px; color: var(--yz_muted);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.yangzihan_tab.yz_active { color: var(--yz_text); font-weight: 600; border-bottom-color: var(--yz_hot); }
+.yangzihan_toolbar {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.yangzihan_toolbar input {
+  flex: 1; max-width: 320px; height: 34px; border-radius: 17px;
+  background: #101013; border: 1px solid var(--yz_line);
+  padding: 0 14px; color: var(--yz_text); font-size: 13px; outline: none;
+}
+.yangzihan_toolbar input:focus { border-color: var(--yz_hot); }
+.yangzihan_table_wrap {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; overflow-x: auto;
+}
+table.yangzihan_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.yangzihan_table th, .yangzihan_table td {
+  padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--yz_line);
+  white-space: nowrap;
+}
+.yangzihan_table th { color: var(--yz_muted); font-weight: 600; background: #131316; }
+.yangzihan_table td.content { max-width: 360px; overflow: hidden; text-overflow: ellipsis; }
+.yangzihan_table tr:hover td { background: var(--yz_panel_h); }
+.yangzihan_pager {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 8px; padding: 12px; font-size: 12px; color: var(--yz_muted);
+}
+.yangzihan_pager button {
+  min-width: 30px; height: 30px; border-radius: 6px;
+  border: 1px solid var(--yz_line); background: transparent;
+  color: var(--yz_muted); cursor: pointer;
+}
+.yangzihan_pager button:disabled { opacity: .35; cursor: not-allowed; }
+.yangzihan_pager button:not(:disabled):hover { color: var(--yz_hot); border-color: var(--yz_hot); }
+.yangzihan_modal_mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 300;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.yangzihan_modal_mask.yz_show { display: flex; }
+.yangzihan_modal {
+  width: 460px; max-width: 100%; background: var(--yz_panel_r);
+  border: 1px solid var(--yz_line); border-radius: 12px; padding: 20px;
+}
+.yangzihan_modal h3 { font-size: 16px; margin-bottom: 14px; }
+.yangzihan_modal label { display: block; font-size: 12px; color: var(--yz_muted); margin: 10px 0 4px; }
+.yangzihan_modal input, .yangzihan_modal textarea, .yangzihan_modal select {
+  width: 100%; background: #101013; border: 1px solid var(--yz_line);
+  border-radius: 6px; padding: 9px 12px; color: var(--yz_text);
+  font-size: 13px; outline: none;
+}
+.yangzihan_modal textarea { min-height: 90px; resize: vertical; }
+.yangzihan_modal input:focus, .yangzihan_modal textarea:focus, .yangzihan_modal select:focus { border-color: var(--yz_hot); }
+.yangzihan_modal_actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.yangzihan_admin_empty { padding: 30px; text-align: center; color: var(--yz_subtle); }
+@media (max-width: 1000px) {
+  .yangzihan_stats { grid-template-columns: repeat(3, 1fr); }
+  .yangzihan_charts { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .yangzihan_admin_page { padding-top: 62px; }
+  .yangzihan_stats { grid-template-columns: repeat(2, 1fr); }
+  .yangzihan_chart_card canvas { height: 170px; }
+  .yangzihan_tabs { overflow-x: auto; }
+  .yangzihan_tab { white-space: nowrap; padding: 9px 12px; }
+}
+</style>
 </head>
 <body>
 
@@ -17,54 +126,75 @@
       <a href="index.html">首页</a>
       <a href="hot.html">热搜</a>
       <a href="news.html">新闻</a>
-      <a href="article.html">图文</a>
-      <a href="profile.html">我的</a>
+      <a href="discover.html">发现</a>
+      <a href="messages.html">消息</a>
+      <a href="me.html">我的</a>
       <a href="admin.html" class="yz_active">后台</a>
     </nav>
     <div class="yz_topsearch">
-      <input id="yz_topsearch_input" type="text" placeholder="搜索...">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索微博、用户...">
     </div>
     <div class="yz_top_actions">
-      <button onclick="location.href='index.html'" style="background:transparent;border:1px solid var(--yz_line);color:var(--yz_muted);padding:8px 16px;border-radius:16px;cursor:pointer">返回前台</button>
+      <button id="yangzihan_logout_btn" style="background:transparent;border:1px solid var(--yz_line);color:var(--yz_muted)">退出登录</button>
     </div>
   </div>
 </header>
 
-<div class="yz_shell" style="padding:20px 0">
-  <h2 style="margin-bottom:18px;font-size:18px"><i class="iconfont icon-a-088_wenyu"></i> 后台管理控制台</h2>
-
-  <div class="yz_admin_stat">
-    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_users">-</div><div class="yz_stat_label">注册用户</div></div>
-    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_posts">-</div><div class="yz_stat_label">微博总数</div></div>
-    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_comments">-</div><div class="yz_stat_label">评论总数</div></div>
-    <div class="yz_stat_card"><div class="yz_stat_num" id="yz_total_hot">-</div><div class="yz_stat_label">热搜条目</div></div>
+<div class="yangzihan_admin_page" id="yangzihan_admin_page" style="display:none">
+  <div class="yangzihan_admin_head">
+    <div>
+      <h1><i class="iconfont icon-a-088_wenyu"></i>后台管理控制台</h1>
+      <div class="who">当前登录：<b id="yangzihan_who">-</b></div>
+    </div>
+    <div class="btns">
+      <button class="yangzihan_btn" onclick="location.href='index.html'">返回前台</button>
+      <a class="yangzihan_btn" href="database.html">数据库测试</a>
+    </div>
   </div>
 
-  <div class="yz_tabs">
-    <div class="yz_tab yz_tab_active" data-target="admin_users">用户管理</div>
-    <div class="yz_tab" data-target="admin_posts">微博管理</div>
-    <div class="yz_tab" data-target="admin_hot">热搜管理</div>
+  <div class="yangzihan_stats" id="yangzihan_stats"></div>
+
+  <div class="yangzihan_charts">
+    <div class="yangzihan_chart_card">
+      <h3>近 7 天微博发布量</h3>
+      <canvas id="yangzihan_bar_chart"></canvas>
+    </div>
+    <div class="yangzihan_chart_card">
+      <h3>热搜分类占比</h3>
+      <canvas id="yangzihan_pie_chart"></canvas>
+      <div class="yangzihan_legend" id="yangzihan_pie_legend"></div>
+    </div>
   </div>
 
-  <div data-tab-pane="admin_users" class="yz_panel" style="padding:0;overflow-x:auto">
-    <table class="yz_admin_table" id="yz_admin_users">
-      <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>简介</th><th>粉丝</th><th>关注</th><th>注册时间</th></tr></thead>
+  <div class="yangzihan_tabs" id="yangzihan_admin_tabs">
+    <div class="yangzihan_tab yz_active" data-entity="posts">微博管理</div>
+    <div class="yangzihan_tab" data-entity="users">用户管理</div>
+    <div class="yangzihan_tab" data-entity="hot">热搜管理</div>
+  </div>
+
+  <div class="yangzihan_toolbar">
+    <input id="yangzihan_search" type="text" placeholder="输入关键词搜索，回车确认">
+    <button class="yangzihan_btn" id="yangzihan_search_btn">搜索</button>
+    <button class="yangzihan_btn primary" id="yangzihan_add_btn">+ 新增</button>
+  </div>
+
+  <div class="yangzihan_table_wrap">
+    <table class="yangzihan_table" id="yangzihan_table">
+      <thead></thead>
       <tbody></tbody>
     </table>
+    <div class="yangzihan_pager" id="yangzihan_pager"></div>
   </div>
+</div>
 
-  <div data-tab-pane="admin_posts" class="yz_panel yz_hide" style="padding:0;overflow-x:auto">
-    <table class="yz_admin_table" id="yz_admin_posts">
-      <thead><tr><th>ID</th><th>用户</th><th>内容</th><th>点赞</th><th>评论</th><th>浏览</th><th>发布时间</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-
-  <div data-tab-pane="admin_hot" class="yz_panel yz_hide" style="padding:0;overflow-x:auto">
-    <table class="yz_admin_table" id="yz_admin_hot">
-      <thead><tr><th>排名</th><th>标题</th><th>热度</th><th>分类</th></tr></thead>
-      <tbody></tbody>
-    </table>
+<div class="yangzihan_modal_mask" id="yangzihan_modal_mask">
+  <div class="yangzihan_modal">
+    <h3 id="yangzihan_modal_title">新增</h3>
+    <div id="yangzihan_modal_fields"></div>
+    <div class="yangzihan_modal_actions">
+      <button class="yangzihan_btn" id="yangzihan_modal_cancel">取消</button>
+      <button class="yangzihan_btn primary" id="yangzihan_modal_save">保存</button>
+    </div>
   </div>
 </div>
 
@@ -77,73 +207,373 @@
 <script src="js/yangzihan_mobile.js"></script>
 <script>
 /* 姓名：杨紫涵 | 学号：24001010129 | 后台管理脚本 */
+var yangzihan_token = localStorage.getItem('yangzihan_token') || '';
+var yangzihan_userInfo = null;
+try { yangzihan_userInfo = JSON.parse(localStorage.getItem('yangzihan_user') || 'null'); } catch (e) {}
+
+var yangzihan_state = { entity: 'posts', page: 1, size: 8, keyword: '', total: 0, editingId: null };
+
+if (!yangzihan_token) {
+  location.href = 'login.html?redirect=admin.html';
+}
+
+function yangzihan_headers() {
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + yangzihan_token
+  };
+}
+
+async function yangzihan_api(path, options) {
+  var opt = options || {};
+  var res = await fetch(path, {
+    method: opt.method || 'GET',
+    headers: yangzihan_headers(),
+    body: opt.body ? JSON.stringify(opt.body) : undefined
+  });
+  var data = await res.json();
+  if (data.code !== 0 && data.msg && data.msg.indexOf('未登录') !== -1) {
+    localStorage.removeItem('yangzihan_token');
+    location.href = 'login.html?redirect=admin.html';
+    return null;
+  }
+  return data;
+}
+
+document.getElementById('yangzihan_logout_btn').addEventListener('click', function () {
+  localStorage.removeItem('yangzihan_token');
+  localStorage.removeItem('yangzihan_user');
+  location.href = 'login.html';
+});
+
+/* ========== 仪表盘 ========== */
+var yangzihan_pieColors = ['#ff8200', '#5b9dff', '#57c85a', '#ffd166', '#c77dff', '#ff6b6b'];
+
 async function loadStats() {
-  try {
-    var users = await yz_api_get('/api/user');
-    var posts = await yz_api_get('/api/post?size=1');
-    var hot = await yz_api_get('/api/hot?category=all');
-    document.getElementById('yz_total_users').textContent = (users.list || []).length;
-    document.getElementById('yz_total_posts').textContent = posts.total || 0;
-    document.getElementById('yz_total_comments').textContent = '8';
-    document.getElementById('yz_total_hot').textContent = (hot.list || []).length;
-  } catch (err) { console.error(err); }
+  var res = await yangzihan_api('/api/admin/stats');
+  if (!res || res.code !== 0) return;
+  var data = res.data;
+  var c = data.counts;
+  var items = [
+    { num: c.users, label: '注册用户' },
+    { num: c.posts, label: '微博总数' },
+    { num: c.comments, label: '评论总数' },
+    { num: c.hot, label: '热搜条目' },
+    { num: c.news, label: '新闻条目' }
+  ];
+  document.getElementById('yangzihan_stats').innerHTML = items.map(function (it) {
+    return '<div class="yangzihan_stat"><div class="num">' + it.num + '</div><div class="label">' + it.label + '</div></div>';
+  }).join('');
+  drawBarChart(document.getElementById('yangzihan_bar_chart'), data.postsByDay || []);
+  drawPieChart(document.getElementById('yangzihan_pie_chart'), data.hotCategories || []);
 }
 
-async function loadAdminUsers() {
-  try {
-    var data = await yz_api_get('/api/user');
-    var tbody = document.querySelector('#yz_admin_users tbody');
-    tbody.innerHTML = (data.list || []).map(function (u) {
+function yangzihan_setupCanvas(canvas) {
+  var dpr = window.devicePixelRatio || 1;
+  var w = canvas.clientWidth || 400;
+  var h = canvas.clientHeight || 210;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx: ctx, w: w, h: h };
+}
+
+function drawBarChart(canvas, list) {
+  var c = yangzihan_setupCanvas(canvas);
+  var ctx = c.ctx, w = c.w, h = c.h;
+  var padL = 34, padR = 12, padT = 18, padB = 26;
+  var plotW = w - padL - padR, plotH = h - padT - padB;
+  var max = 1;
+  list.forEach(function (d) { if (Number(d.count) > max) max = Number(d.count); });
+  ctx.strokeStyle = 'rgba(255,255,255,.08)';
+  ctx.fillStyle = '#8b8b92';
+  ctx.font = '10px Arial';
+  for (var i = 0; i <= 4; i++) {
+    var y = padT + plotH - (plotH * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(w - padR, y);
+    ctx.stroke();
+    ctx.fillText(String(Math.round((max * i) / 4)), 6, y + 3);
+  }
+  if (!list.length) {
+    ctx.fillStyle = '#5f5f66';
+    ctx.fillText('暂无数据', padL + 10, padT + 20);
+    return;
+  }
+  var step = plotW / list.length;
+  var barW = Math.min(34, step * 0.5);
+  list.forEach(function (d, idx) {
+    var bh = plotH * (Number(d.count) / max);
+    var x = padL + step * idx + (step - barW) / 2;
+    var y = padT + plotH - bh;
+    var grad = ctx.createLinearGradient(0, y, 0, padT + plotH);
+    grad.addColorStop(0, '#ff9a3c');
+    grad.addColorStop(1, 'rgba(255,130,0,.35)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, barW, bh);
+    ctx.fillStyle = '#e6e6e9';
+    ctx.font = '10px Arial';
+    ctx.fillText(String(d.count), x + barW / 2 - 3, y - 4);
+    ctx.fillStyle = '#8b8b92';
+    ctx.fillText(d.date, padL + step * idx + step / 2 - 13, h - 8);
+  });
+}
+
+function drawPieChart(canvas, list) {
+  var c = yangzihan_setupCanvas(canvas);
+  var ctx = c.ctx, w = c.w, h = c.h;
+  var cx = w / 2, cy = h / 2, radius = Math.min(w, h) / 2 - 18;
+  var total = 0;
+  list.forEach(function (d) { total += Number(d.count); });
+  if (!total) {
+    ctx.fillStyle = '#5f5f66';
+    ctx.font = '12px Arial';
+    ctx.fillText('暂无数据', cx - 24, cy);
+    document.getElementById('yangzihan_pie_legend').innerHTML = '';
+    return;
+  }
+  var start = -Math.PI / 2;
+  list.forEach(function (d, i) {
+    var angle = (Number(d.count) / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, start, start + angle);
+    ctx.closePath();
+    ctx.fillStyle = yangzihan_pieColors[i % yangzihan_pieColors.length];
+    ctx.fill();
+    start += angle;
+  });
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius * 0.58, 0, Math.PI * 2);
+  ctx.fillStyle = '#161619';
+  ctx.fill();
+  ctx.fillStyle = '#e6e6e9';
+  ctx.font = 'bold 16px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText(String(total), cx, cy + 6);
+  ctx.textAlign = 'left';
+  document.getElementById('yangzihan_pie_legend').innerHTML = list.map(function (d, i) {
+    return '<span><i style="background:' + yangzihan_pieColors[i % yangzihan_pieColors.length] + '"></i>' +
+      yz_escape(d.category || '其他') + ' ' + d.count + '</span>';
+  }).join('');
+}
+
+/* ========== 表格配置 ========== */
+var yangzihan_entityConfig = {
+  posts: {
+    title: '微博管理',
+    columns: ['ID', '用户', '内容', '点赞', '评论', '时间', '操作'],
+    render: function (row) {
       return '<tr>' +
-        '<td>' + u.id + '</td>' +
-        '<td>' + yz_escape(u.username) + '</td>' +
-        '<td>' + yz_escape(u.nickname || '-') + '</td>' +
-        '<td>' + yz_escape((u.bio || '').substring(0, 30)) + '</td>' +
-        '<td>' + yz_num(u.followers || 0) + '</td>' +
-        '<td>' + yz_num(u.following || 0) + '</td>' +
-        '<td>' + yz_timeAgo(u.created_at) + '</td>' +
+        '<td>' + row.id + '</td>' +
+        '<td>' + yz_escape(row.nickname || '') + '</td>' +
+        '<td class="content">' + yz_escape(row.content || '') + '</td>' +
+        '<td>' + row.likes + '</td>' +
+        '<td>' + row.comments_count + '</td>' +
+        '<td>' + yz_timeAgo(row.created_at) + '</td>' +
+        '<td><button class="yangzihan_btn" onclick="openEdit(' + row.id + ')">编辑</button> ' +
+          '<button class="yangzihan_btn danger" onclick="removeRow(' + row.id + ')">删除</button></td>' +
       '</tr>';
-    }).join('');
-  } catch (err) { console.error(err); }
-}
-
-async function loadAdminPosts() {
-  try {
-    var data = await yz_api_get('/api/post?size=50');
-    var tbody = document.querySelector('#yz_admin_posts tbody');
-    tbody.innerHTML = (data.list || []).map(function (p) {
+    },
+    fields: [
+      { key: 'user_id', label: '用户 ID', type: 'number', value: 1 },
+      { key: 'content', label: '微博内容', type: 'textarea' },
+      { key: 'likes', label: '点赞数', type: 'number', value: 0 },
+      { key: 'is_pinned', label: '是否置顶（1/0）', type: 'number', value: 0 }
+    ]
+  },
+  users: {
+    title: '用户管理',
+    columns: ['ID', '用户名', '昵称', '角色', '粉丝', '关注', '操作'],
+    render: function (row) {
       return '<tr>' +
-        '<td>' + p.id + '</td>' +
-        '<td>' + yz_escape(p.nickname || p.username || '') + '</td>' +
-        '<td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + yz_escape(p.content) + '</td>' +
-        '<td>' + yz_num(p.likes || 0) + '</td>' +
-        '<td>' + yz_num(p.comments_count || 0) + '</td>' +
-        '<td>' + yz_num(p.views || 0) + '</td>' +
-        '<td>' + yz_timeAgo(p.created_at) + '</td>' +
+        '<td>' + row.id + '</td>' +
+        '<td>' + yz_escape(row.username || '') + '</td>' +
+        '<td>' + yz_escape(row.nickname || '') + '</td>' +
+        '<td>' + yz_escape(row.role || 'user') + '</td>' +
+        '<td>' + row.followers + '</td>' +
+        '<td>' + row.following + '</td>' +
+        '<td><button class="yangzihan_btn" onclick="openEdit(' + row.id + ')">编辑</button> ' +
+          '<button class="yangzihan_btn danger" onclick="removeRow(' + row.id + ')">删除</button></td>' +
       '</tr>';
-    }).join('');
-  } catch (err) { console.error(err); }
-}
-
-async function loadAdminHot() {
-  try {
-    var data = await yz_api_get('/api/hot?category=all');
-    var tbody = document.querySelector('#yz_admin_hot tbody');
-    tbody.innerHTML = (data.list || []).map(function (h) {
+    },
+    fields: [
+      { key: 'username', label: '用户名（新增必填）', type: 'text', createOnly: true },
+      { key: 'password', label: '密码（新增必填）', type: 'password', createOnly: true },
+      { key: 'nickname', label: '昵称', type: 'text' },
+      { key: 'bio', label: '简介', type: 'textarea' },
+      { key: 'role', label: '角色（user/admin）', type: 'text', value: 'user' }
+    ]
+  },
+  hot: {
+    title: '热搜管理',
+    columns: ['ID', '排名', '标题', '热度', '分类', '操作'],
+    render: function (row) {
       return '<tr>' +
-        '<td>' + h.rank_num + '</td>' +
-        '<td>' + yz_escape(h.title) + '</td>' +
-        '<td>' + yz_num(h.hot_value) + '</td>' +
-        '<td>' + yz_escape(h.category || '-') + '</td>' +
+        '<td>' + row.id + '</td>' +
+        '<td>' + row.rank_num + '</td>' +
+        '<td class="content">' + yz_escape(row.title || '') + '</td>' +
+        '<td>' + yz_num(row.hot_value) + '</td>' +
+        '<td>' + yz_escape(row.category || '') + '</td>' +
+        '<td><button class="yangzihan_btn" onclick="openEdit(' + row.id + ')">编辑</button> ' +
+          '<button class="yangzihan_btn danger" onclick="removeRow(' + row.id + ')">删除</button></td>' +
       '</tr>';
-    }).join('');
-  } catch (err) { console.error(err); }
+    },
+    fields: [
+      { key: 'rank_num', label: '排名', type: 'number', value: 1 },
+      { key: 'title', label: '标题', type: 'text' },
+      { key: 'hot_value', label: '热度值', type: 'number', value: 100000 },
+      { key: 'category', label: '分类', type: 'text', value: '科技' }
+    ]
+  }
+};
+
+var yangzihan_currentRows = [];
+
+async function loadTable() {
+  var cfg = yangzihan_entityConfig[yangzihan_state.entity];
+  var base = '/api/admin/' + yangzihan_state.entity;
+  var url = base + '?page=' + yangzihan_state.page + '&size=' + yangzihan_state.size +
+    '&keyword=' + encodeURIComponent(yangzihan_state.keyword);
+  var data = await yangzihan_api(url);
+  if (!data) return;
+  var rows = data.data.list || [];
+  yangzihan_currentRows = rows;
+  yangzihan_state.total = data.data.total;
+  var thead = document.querySelector('#yangzihan_table thead');
+  var tbody = document.querySelector('#yangzihan_table tbody');
+  thead.innerHTML = '<tr>' + cfg.columns.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr>';
+  tbody.innerHTML = rows.length ? rows.map(cfg.render).join('') :
+    '<tr><td colspan="' + cfg.columns.length + '"><div class="yangzihan_admin_empty">暂无数据</div></td></tr>';
+  var pages = Math.max(1, Math.ceil(data.data.total / yangzihan_state.size));
+  document.getElementById('yangzihan_pager').innerHTML =
+    '共 ' + data.data.total + ' 条　第 ' + yangzihan_state.page + ' / ' + pages + ' 页　' +
+    '<button onclick="changePage(-1)" ' + (yangzihan_state.page <= 1 ? 'disabled' : '') + '>‹</button>' +
+    '<button onclick="changePage(1)" ' + (yangzihan_state.page >= pages ? 'disabled' : '') + '>›</button>';
 }
 
-loadStats();
-loadAdminUsers();
-loadAdminPosts();
-loadAdminHot();
+function changePage(delta) {
+  var pages = Math.max(1, Math.ceil(yangzihan_state.total / yangzihan_state.size));
+  var next = yangzihan_state.page + delta;
+  if (next < 1 || next > pages) return;
+  yangzihan_state.page = next;
+  loadTable();
+}
+
+/* ========== 模态框 ========== */
+var yangzihan_modalMask = document.getElementById('yangzihan_modal_mask');
+
+function yangzihan_modalFieldHtml(f, row) {
+  if (f.createOnly && row) return '';
+  var val = row && row[f.key] !== undefined ? row[f.key] : (f.value !== undefined ? f.value : '');
+  if (f.type === 'textarea') {
+    return '<label>' + f.label + '</label><textarea data-key="' + f.key + '">' + yz_escape(val) + '</textarea>';
+  }
+  return '<label>' + f.label + '</label><input data-key="' + f.key + '" type="' + f.type + '" value="' + yz_escape(val) + '">';
+}
+
+function openCreate() {
+  var cfg = yangzihan_entityConfig[yangzihan_state.entity];
+  yangzihan_state.editingId = null;
+  document.getElementById('yangzihan_modal_title').textContent = '新增' + cfg.title.replace('管理', '');
+  document.getElementById('yangzihan_modal_fields').innerHTML = cfg.fields.map(function (f) {
+    return yangzihan_modalFieldHtml(f, null);
+  }).join('');
+  yangzihan_modalMask.classList.add('yz_show');
+}
+
+function openEdit(id) {
+  var cfg = yangzihan_entityConfig[yangzihan_state.entity];
+  var row = yangzihan_currentRows.filter(function (r) { return Number(r.id) === Number(id); })[0];
+  if (!row) return;
+  yangzihan_state.editingId = id;
+  document.getElementById('yangzihan_modal_title').textContent = '编辑' + cfg.title.replace('管理', '');
+  document.getElementById('yangzihan_modal_fields').innerHTML = cfg.fields.map(function (f) {
+    return yangzihan_modalFieldHtml(f, row);
+  }).join('');
+  yangzihan_modalMask.classList.add('yz_show');
+}
+
+document.getElementById('yangzihan_modal_cancel').addEventListener('click', function () {
+  yangzihan_modalMask.classList.remove('yz_show');
+});
+yangzihan_modalMask.addEventListener('click', function (e) {
+  if (e.target === yangzihan_modalMask) yangzihan_modalMask.classList.remove('yz_show');
+});
+
+document.getElementById('yangzihan_modal_save').addEventListener('click', async function () {
+  var inputs = document.querySelectorAll('#yangzihan_modal_fields [data-key]');
+  var body = {};
+  inputs.forEach(function (el) { body[el.getAttribute('data-key')] = el.value; });
+  var base = '/api/admin/' + yangzihan_state.entity;
+  var isEdit = yangzihan_state.editingId !== null;
+  var data = await yangzihan_api(isEdit ? base + '/' + yangzihan_state.editingId : base, {
+    method: isEdit ? 'PUT' : 'POST',
+    body: body
+  });
+  if (!data) return;
+  if (data.code === 0) {
+    yangzihan_modalMask.classList.remove('yz_show');
+    loadTable();
+    loadStats();
+  } else {
+    alert(data.msg || '保存失败');
+  }
+});
+
+async function removeRow(id) {
+  if (!confirm('确认删除这条记录吗？')) return;
+  var data = await yangzihan_api('/api/admin/' + yangzihan_state.entity + '/' + id, { method: 'DELETE' });
+  if (!data) return;
+  if (data.code === 0) {
+    loadTable();
+    loadStats();
+  } else {
+    alert(data.msg || '删除失败');
+  }
+}
+
+/* ========== 交互绑定 ========== */
+document.getElementById('yangzihan_admin_tabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.yangzihan_tab');
+  if (!tab) return;
+  document.querySelectorAll('.yangzihan_tab').forEach(function (t) { t.classList.remove('yz_active'); });
+  tab.classList.add('yz_active');
+  yangzihan_state.entity = tab.getAttribute('data-entity');
+  yangzihan_state.page = 1;
+  yangzihan_state.keyword = '';
+  document.getElementById('yangzihan_search').value = '';
+  loadTable();
+});
+
+document.getElementById('yangzihan_search_btn').addEventListener('click', function () {
+  yangzihan_state.keyword = document.getElementById('yangzihan_search').value.trim();
+  yangzihan_state.page = 1;
+  loadTable();
+});
+document.getElementById('yangzihan_search').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') {
+    yangzihan_state.keyword = this.value.trim();
+    yangzihan_state.page = 1;
+    loadTable();
+  }
+});
+document.getElementById('yangzihan_add_btn').addEventListener('click', openCreate);
+
+/* ========== 初始化 ========== */
+async function yangzihan_initAdmin() {
+  document.getElementById('yangzihan_admin_page').style.display = 'block';
+  if (yangzihan_userInfo) {
+    document.getElementById('yangzihan_who').textContent =
+      (yangzihan_userInfo.nickname || yangzihan_userInfo.username) + '（' + (yangzihan_userInfo.role || 'user') + '）';
+  }
+  await loadStats();
+  await loadTable();
+}
+
+if (yangzihan_token) yangzihan_initAdmin();
 </script>
 </body>
 </html>

@@ -17,8 +17,10 @@
       <a href="index.html" class="yz_active">首页</a>
       <a href="hot.html">热搜</a>
       <a href="news.html">新闻</a>
-      <a href="article.html">图文</a>
-      <a href="profile.html">我的</a>
+      <a href="discover.html">发现</a>
+      <a href="ai.html">AI 创作</a>
+      <a href="messages.html">消息</a>
+      <a href="me.html">我的</a>
       <a href="admin.html">后台</a>
     </nav>
     <div class="yz_topsearch">
@@ -38,8 +40,11 @@
       <li><a href="index.html" class="yz_active"><i class="iconfont icon-shouyechangguishouye"></i>首页</a></li>
       <li><a href="hot.html"><i class="iconfont icon-remen"></i>热搜榜</a></li>
       <li><a href="news.html"><i class="iconfont icon-diqiu"></i>新闻中心</a></li>
-      <li><a href="article.html"><i class="iconfont icon-shenghuo"></i>图文明录</a></li>
+      <li><a href="discover.html"><i class="iconfont icon-remen"></i>发现</a></li>
+      <li><a href="ai.html"><i class="iconfont icon-shenghuo"></i>AI 创作</a></li>
+      <li><a href="messages.html"><i class="iconfont icon-xiaoxi"></i>消息中心</a></li>
       <li><a href="profile.html"><i class="iconfont icon-wode"></i>个人中心</a></li>
+      <li><a href="login.html"><i class="iconfont icon-xiaoxi"></i>登录 / 注册</a></li>
       <li><a href="admin.html"><i class="iconfont icon-a-088_wenyu"></i>后台管理</a></li>
     </ul>
   </aside>
@@ -100,7 +105,7 @@ function renderPost(post) {
   var likes = post.likes || 0;
   return '<div class="yz_post' + pinnedCls + '" data-id="' + post.id + '">' +
     '<div class="yz_post_head">' +
-      '<div class="yz_post_avatar" style="background:' + avatarColor + '">' + yz_escape(initial) + '</div>' +
+      '<a class="yz_post_avatar" href="profile.html?uid=' + post.user_id + '" style="background:' + avatarColor + '">' + yz_escape(initial) + '</a>' +
       '<div class="yz_post_meta">' +
         '<a href="profile.html?uid=' + post.user_id + '" class="yz_post_name">' + yz_escape(post.nickname || post.username || '匿名用户') + '</a>' +
         '<div class="yz_post_sub">' + yz_timeAgo(post.created_at) + ' · 来自微博网页版 · ' + yz_num(post.views || 0) + ' 浏览</div>' +

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+<meta charset="UTF-8">
+<title>注册 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+<style>
+.yangzihan_auth_page {
+  min-height: calc(100vh - 140px); display: flex;
+  align-items: center; justify-content: center; padding: 36px 16px;
+}
+.yangzihan_auth_card {
+  width: 420px; max-width: 100%; background: var(--yz_panel);
+  border: 1px solid var(--yz_line); border-radius: 14px; padding: 28px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+}
+.yangzihan_auth_card h1 { font-size: 22px; text-align: center; margin-bottom: 6px; }
+.yangzihan_auth_card .sub { font-size: 12px; color: var(--yz_muted); text-align: center; margin-bottom: 20px; }
+.yangzihan_field { margin-bottom: 13px; }
+.yangzihan_field label { display: block; font-size: 12px; color: var(--yz_muted); margin-bottom: 5px; }
+.yangzihan_field input {
+  width: 100%; height: 40px; background: #101013; border: 1px solid var(--yz_line);
+  border-radius: 8px; padding: 0 12px; color: var(--yz_text); font-size: 14px; outline: none;
+  transition: border-color .2s;
+}
+.yangzihan_field input:focus { border-color: var(--yz_hot); }
+.yangzihan_captcha_row { display: flex; gap: 10px; align-items: center; }
+.yangzihan_captcha_row input { flex: 1; }
+.yangzihan_captcha_row canvas {
+  width: 110px; height: 40px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--yz_line); flex-shrink: 0;
+}
+.yangzihan_agree {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--yz_muted); margin: 4px 0 12px; cursor: pointer;
+}
+.yangzihan_agree input { accent-color: var(--yz_hot); }
+.yangzihan_error { min-height: 18px; font-size: 12px; color: var(--yz_red); margin-bottom: 8px; }
+.yangzihan_auth_btn {
+  width: 100%; height: 40px; border: none; border-radius: 20px;
+  background: var(--yz_hot); color: #fff; font-size: 14px; cursor: pointer;
+  transition: opacity .15s;
+}
+.yangzihan_auth_btn:hover { opacity: .88; }
+.yangzihan_auth_btn:disabled { opacity: .5; cursor: not-allowed; }
+.yangzihan_auth_links {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--yz_muted); margin-top: 16px;
+}
+.yangzihan_auth_links a { color: var(--yz_hot); }
+@media (max-width: 768px) {
+  .yangzihan_auth_page { padding-top: 70px; min-height: 100vh; }
+}
+</style>
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="discover.html">发现</a>
+      <a href="messages.html">消息</a>
+      <a href="me.html">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索微博、用户...">
+    </div>
+    <div class="yz_top_actions">
+      <a href="login.html" class="yz_avatar_small" style="font-size:12px;text-decoration:none">登录</a>
+    </div>
+  </div>
+</header>
+
+<main class="yangzihan_auth_page">
+  <div class="yangzihan_auth_card">
+    <h1>注册微博</h1>
+    <p class="sub">创建账号，加入微博分享你的生活</p>
+    <form id="yangzihan_register_form">
+      <div class="yangzihan_field">
+        <label for="yangzihan_reg_username">用户名</label>
+        <input id="yangzihan_reg_username" type="text" maxlength="20" placeholder="3-20 位字母、数字或下划线">
+      </div>
+      <div class="yangzihan_field">
+        <label for="yangzihan_reg_nickname">昵称</label>
+        <input id="yangzihan_reg_nickname" type="text" maxlength="20" placeholder="展示在微博上的昵称">
+      </div>
+      <div class="yangzihan_field">
+        <label for="yangzihan_reg_password">密码</label>
+        <input id="yangzihan_reg_password" type="password" placeholder="不少于 6 位">
+      </div>
+      <div class="yangzihan_field">
+        <label for="yangzihan_reg_confirm">确认密码</label>
+        <input id="yangzihan_reg_confirm" type="password" placeholder="请再次输入密码">
+      </div>
+      <div class="yangzihan_field">
+        <label for="yangzihan_reg_captcha">图形验证码</label>
+        <div class="yangzihan_captcha_row">
+          <input id="yangzihan_reg_captcha" type="text" maxlength="4" placeholder="请输入右侧验证码">
+          <canvas id="yangzihan_reg_canvas" width="110" height="40" title="点击刷新验证码"></canvas>
+        </div>
+      </div>
+      <label class="yangzihan_agree"><input id="yangzihan_reg_agree" type="checkbox">我已阅读并同意《微博服务协议》</label>
+      <div class="yangzihan_error" id="yangzihan_reg_error"></div>
+      <button class="yangzihan_auth_btn" id="yangzihan_reg_btn" type="submit">注 册</button>
+    </form>
+    <div class="yangzihan_auth_links">
+      <span>已有账号？<a href="login.html">立即登录</a></span>
+      <a href="index.html">返回首页</a>
+    </div>
+  </div>
+</main>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script src="js/yangzihan_mobile.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 注册页脚本 */
+var yangzihan_regCode = '';
+var yangzihan_regCanvas = document.getElementById('yangzihan_reg_canvas');
+
+function yangzihan_drawRegCaptcha() {
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  yangzihan_regCode = '';
+  var ctx = yangzihan_regCanvas.getContext('2d');
+  ctx.fillStyle = '#161619';
+  ctx.fillRect(0, 0, yangzihan_regCanvas.width, yangzihan_regCanvas.height);
+  for (var i = 0; i < 4; i++) {
+    var ch = chars.charAt(Math.floor(Math.random() * chars.length));
+    yangzihan_regCode += ch;
+    ctx.save();
+    ctx.translate(14 + i * 24, 26);
+    ctx.rotate((Math.random() - 0.5) * 0.5);
+    ctx.font = 'bold ' + (20 + Math.random() * 4) + 'px Arial';
+    ctx.fillStyle = ['#ff8200', '#ffb020', '#ff9a3c', '#ffd166'][i % 4];
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  }
+  for (var j = 0; j < 5; j++) {
+    ctx.strokeStyle = 'rgba(255,255,255,.15)';
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * 110, Math.random() * 40);
+    ctx.lineTo(Math.random() * 110, Math.random() * 40);
+    ctx.stroke();
+  }
+}
+yangzihan_regCanvas.addEventListener('click', yangzihan_drawRegCaptcha);
+yangzihan_drawRegCaptcha();
+
+document.getElementById('yangzihan_register_form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var errEl = document.getElementById('yangzihan_reg_error');
+  var btn = document.getElementById('yangzihan_reg_btn');
+  var username = document.getElementById('yangzihan_reg_username').value.trim();
+  var nickname = document.getElementById('yangzihan_reg_nickname').value.trim();
+  var password = document.getElementById('yangzihan_reg_password').value;
+  var confirm = document.getElementById('yangzihan_reg_confirm').value;
+  var captcha = document.getElementById('yangzihan_reg_captcha').value.trim();
+  errEl.textContent = '';
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { errEl.textContent = '用户名需为 3-20 位字母、数字或下划线'; return; }
+  if (!nickname) { errEl.textContent = '请输入昵称'; return; }
+  if (password.length < 6) { errEl.textContent = '密码长度不能少于 6 位'; return; }
+  if (password !== confirm) { errEl.textContent = '两次输入的密码不一致'; return; }
+  if (captcha.toUpperCase() !== yangzihan_regCode.toUpperCase()) {
+    errEl.textContent = '图形验证码错误';
+    yangzihan_drawRegCaptcha();
+    return;
+  }
+  if (!document.getElementById('yangzihan_reg_agree').checked) {
+    errEl.textContent = '请先同意《微博服务协议》';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '注册中...';
+  try {
+    var res = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username, nickname: nickname, password: password })
+    });
+    var data = await res.json();
+    console.log('[注册]', data);
+    if (data.code === 0) {
+      localStorage.setItem('yangzihan_token', data.data.token);
+      localStorage.setItem('yangzihan_user', JSON.stringify(data.data.user));
+      location.href = 'me.html';
+    } else {
+      errEl.textContent = data.msg || '注册失败';
+      yangzihan_drawRegCaptcha();
+    }
+  } catch (err) {
+    console.error(err);
+    errEl.textContent = '网络错误，请稍后重试';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '注 册';
+  }
+});
+</script>
+</body>
+</html>

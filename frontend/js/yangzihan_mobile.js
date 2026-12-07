@@ -5,8 +5,9 @@
     { file: 'index.html', name: '首页', icon: 'icon-shouyechangguishouye' },
     { file: 'hot.html', name: '热搜', icon: 'icon-remen' },
     { file: 'news.html', name: '新闻', icon: 'icon-diqiu' },
-    { file: 'article.html', name: '图文', icon: 'icon-shenghuo' },
-    { file: 'profile.html', name: '我的', icon: 'icon-wode' }
+    { file: 'discover.html', name: '发现', icon: 'icon-sousuo' },
+    { file: 'messages.html', name: '消息', icon: 'icon-xiaoxi' },
+    { file: 'me.html', name: '我的', icon: 'icon-wode' }
   ];
 
   var currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();

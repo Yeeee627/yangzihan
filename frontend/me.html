@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+<meta charset="UTF-8">
+<title>我的 - 杨紫涵微博模仿 24001010129</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/yangzihan_style.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
+<style>
+/* 我的页面专用样式 */
+.yangzihan_me_page { max-width: 760px; margin: 0 auto; padding: 16px 16px 10px; }
+.yangzihan_me_card {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; padding: 16px; margin-bottom: 12px;
+}
+.yangzihan_me_head { display: flex; align-items: flex-start; gap: 14px; }
+.yangzihan_me_avatar {
+  width: 68px; height: 68px; border-radius: 50%; overflow: hidden;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 24px; font-weight: 700;
+  background: linear-gradient(135deg, #ff9a3c, #ff6a00);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.yangzihan_me_avatar img { width: 100%; height: 100%; object-fit: cover; }
+.yangzihan_me_info { flex: 1; min-width: 0; }
+.yangzihan_me_name {
+  font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+}
+.yangzihan_me_v {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffd06b, #ff8a00);
+  color: #7a3b00; font-size: 9px; font-weight: 700;
+}
+.yangzihan_me_bio { font-size: 12px; color: var(--yz_muted); margin-top: 4px; }
+.yangzihan_me_online {
+  display: inline-block; margin-top: 6px; padding: 1px 9px;
+  border-radius: 10px; border: 1px solid var(--yz_line);
+  font-size: 11px; color: var(--yz_muted);
+}
+.yangzihan_me_heads { display: flex; gap: 14px; color: var(--yz_muted); font-size: 18px; }
+.yangzihan_me_vip {
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+  background:
+    radial-gradient(circle at 78% 30%, rgba(255, 120, 150, .35), transparent 42%),
+    linear-gradient(120deg, #5c1a26, #8e2c3f 55%, #6d1d2c);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.yangzihan_me_vip h4 { color: #ffd9a0; font-size: 14px; font-weight: 700; }
+.yangzihan_me_vip p { color: #f3c2a3; font-size: 11px; margin-top: 3px; }
+.yangzihan_me_vip button {
+  flex-shrink: 0; background: rgba(255,255,255,.92); color: #a3302f;
+  border: none; border-radius: 14px; padding: 5px 14px;
+  font-size: 12px; cursor: pointer; font-weight: 600;
+}
+.yangzihan_me_stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+.yangzihan_me_stat { text-align: center; padding: 4px 0; cursor: pointer; }
+.yangzihan_me_stat strong { display: block; font-size: 18px; font-weight: 700; color: var(--yz_text); }
+.yangzihan_me_stat span { font-size: 11px; color: var(--yz_muted); }
+.yangzihan_me_grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px;
+}
+.yangzihan_me_entry {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  font-size: 12px; color: var(--yz_text); cursor: pointer;
+}
+.yangzihan_me_entry:hover { color: var(--yz_hot); }
+.yangzihan_me_entry i {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: #202024; display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 20px; color: #d8d8dd;
+  transition: background .15s;
+}
+.yangzihan_me_entry:hover i { background: #2a2a30; color: var(--yz_hot); }
+.yangzihan_me_sec_head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.yangzihan_me_sec_head h3 { font-size: 14px; font-weight: 700; }
+.yangzihan_me_sec_head a { font-size: 12px; color: var(--yz_muted); }
+.yangzihan_me_visits { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 4px; }
+.yangzihan_me_visit { flex-shrink: 0; width: 58px; text-align: center; cursor: pointer; }
+.yangzihan_me_visit_avatar {
+  width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 18px; margin: 0 auto 6px;
+}
+.yangzihan_me_visit_name {
+  font-size: 11px; color: var(--yz_text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.yangzihan_me_visit_sub { font-size: 10px; color: var(--yz_subtle); }
+.yangzihan_me_addbar {
+  display: flex; align-items: center; gap: 8px;
+  border-top: 1px solid var(--yz_line); margin-top: 14px; padding-top: 12px;
+  font-size: 12px; color: var(--yz_muted);
+}
+.yangzihan_me_addbar a { color: var(--yz_hot); }
+.yangzihan_me_addbar .x { margin-left: auto; color: var(--yz_subtle); cursor: pointer; }
+.yangzihan_me_tasktabs {
+  display: flex; gap: 22px; border-bottom: 1px solid var(--yz_line);
+  margin: -4px 0 12px;
+}
+.yangzihan_me_tasktab {
+  position: relative; padding: 8px 0 10px; font-size: 13px;
+  color: var(--yz_muted); cursor: pointer;
+}
+.yangzihan_me_tasktab.yz_active { color: var(--yz_text); font-weight: 600; }
+.yangzihan_me_tasktab.yz_active::after {
+  content: ""; position: absolute; left: 50%; bottom: -1px;
+  transform: translateX(-50%); width: 20px; height: 3px;
+  border-radius: 2px; background: var(--yz_hot);
+}
+.yangzihan_me_task { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.yangzihan_me_task_icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #202024; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #ffcf8a; flex-shrink: 0;
+}
+.yangzihan_me_task_body { flex: 1; min-width: 0; }
+.yangzihan_me_task_title { font-size: 13px; color: var(--yz_text); }
+.yangzihan_me_task_sub { font-size: 11px; color: var(--yz_hot); margin-top: 2px; }
+.yangzihan_me_task_btn {
+  flex-shrink: 0; background: var(--yz_hot); color: #fff; border: none;
+  border-radius: 14px; padding: 5px 14px; font-size: 12px; cursor: pointer;
+}
+.yangzihan_me_task_more {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid var(--yz_line); background: transparent;
+  color: var(--yz_muted); font-size: 11px; cursor: pointer;
+}
+@media (max-width: 768px) {
+  .yangzihan_me_page { padding-top: 62px; }
+}
+@media (max-width: 480px) {
+  .yangzihan_me_page { padding: 62px 12px 10px; }
+  .yangzihan_me_card { padding: 14px 12px; }
+  .yangzihan_me_grid { gap: 14px 4px; }
+  .yangzihan_me_entry i { width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+
+<header class="yz_topbar">
+  <div class="yz_shell yz_topbar_inner">
+    <a href="index.html" class="yz_logo"><i class="iconfont icon-weibo"></i></a>
+    <nav class="yz_topnav">
+      <a href="index.html">首页</a>
+      <a href="hot.html">热搜</a>
+      <a href="news.html">新闻</a>
+      <a href="discover.html">发现</a>
+      <a href="messages.html">消息</a>
+      <a href="me.html" class="yz_active">我的</a>
+      <a href="admin.html">后台</a>
+    </nav>
+    <div class="yz_topsearch">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索微博、用户...">
+    </div>
+    <div class="yz_top_actions">
+      <button id="yz_publish_btn">发布</button>
+      <a href="profile.html?uid=1" class="yz_avatar_small">杨</a>
+    </div>
+  </div>
+</header>
+
+<div class="yangzihan_me_page">
+  <section class="yangzihan_me_card">
+    <div class="yangzihan_me_head">
+      <a class="yangzihan_me_avatar" href="profile.html?uid=1"><img src="images/yz_profile_avatar.jpg" alt="头像"></a>
+      <div class="yangzihan_me_info">
+        <a class="yangzihan_me_name" href="profile.html?uid=1" style="color:var(--yz_text)">
+          杨紫涵 <span class="yangzihan_me_v">V</span>
+        </a>
+        <div class="yangzihan_me_bio">简介：记录生活，分享热爱</div>
+        <div class="yangzihan_me_online">在线 &gt;</div>
+      </div>
+      <div class="yangzihan_me_heads">
+        <i class="iconfont icon-wode" title="添加好友"></i>
+        <i class="iconfont icon-a-088_wenyu" title="二维码"></i>
+        <i class="iconfont icon-remen" title="设置"></i>
+      </div>
+    </div>
+  </section>
+
+  <div class="yangzihan_me_vip">
+    <div>
+      <h4>领会员 · 点亮 VIP 皇冠</h4>
+      <p>开通会员，畅享置顶、装扮等专属权益</p>
+    </div>
+    <button type="button">速领</button>
+  </div>
+
+  <section class="yangzihan_me_card">
+    <div class="yangzihan_me_stats">
+      <a class="yangzihan_me_stat" href="profile.html?uid=1"><strong id="yangzihan_me_posts">0</strong><span>微博</span></a>
+      <a class="yangzihan_me_stat" href="profile.html?uid=1"><strong id="yangzihan_me_following">0</strong><span>关注</span></a>
+      <a class="yangzihan_me_stat" href="profile.html?uid=1"><strong id="yangzihan_me_followers">0</strong><span>粉丝</span></a>
+      <a class="yangzihan_me_stat" href="profile.html?uid=1"><strong>27</strong><span>访客</span></a>
+    </div>
+  </section>
+
+  <section class="yangzihan_me_card">
+    <div class="yangzihan_me_grid">
+      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-shenghuo"></i>我的相册</a>
+      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-remen"></i>赞/收藏</a>
+      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-diqiu"></i>浏览记录</a>
+      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-a-088_wenyu"></i>草稿箱</a>
+      <div class="yangzihan_me_entry"><i>¥</i>我的钱包</div>
+      <div class="yangzihan_me_entry"><i>购</i>微博购订单</div>
+      <a class="yangzihan_me_entry" href="admin.html"><i>创</i>创作中心</a>
+      <div class="yangzihan_me_entry"><i>肤</i>个性皮肤</div>
+    </div>
+  </section>
+
+  <section class="yangzihan_me_card">
+    <div class="yangzihan_me_sec_head">
+      <h3>我的经常访问</h3>
+      <a href="profile.html?uid=1">查看全部 &gt;</a>
+    </div>
+    <div class="yangzihan_me_visits" id="yangzihan_me_visits"></div>
+    <div class="yangzihan_me_addbar" id="yangzihan_me_addbar">
+      添加桌面组件，随时关注博主动态
+      <a href="javascript:void(0)">去添加 &gt;</a>
+      <span class="x" id="yangzihan_me_addclose">✕</span>
+    </div>
+  </section>
+
+  <section class="yangzihan_me_card">
+    <div class="yangzihan_me_tasktabs" id="yangzihan_me_tasktabs">
+      <div class="yangzihan_me_tasktab yz_active">用户任务</div>
+      <div class="yangzihan_me_tasktab">微博购</div>
+      <div class="yangzihan_me_tasktab">短剧</div>
+      <div class="yangzihan_me_tasktab">稀缺装扮</div>
+    </div>
+    <div class="yangzihan_me_task">
+      <div class="yangzihan_me_task_icon">签</div>
+      <div class="yangzihan_me_task_body">
+        <div class="yangzihan_me_task_title">每日签到领奖励</div>
+        <div class="yangzihan_me_task_sub">点击领 0.08 元</div>
+      </div>
+      <button class="yangzihan_me_task_btn" type="button">签到</button>
+    </div>
+    <div class="yangzihan_me_task">
+      <div class="yangzihan_me_task_icon">数</div>
+      <div class="yangzihan_me_task_body">
+        <div class="yangzihan_me_task_title">微博数独</div>
+        <div class="yangzihan_me_task_sub">解谜更解压</div>
+      </div>
+      <button class="yangzihan_me_task_more" type="button">更多</button>
+    </div>
+  </section>
+</div>
+
+<footer class="yz_footer">
+  姓名：杨紫涵 &nbsp;|&nbsp; 学号：24001010129 &nbsp;|&nbsp; 微博模仿课程作业
+</footer>
+
+<script src="js/yangzihan_api.js"></script>
+<script src="js/yangzihan_main.js"></script>
+<script src="js/yangzihan_mobile.js"></script>
+<script>
+/* 姓名：杨紫涵 | 学号：24001010129 | 我的页面脚本 */
+var yangzihan_visitNames = ['吃饭要拌面', 'THE_S14', '娱酥酥', 'Laupeus', '观剧唠点啥', '追星不E'];
+
+async function loadMeInfo() {
+  try {
+    var u = await yz_api_get('/api/user/1');
+    document.getElementById('yangzihan_me_followers').textContent = yz_num(u.followers || 0);
+    document.getElementById('yangzihan_me_following').textContent = yz_num(u.following || 0);
+    document.getElementById('yangzihan_me_posts').textContent = yz_num(u.posts_count || 0);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function renderVisits() {
+  document.getElementById('yangzihan_me_visits').innerHTML = yangzihan_visitNames.map(function (name) {
+    var color = yz_avatarColor(name);
+    return '<a class="yangzihan_me_visit" href="profile.html?uid=2">' +
+      '<div class="yangzihan_me_visit_avatar" style="background:' + color + '">' + yz_escape(name.charAt(0)) + '</div>' +
+      '<div class="yangzihan_me_visit_name">' + yz_escape(name) + '</div>' +
+      '<div class="yangzihan_me_visit_sub">访问 1 次</div>' +
+    '</a>';
+  }).join('');
+}
+
+document.getElementById('yangzihan_me_addclose').addEventListener('click', function () {
+  document.getElementById('yangzihan_me_addbar').style.display = 'none';
+});
+
+document.getElementById('yangzihan_me_tasktabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.yangzihan_me_tasktab');
+  if (!tab) return;
+  document.querySelectorAll('.yangzihan_me_tasktab').forEach(function (t) { t.classList.remove('yz_active'); });
+  tab.classList.add('yz_active');
+});
+
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.yangzihan_me_task_btn');
+  if (!btn) return;
+  if (btn.textContent === '签到') {
+    btn.textContent = '已签到';
+    btn.style.background = '#2a2a30';
+    btn.style.color = '#8b8b92';
+  }
+});
+
+loadMeInfo();
+renderVisits();
+</script>
+</body>
+</html>

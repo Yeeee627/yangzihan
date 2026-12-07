@@ -1,12 +1,199 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 姓名：杨紫涵 | 学号：24001010129 -->
+<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
 <head>
 <meta charset="UTF-8">
 <title>个人主页 - 杨紫涵微博模仿 24001010129</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/yangzihan_style.css">
 <link rel="stylesheet" href="fonts/iconfont.css">
+<style>
+/* 个人主页专用样式 */
+.yz_main { padding-left: 16px; padding-right: 16px; }
+.yangzihan_pf_page { max-width: 760px; margin: 0 auto; padding: 14px 16px 10px; }
+.yangzihan_pf_back {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--yz_muted); margin-bottom: 10px; cursor: pointer;
+}
+.yangzihan_pf_back:hover { color: var(--yz_hot); }
+.yangzihan_pf_card {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; overflow: hidden; margin-bottom: 12px;
+}
+.yangzihan_pf_cover { height: 240px; background: #1b1b1f; }
+.yangzihan_pf_cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yangzihan_pf_body { padding: 0 18px 16px; }
+.yangzihan_pf_avatar {
+  width: 86px; height: 86px; border-radius: 50%; margin-top: -43px;
+  border: 3px solid var(--yz_panel); overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 30px; font-weight: 700;
+  background: linear-gradient(135deg, #ff9a3c, #ff6a00);
+}
+.yangzihan_pf_avatar img { width: 100%; height: 100%; object-fit: cover; }
+.yangzihan_pf_top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 14px; margin-top: 10px;
+}
+.yangzihan_pf_name {
+  font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+}
+.yangzihan_pf_v {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffd06b, #ff8a00);
+  color: #7a3b00; font-size: 9px; font-weight: 700;
+}
+.yangzihan_pf_open {
+  font-size: 10px; color: var(--yz_hot); border: 1px solid rgba(255,130,0,.45);
+  border-radius: 8px; padding: 0 5px; font-weight: 400;
+}
+.yangzihan_pf_online {
+  display: inline-block; margin-top: 6px; padding: 1px 9px;
+  border: 1px solid var(--yz_line); border-radius: 10px;
+  color: var(--yz_muted); font-size: 11px;
+}
+.yangzihan_pf_stats { display: flex; gap: 22px; margin-top: 10px; }
+.yangzihan_pf_stat { font-size: 12px; color: var(--yz_muted); }
+.yangzihan_pf_stat strong { color: var(--yz_text); font-size: 15px; font-weight: 700; margin-right: 4px; }
+.yangzihan_pf_play {
+  display: inline-block; margin-top: 10px; padding: 2px 10px;
+  border-radius: 3px; background: rgba(255,130,0,.12);
+  color: var(--yz_hot); font-size: 11px;
+}
+.yangzihan_pf_actions { display: flex; gap: 10px; flex-shrink: 0; }
+.yangzihan_pf_actions button {
+  height: 32px; padding: 0 18px; border-radius: 16px;
+  font-size: 13px; cursor: pointer; border: none;
+}
+.yangzihan_pf_actions .main { background: var(--yz_hot); color: #fff; }
+.yangzihan_pf_actions .main:hover { opacity: .88; }
+.yangzihan_pf_actions .ghost {
+  background: transparent; color: var(--yz_text); border: 1px solid var(--yz_line);
+}
+.yangzihan_pf_actions .ghost:hover { border-color: var(--yz_hot); color: var(--yz_hot); }
+.yangzihan_pf_tabs {
+  display: flex; gap: 28px; padding: 0 18px;
+  border-top: 1px solid var(--yz_line); border-bottom: 1px solid var(--yz_line);
+}
+.yangzihan_pf_tab {
+  position: relative; padding: 12px 0; font-size: 14px;
+  color: var(--yz_muted); cursor: pointer;
+}
+.yangzihan_pf_tab.yz_active { color: var(--yz_text); font-weight: 700; }
+.yangzihan_pf_tab.yz_active::after {
+  content: ""; position: absolute; left: 50%; bottom: -1px;
+  transform: translateX(-50%); width: 22px; height: 3px;
+  border-radius: 2px; background: var(--yz_hot);
+}
+.yangzihan_pf_toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 10px; font-size: 13px; color: var(--yz_text);
+}
+.yangzihan_pf_toolbar span { color: var(--yz_muted); font-size: 12px; cursor: pointer; }
+.yangzihan_pf_promo { margin: 0 18px 12px; border-radius: 8px; overflow: hidden; }
+.yangzihan_pf_promo img { width: 100%; display: block; }
+.yangzihan_pf_promo_text {
+  background: linear-gradient(100deg, #16324f, #1d4a6e 60%, #16324f);
+  padding: 14px 16px; font-size: 13px; color: #cfe6ff;
+}
+.yangzihan_pf_promo_text b { display: block; font-size: 15px; color: #fff; margin-bottom: 2px; }
+.yangzihan_pf_quick {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--yz_line); margin: 0 18px 14px; border-radius: 8px; overflow: hidden;
+}
+.yangzihan_pf_quick div {
+  background: var(--yz_panel_r); text-align: center; padding: 12px;
+  font-size: 13px; color: var(--yz_text); cursor: pointer;
+}
+.yangzihan_pf_quick div:hover { color: var(--yz_hot); }
+.yangzihan_pf_posts { padding: 0 14px 8px; }
+.yangzihan_pf_post { padding: 14px 4px; border-bottom: 1px solid var(--yz_line); }
+.yangzihan_pf_post:last-child { border-bottom: none; }
+.yangzihan_pf_post_head { display: flex; gap: 10px; margin-bottom: 8px; }
+.yangzihan_pf_post_avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 14px; overflow: hidden;
+}
+.yangzihan_pf_post_avatar img { width: 100%; height: 100%; object-fit: cover; }
+.yangzihan_pf_post_name { font-size: 14px; color: var(--yz_hot); font-weight: 600; }
+.yangzihan_pf_post_sub { font-size: 11px; color: var(--yz_subtle); }
+.yangzihan_pf_post_text { font-size: 14px; line-height: 1.75; color: var(--yz_text); }
+.yangzihan_pf_post_img {
+  margin-top: 10px; border-radius: 8px; overflow: hidden; max-width: 420px;
+  background: #202024;
+}
+.yangzihan_pf_post_img img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+.yangzihan_pf_post_actions {
+  display: flex; gap: 42px; margin-top: 10px; color: var(--yz_muted); font-size: 12px;
+}
+.yangzihan_pf_post_actions span { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.yangzihan_pf_post_actions span:hover { color: var(--yz_hot); }
+.yangzihan_pf_album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 18px 16px; }
+.yangzihan_pf_album div { aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #202024; }
+.yangzihan_pf_album img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yangzihan_pf_search {
+  width: 170px; height: 28px; background: #101013;
+  border: 1px solid var(--yz_line); border-radius: 14px;
+  color: var(--yz_text); font-size: 12px; padding: 0 14px; outline: none;
+}
+.yangzihan_pf_search:focus { border-color: var(--yz_hot); }
+.yangzihan_pf_rec {
+  background: var(--yz_panel); border: 1px solid var(--yz_line);
+  border-radius: 10px; padding: 14px; margin-bottom: 12px;
+}
+.yangzihan_pf_rec_head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.yangzihan_pf_rec_head h3 { font-size: 14px; font-weight: 700; }
+.yangzihan_pf_rec_head span { font-size: 12px; color: var(--yz_muted); cursor: pointer; }
+.yangzihan_pf_rec_head span:hover { color: var(--yz_hot); }
+.yangzihan_pf_person { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.yangzihan_pf_person_avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px;
+}
+.yangzihan_pf_person_info { flex: 1; min-width: 0; }
+.yangzihan_pf_person_name {
+  font-size: 13px; color: var(--yz_text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.yangzihan_pf_person_desc { font-size: 11px; color: var(--yz_subtle); }
+.yangzihan_pf_follow {
+  flex-shrink: 0; background: transparent; color: var(--yz_hot);
+  border: 1px solid var(--yz_hot); border-radius: 14px;
+  padding: 3px 11px; font-size: 12px; cursor: pointer;
+}
+.yangzihan_pf_follow.yz_followed { color: var(--yz_muted); border-color: var(--yz_line); }
+.yangzihan_pf_advert {
+  border-radius: 10px; padding: 18px 14px; min-height: 110px;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(255, 160, 90, .28), transparent 45%),
+    linear-gradient(125deg, #241d16, #3a2a1c);
+  border: 1px solid #3a2f22;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+}
+.yangzihan_pf_advert b { font-size: 14px; color: #ffcf8a; }
+.yangzihan_pf_advert p { font-size: 11px; color: #b99a78; }
+.yangzihan_pf_advert a { font-size: 11px; color: var(--yz_hot); margin-top: 4px; }
+@media (max-width: 768px) {
+  .yz_main { padding-left: 12px; padding-right: 12px; }
+  .yangzihan_pf_page { padding-top: 62px; }
+}
+@media (max-width: 480px) {
+  .yangzihan_pf_page { padding: 62px 12px 10px; }
+  .yangzihan_pf_cover { height: 150px; }
+  .yangzihan_pf_avatar { width: 72px; height: 72px; margin-top: -36px; font-size: 26px; }
+  .yangzihan_pf_top { flex-direction: column; }
+  .yangzihan_pf_actions { width: 100%; }
+  .yangzihan_pf_actions button { flex: 1; }
+  .yangzihan_pf_tabs { gap: 20px; }
+  .yangzihan_pf_stats { gap: 14px; flex-wrap: wrap; }
+}
+</style>
 </head>
 <body>
 
@@ -17,81 +204,95 @@
       <a href="index.html">首页</a>
       <a href="hot.html">热搜</a>
       <a href="news.html">新闻</a>
-      <a href="article.html">图文</a>
-      <a href="profile.html" class="yz_active">我的</a>
+      <a href="discover.html">发现</a>
+      <a href="messages.html">消息</a>
+      <a href="me.html">我的</a>
       <a href="admin.html">后台</a>
     </nav>
     <div class="yz_topsearch">
-      <input id="yz_topsearch_input" type="text" placeholder="搜索...">
+      <input id="yz_topsearch_input" type="text" placeholder="搜索微博、用户...">
     </div>
     <div class="yz_top_actions">
-      <a href="profile.html" class="yz_avatar_small">杨</a>
+      <button id="yz_publish_btn">发布</button>
+      <a href="me.html" class="yz_avatar_small">杨</a>
     </div>
   </div>
 </header>
 
-<div class="yz_shell yz_main yz_profile_main">
-  <aside class="yz_leftnav yz_profile_nav">
-    <div class="yz_profile_nav_title">个人主页</div>
-    <ul>
-      <li><a href="profile.html?uid=1" class="yz_active"><i class="iconfont icon-wode"></i>我的主页</a></li>
-      <li><a href="#" onclick="return false"><i class="iconfont icon-remen"></i>我的关注</a></li>
-      <li><a href="#" onclick="return false"><i class="iconfont icon-weixin"></i>我的粉丝</a></li>
-      <li><a href="#" onclick="return false"><i class="iconfont icon-diqiu"></i>我的经常访问</a></li>
-      <li><a href="#" onclick="return false"><i class="iconfont icon-shenghuo"></i>我的收藏</a></li>
-      <li><a href="#" onclick="return false"><i class="iconfont icon-tiyu"></i>我的赞</a></li>
-      <li><a href="#" onclick="return false"><i class="iconfont icon-a-088_wenyu"></i>创作者中心</a></li>
-    </ul>
+<div class="yz_shell yz_main">
+  <aside class="yz_leftnav">
+    <div class="yz_nav_group">
+      <div class="yz_nav_head">个人主页</div>
+      <ul>
+        <li><a href="profile.html?uid=1" class="yz_active"><i class="iconfont icon-wode"></i>我的主页</a></li>
+        <li><a href="profile.html?uid=1"><i class="iconfont icon-xiaoxi"></i>我的关注</a></li>
+        <li><a href="profile.html?uid=1"><i class="iconfont icon-remen"></i>我的粉丝</a></li>
+        <li><a href="me.html"><i class="iconfont icon-diqiu"></i>我的经常访问</a></li>
+        <li><a href="me.html"><i class="iconfont icon-shenghuo"></i>我的收藏</a></li>
+        <li><a href="me.html"><i class="iconfont icon-tiyu"></i>我的赞</a></li>
+        <li><a href="admin.html"><i class="iconfont icon-a-088_wenyu"></i>创作者中心</a></li>
+      </ul>
+    </div>
   </aside>
-
   <main class="yz_content">
-    <div class="yz_profile_card">
-      <div class="yz_profile_cover">
-        <a class="yz_profile_back" href="index.html"><i class="iconfont icon-shouyechangguishouye"></i> 返回</a>
-        <div class="yz_profile_avatar" id="yz_profile_avatar">杨</div>
-      </div>
-      <div class="yz_profile_body">
-        <div class="yz_profile_name_row">
-          <h2 id="yz_profile_name">加载中...</h2>
-          <span class="yz_v_badge">V</span>
-        </div>
-        <div class="yz_profile_stats">
-          <span><strong id="yz_stat_followers">0</strong>粉丝</span>
-          <span><strong id="yz_stat_following">0</strong>关注</span>
-          <span><strong id="yz_stat_engage">0</strong>转评赞</span>
-        </div>
-        <div class="yz_profile_chip"><i class="iconfont icon-remen"></i> 微博累计阅读量 <span id="yz_stat_views">0</span></div>
-        <div class="yz_profile_bio"><i class="iconfont icon-wode"></i><span id="yz_profile_bio">这个人很懒，什么都没留下</span></div>
-      </div>
-      <div class="yz_profile_tabs" id="yz_profile_tabs">
-        <div class="yz_ptab" data-key="featured">精选</div>
-        <div class="yz_ptab yz_ptab_active" data-key="posts">微博</div>
-        <div class="yz_ptab" data-key="video">视频</div>
-        <div class="yz_ptab" data-key="album">相册</div>
-      </div>
-    </div>
+    <a class="yangzihan_pf_back" href="javascript:history.back()">‹ 返回</a>
 
-    <div class="yz_panel yz_profile_feed">
-      <div class="yz_feed_toolbar" id="yz_feed_toolbar">
-        <div class="yz_feed_title"><span id="yz_feed_title">全部微博</span> <span class="yz_feed_count" id="yz_feed_count">(0)</span></div>
-        <div class="yz_feed_search"><input id="yz_my_search" type="text" placeholder="搜索我的微博"></div>
+    <section class="yangzihan_pf_card">
+    <div class="yangzihan_pf_cover"><img src="images/yz_profile_cover.jpg" alt="主页封面"></div>
+    <div class="yangzihan_pf_body">
+      <div class="yangzihan_pf_avatar" id="yangzihan_pf_avatar">杨</div>
+      <div class="yangzihan_pf_top">
+        <div>
+          <div class="yangzihan_pf_name" id="yangzihan_pf_name">加载中...</div>
+          <div class="yangzihan_pf_online">在线 &gt;</div>
+          <div class="yangzihan_pf_stats">
+            <span class="yangzihan_pf_stat"><strong id="yangzihan_pf_followers">0</strong>粉丝</span>
+            <span class="yangzihan_pf_stat"><strong id="yangzihan_pf_following">0</strong>关注</span>
+            <span class="yangzihan_pf_stat"><strong id="yangzihan_pf_likes">0</strong>转评赞</span>
+          </div>
+          <span class="yangzihan_pf_play">视频累计播放量 3032</span>
+        </div>
+        <div class="yangzihan_pf_actions" id="yangzihan_pf_actions"></div>
       </div>
-      <div id="yz_user_posts"><div class="yz_skeleton" style="height:100px"></div></div>
     </div>
+    <div class="yangzihan_pf_tabs" id="yangzihan_pf_tabs">
+      <div class="yangzihan_pf_tab" data-pane="pick">精选</div>
+      <div class="yangzihan_pf_tab yz_active" data-pane="posts">微博</div>
+      <div class="yangzihan_pf_tab" data-pane="video">视频</div>
+      <div class="yangzihan_pf_tab" data-pane="album">相册</div>
+    </div>
+    <div class="yangzihan_pf_toolbar">
+      <strong id="yangzihan_pf_postcount">全部微博 (0)</strong>
+      <input class="yangzihan_pf_search" id="yangzihan_pf_search" type="text" placeholder="搜索我的微博">
+    </div>
+    <div class="yangzihan_pf_promo" id="yangzihan_pf_promo">
+      <div class="yangzihan_pf_promo_text"><b>那年今天</b>那年的你在今天有什么动态　<span style="color:#ffd166">GO &gt;</span></div>
+    </div>
+    <div class="yangzihan_pf_quick">
+      <div>管理定时发博</div>
+      <div>草稿箱</div>
+    </div>
+    <div class="yangzihan_pf_posts" id="yangzihan_pf_posts"></div>
+    <div class="yangzihan_pf_album yz_hide" id="yangzihan_pf_album">
+      <div><img src="images/yz_article_1.jpg" alt="相册"></div>
+      <div><img src="images/yz_article_2.jpg" alt="相册"></div>
+      <div><img src="images/yz_article_3.jpg" alt="相册"></div>
+    </div>
+  </section>
   </main>
 
   <aside class="yz_sidebar">
-    <div class="yz_panel">
-      <div class="yz_reco_head">
-        <div class="yz_panel_title">你可能感兴趣的人</div>
-        <span class="yz_reco_refresh" id="yz_reco_refresh">换一换</span>
+    <div class="yangzihan_pf_rec">
+      <div class="yangzihan_pf_rec_head">
+        <h3>你可能感兴趣的人</h3>
+        <span onclick="loadPeople()">换一换</span>
       </div>
-      <div id="yz_reco_users"><div class="yz_skeleton" style="height:60px"></div></div>
+      <div id="yangzihan_pf_people"></div>
     </div>
-    <div class="yz_panel yz_profile_links">
-      <a href="#" onclick="return false">帮助中心</a><a href="#" onclick="return false">微博客服</a><a href="#" onclick="return false">合作&amp;服务</a><br>
-      <a href="#" onclick="return false">关于微博</a><a href="#" onclick="return false">广告营销</a><a href="#" onclick="return false">开放平台</a><br>
-      © 2026 杨紫涵 · 微博模仿课程作业
+    <div class="yangzihan_pf_advert">
+      <b>微博会员 · 专属装扮</b>
+      <p>开通会员，解锁个性皮肤与置顶权益</p>
+      <a href="javascript:void(0)">立即开通 &gt;</a>
     </div>
   </aside>
 </div>
@@ -106,148 +307,167 @@
 <script>
 /* 姓名：杨紫涵 | 学号：24001010129 | 个人主页脚本 */
 var uid = yz_getQuery('uid') || 1;
-var yzAllPosts = [];
-var yzCurrentTab = 'posts';
-var yzSearchKeyword = '';
+var yangzihan_isSelf = String(uid) === '1';
+var yangzihan_mediaPool = ['images/yz_article_1.jpg', 'images/yz_article_2.jpg', 'images/yz_article_3.jpg'];
+var yangzihan_posts = [];
 
 async function loadProfile() {
   try {
     var u = await yz_api_get('/api/user/' + uid);
-    var name = u.nickname || u.username || '';
+    var name = u.nickname || u.username || '微博用户';
     document.title = name + ' - 微博';
-    var avatar = document.getElementById('yz_profile_avatar');
-    avatar.textContent = name.charAt(0);
-    avatar.style.background = yz_avatarColor(name);
-    document.getElementById('yz_profile_name').textContent = name;
-    document.getElementById('yz_profile_bio').textContent = u.bio || '这个人很懒，什么都没留下';
-    document.getElementById('yz_stat_followers').textContent = yz_num(u.followers || 0);
-    document.getElementById('yz_stat_following').textContent = yz_num(u.following || 0);
-    document.getElementById('yz_feed_count').textContent = '(' + (u.posts_count || 0) + ')';
+    document.getElementById('yangzihan_pf_name').innerHTML =
+      yz_escape(name) + ' <span class="yangzihan_pf_v">V</span>' + (yangzihan_isSelf ? ' <span class="yangzihan_pf_open">开通</span>' : '');
+    document.getElementById('yangzihan_pf_followers').textContent = yz_num(u.followers || 0);
+    document.getElementById('yangzihan_pf_following').textContent = yz_num(u.following || 0);
+    document.getElementById('yangzihan_pf_postcount').textContent = '全部微博 (' + (u.posts_count || 0) + ')';
+    if (yangzihan_isSelf) {
+      document.getElementById('yangzihan_pf_avatar').innerHTML = '<img src="images/yz_profile_avatar.jpg" alt="头像">';
+      document.getElementById('yangzihan_pf_actions').innerHTML =
+        '<button class="main" type="button" onclick="alert(\'编辑个人资料（示例功能）\')">编辑个人资料</button>';
+    } else {
+      var color = yz_avatarColor(name);
+      document.getElementById('yangzihan_pf_avatar').style.background = color;
+      document.getElementById('yangzihan_pf_avatar').textContent = name.charAt(0);
+      document.getElementById('yangzihan_pf_actions').innerHTML =
+        '<button class="main" type="button" id="yangzihan_pf_follow">+ 关注</button>' +
+        '<button class="ghost" type="button">私信</button>';
+    }
   } catch (err) {
     console.error(err);
-    document.getElementById('yz_profile_name').textContent = '用户加载失败';
+    document.getElementById('yangzihan_pf_name').textContent = '用户加载失败';
   }
 }
 
-function yz_postCard(p) {
-  var name = p.nickname || p.username || '用户';
+function renderPost(p) {
+  var name = p.nickname || p.username || '微博用户';
   var color = yz_avatarColor(name);
-  return '<div class="yz_post">' +
-    '<div class="yz_post_head">' +
-      '<div class="yz_post_avatar" style="background:' + color + '">' + yz_escape(name.charAt(0)) + '</div>' +
-      '<div class="yz_post_meta">' +
-        '<a class="yz_post_name">' + yz_escape(name) + '</a>' +
-        '<div class="yz_post_sub">' + yz_timeAgo(p.created_at) + ' · ' + yz_num(p.views || 0) + ' 浏览</div>' +
+  var img = Number(p.id) % 2 === 0
+    ? '<div class="yangzihan_pf_post_img"><img src="' + yangzihan_mediaPool[Number(p.id) % 3] + '" alt="微博配图" loading="lazy"></div>'
+    : '';
+  return '<div class="yangzihan_pf_post">' +
+    '<div class="yangzihan_pf_post_head">' +
+      '<a class="yangzihan_pf_post_avatar" href="profile.html?uid=' + p.user_id + '" style="background:' + color + '">' + yz_escape(name.charAt(0)) + '</a>' +
+      '<div>' +
+        '<a class="yangzihan_pf_post_name" href="profile.html?uid=' + p.user_id + '">' + yz_escape(name) + '</a>' +
+        '<div class="yangzihan_pf_post_sub">' + yz_timeAgo(p.created_at) + ' 来自 微博网页版</div>' +
       '</div>' +
     '</div>' +
-    '<div class="yz_post_content">' + yz_escape(p.content) + '</div>' +
-    '<div class="yz_post_footer">' +
-      '<div class="yz_post_action">' +
-        '<span data-like="' + p.id + '"><span class="yz_like_icon"><i class="iconfont icon-remen"></i></span><span class="yz_like_num">' + yz_num(p.likes || 0) + '</span></span>' +
-        '<span><i class="iconfont icon-xiaoxi"></i> ' + yz_num(p.comments_count || 0) + '</span>' +
-      '</div>' +
+    '<div class="yangzihan_pf_post_text">' + yz_escape(p.content) + '</div>' +
+    img +
+    '<div class="yangzihan_pf_post_actions">' +
+      '<span><i class="iconfont icon-diqiu"></i>' + yz_num(p.reposts || 0) + '</span>' +
+      '<span><i class="iconfont icon-xiaoxi"></i>' + yz_num(p.comments_count || 0) + '</span>' +
+      '<span data-like="' + p.id + '"><i class="iconfont icon-remen"></i>' + yz_num(p.likes || 0) + '</span>' +
     '</div>' +
   '</div>';
 }
 
-function renderUserPosts() {
-  var el = document.getElementById('yz_user_posts');
-  var list = yzAllPosts.filter(function (p) {
-    return !yzSearchKeyword || (p.content || '').indexOf(yzSearchKeyword) > -1;
-  });
-  if (yzCurrentTab === 'featured') {
-    list = list.slice().sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); });
-  }
-  if (list.length === 0) {
-    el.innerHTML = '<div class="yz_empty">' + (yzSearchKeyword ? '没有找到相关微博' : 'TA 还没发过微博') + '</div>';
-    return;
-  }
-  el.innerHTML = list.map(yz_postCard).join('');
-}
-
 async function loadUserPosts() {
+  var el = document.getElementById('yangzihan_pf_posts');
+  el.innerHTML = '<div class="yz_skeleton" style="height:110px;margin:12px 0"></div>';
   try {
-    var data = await yz_api_get('/api/post?user_id=' + uid + '&size=50');
-    yzAllPosts = data.list || [];
-    document.getElementById('yz_feed_count').textContent = '(' + (data.total || yzAllPosts.length) + ')';
-    var likes = 0, comments = 0, views = 0;
-    yzAllPosts.forEach(function (p) {
-      likes += Number(p.likes || 0);
-      comments += Number(p.comments_count || 0);
-      views += Number(p.views || 0);
-    });
-    document.getElementById('yz_stat_engage').textContent = yz_num(likes + comments);
-    document.getElementById('yz_stat_views').textContent = yz_num(views);
-    renderUserPosts();
+    var data = await yz_api_get('/api/post?user_id=' + uid + '&size=10');
+    yangzihan_posts = data.list || [];
+    if (yangzihan_posts.length === 0) {
+      el.innerHTML = '<div class="yz_empty">TA 还没发过微博</div>';
+      return;
+    }
+    var total = yangzihan_posts.reduce(function (s, p) {
+      return s + Number(p.likes || 0) + Number(p.comments_count || 0) + Number(p.reposts || 0);
+    }, 0);
+    document.getElementById('yangzihan_pf_likes').textContent = yz_num(total);
+    el.innerHTML = yangzihan_posts.map(renderPost).join('');
   } catch (err) {
     console.error(err);
-    document.getElementById('yz_user_posts').innerHTML = '<div class="yz_empty">加载失败</div>';
+    el.innerHTML = '<div class="yz_empty">加载失败</div>';
   }
 }
 
-function switchTab(key) {
-  yzCurrentTab = key;
-  var isMedia = key === 'video' || key === 'album';
-  document.getElementById('yz_feed_toolbar').style.display = isMedia ? 'none' : '';
-  var titles = { featured: '精选微博', posts: '全部微博' };
-  if (titles[key]) document.getElementById('yz_feed_title').textContent = titles[key];
-  var el = document.getElementById('yz_user_posts');
-  if (key === 'video') { el.innerHTML = '<div class="yz_empty">暂无视频内容</div>'; return; }
-  if (key === 'album') { el.innerHTML = '<div class="yz_empty">暂无相册内容</div>'; return; }
-  renderUserPosts();
-}
-
-document.getElementById('yz_profile_tabs').addEventListener('click', function (e) {
-  var tab = e.target.closest('.yz_ptab');
+/* 页签切换 */
+document.getElementById('yangzihan_pf_tabs').addEventListener('click', function (e) {
+  var tab = e.target.closest('.yangzihan_pf_tab');
   if (!tab) return;
-  this.querySelectorAll('.yz_ptab').forEach(function (t) { t.classList.remove('yz_ptab_active'); });
-  tab.classList.add('yz_ptab_active');
-  switchTab(tab.getAttribute('data-key'));
+  document.querySelectorAll('.yangzihan_pf_tab').forEach(function (t) { t.classList.remove('yz_active'); });
+  tab.classList.add('yz_active');
+  var pane = tab.getAttribute('data-pane');
+  var postsEl = document.getElementById('yangzihan_pf_posts');
+  var albumEl = document.getElementById('yangzihan_pf_album');
+  var promoEl = document.getElementById('yangzihan_pf_promo');
+  if (pane === 'album') {
+    postsEl.classList.add('yz_hide');
+    albumEl.classList.remove('yz_hide');
+    promoEl.classList.add('yz_hide');
+  } else {
+    postsEl.classList.remove('yz_hide');
+    albumEl.classList.add('yz_hide');
+    promoEl.classList.remove('yz_hide');
+    if (pane === 'pick') {
+      postsEl.innerHTML = yangzihan_posts.slice(0, 3).map(renderPost).join('') || '<div class="yz_empty">暂无内容</div>';
+    } else if (pane === 'video') {
+      postsEl.innerHTML = '<div class="yz_empty">暂无视频</div>';
+    } else {
+      postsEl.innerHTML = yangzihan_posts.map(renderPost).join('');
+    }
+  }
 });
 
-document.getElementById('yz_my_search').addEventListener('input', function () {
-  yzSearchKeyword = this.value.trim();
-  renderUserPosts();
+document.addEventListener('click', function (e) {
+  var follow = e.target.closest('#yangzihan_pf_follow');
+  if (!follow) return;
+  var followed = follow.textContent === '已关注';
+  follow.textContent = followed ? '+ 关注' : '已关注';
 });
 
-async function loadReco() {
-  var box = document.getElementById('yz_reco_users');
+async function loadPeople() {
+  var el = document.getElementById('yangzihan_pf_people');
+  el.innerHTML = '<div class="yz_skeleton" style="height:46px"></div>';
   try {
     var data = await yz_api_get('/api/user');
-    var users = Array.isArray(data) ? data : (data.list || []);
-    var others = users.filter(function (u) { return String(u.id) !== String(uid); });
-    others.sort(function () { return Math.random() - 0.5; });
-    var picked = others.slice(0, 3);
-    if (picked.length === 0) { box.innerHTML = '<div class="yz_empty" style="padding:20px">暂无推荐</div>'; return; }
-    box.innerHTML = picked.map(function (u) {
-      var name = u.nickname || u.username || '用户';
-      return '<div class="yz_reco_item">' +
-        '<div class="yz_reco_avatar" style="background:' + yz_avatarColor(name) + '">' + yz_escape(name.charAt(0)) + '</div>' +
-        '<div class="yz_reco_info">' +
-          '<div class="yz_reco_name">' + yz_escape(name) + '</div>' +
-          '<div class="yz_reco_desc">' + yz_escape(u.bio || '微博博主') + '</div>' +
+    var list = Array.isArray(data) ? data : (data.list || []);
+    var others = list.filter(function (u) { return String(u.id) !== String(uid); });
+    if (others.length === 0) others = list;
+    var start = Math.floor(Math.random() * Math.max(1, others.length));
+    var picked = others.slice(start).concat(others.slice(0, start)).slice(0, 3);
+    el.innerHTML = picked.map(function (u) {
+      var name = u.nickname || u.username || '微博用户';
+      var color = yz_avatarColor(name);
+      return '<div class="yangzihan_pf_person">' +
+        '<div class="yangzihan_pf_person_avatar" style="background:' + color + '">' + yz_escape(name.charAt(0)) + '</div>' +
+        '<div class="yangzihan_pf_person_info">' +
+          '<div class="yangzihan_pf_person_name">' + yz_escape(name) + '</div>' +
+          '<div class="yangzihan_pf_person_desc">' + yz_escape((u.bio || '娱乐博主').substring(0, 12)) + '</div>' +
         '</div>' +
-        '<button class="yz_reco_follow" data-follow="' + u.id + '">+关注</button>' +
+        '<button class="yangzihan_pf_follow" type="button">+ 关注</button>' +
       '</div>';
     }).join('');
   } catch (err) {
     console.error(err);
-    box.innerHTML = '<div class="yz_empty" style="padding:20px">推荐加载失败</div>';
+    el.innerHTML = '<div class="yz_empty" style="padding:14px">加载失败</div>';
   }
 }
 
-document.getElementById('yz_reco_users').addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-follow]');
-  if (!btn) return;
-  var followed = btn.classList.toggle('yz_followed');
-  btn.textContent = followed ? '已关注' : '+关注';
+document.getElementById('yangzihan_pf_search').addEventListener('input', function () {
+  var kw = this.value.trim().toLowerCase();
+  var items = yangzihan_posts.filter(function (p) {
+    return (p.content || '').toLowerCase().indexOf(kw) !== -1;
+  });
+  var el = document.getElementById('yangzihan_pf_posts');
+  el.classList.remove('yz_hide');
+  document.getElementById('yangzihan_pf_album').classList.add('yz_hide');
+  el.innerHTML = items.length ? items.map(renderPost).join('') : '<div class="yz_empty">没有找到相关微博</div>';
 });
 
-document.getElementById('yz_reco_refresh').addEventListener('click', loadReco);
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.yangzihan_pf_follow');
+  if (!btn) return;
+  var followed = btn.classList.toggle('yz_followed');
+  btn.textContent = followed ? '已关注' : '+ 关注';
+});
 
 loadProfile();
 loadUserPosts();
-loadReco();
+loadPeople();
 </script>
 </body>
 </html>

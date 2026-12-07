@@ -17,8 +17,8 @@
       <a href="index.html">首页</a>
       <a href="hot.html" class="yz_active">热搜</a>
       <a href="news.html">新闻</a>
-      <a href="article.html">图文</a>
-      <a href="profile.html">我的</a>
+      <a href="discover.html">发现</a>
+      <a href="me.html">我的</a>
       <a href="admin.html">后台</a>
     </nav>
     <div class="yz_topsearch">
@@ -36,7 +36,7 @@
       <li><a href="index.html"><i class="iconfont icon-shouyechangguishouye"></i>首页</a></li>
       <li><a href="hot.html" class="yz_active"><i class="iconfont icon-remen"></i>热搜榜</a></li>
       <li><a href="news.html"><i class="iconfont icon-diqiu"></i>新闻中心</a></li>
-      <li><a href="article.html"><i class="iconfont icon-shenghuo"></i>图文明录</a></li>
+      <li><a href="discover.html"><i class="iconfont icon-remen"></i>发现</a></li>
       <li><a href="profile.html"><i class="iconfont icon-wode"></i>个人中心</a></li>
       <li><a href="admin.html"><i class="iconfont icon-a-088_wenyu"></i>后台管理</a></li>
     </ul>
@@ -47,6 +47,10 @@
       <div class="yz_panel_title"><i class="iconfont icon-remen"></i> 微博热搜榜</div>
       <div class="yz_tabs" id="yz_hot_tabs">
         <div class="yz_tab yz_tab_active" data-cat="all">全部</div>
+        <div class="yz_tab" data-cat="娱乐">娱乐</div>
+        <div class="yz_tab" data-cat="科技">科技</div>
+        <div class="yz_tab" data-cat="社会">社会</div>
+        <div class="yz_tab" data-cat="体育">体育</div>
       </div>
       <div id="yz_hot_container"></div>
     </div>
@@ -108,20 +112,6 @@ async function loadSideNews2() {
   } catch (err) { console.error(err); }
 }
 
-async function loadHotCategories() {
-  try {
-    var cats = await yz_api_get('/api/hot/categories');
-    var box = document.getElementById('yz_hot_tabs');
-    (cats || []).forEach(function (c) {
-      var div = document.createElement('div');
-      div.className = 'yz_tab';
-      div.setAttribute('data-cat', c);
-      div.textContent = c;
-      box.appendChild(div);
-    });
-  } catch (err) { console.error(err); }
-}
-
 document.getElementById('yz_hot_tabs').addEventListener('click', function (e) {
   var tab = e.target.closest('.yz_tab');
   if (!tab) return;
@@ -130,7 +120,6 @@ document.getElementById('yz_hot_tabs').addEventListener('click', function (e) {
   loadHot(tab.getAttribute('data-cat'));
 });
 
-loadHotCategories();
 loadHot('all');
 loadSideNews2();
 </script>

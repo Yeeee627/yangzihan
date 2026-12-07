@@ -112,3 +112,9 @@ INSERT INTO yangzihan_article (title, cover, author, content, likes) VALUES
  '减法实践者',
  '三个月前，我决定开始极简生活。从衣柜到厨房，从电子文件到社交关系。\n\n极简不是贫瘠，而是把空间留给真正重要的东西。',
  298);
+
+## 2026-12-03 登录注册：扩展密码字段以存储 scrypt 哈希
+```sql
+ALTER TABLE yangzihan_user MODIFY password_hash VARCHAR(255) NOT NULL;
+```
+
