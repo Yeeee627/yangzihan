@@ -118,3 +118,15 @@ INSERT INTO yangzihan_article (title, cover, author, content, likes) VALUES
 ALTER TABLE yangzihan_user MODIFY password_hash VARCHAR(255) NOT NULL;
 ```
 
+## 2026-12-07 补充用户测试数据至 8 条
+```sql
+INSERT INTO yangzihan_user (username, nickname, bio, followers, following, password_hash, role) VALUES
+('music_lover', '音乐旅人', '听歌、旅行，记录生活里的小确幸', 3200, 180,
+ 'scrypt$d5df66d8e7d29792a084470be02a9e11$a43a5f67d2256963cacf2e4abf0f3ac0e7be55da73ce606fe97505df1c7548864c6c199ddef366a18555b9c66e13b97d9f800d72ffe699d5c7b7a8d9351d8bb4', 'user'),
+('movie_fan', '光影收藏家', '电影与摄影爱好者，每周一部好片', 7600, 95,
+ 'scrypt$d5df66d8e7d29792a084470be02a9e11$a43a5f67d2256963cacf2e4abf0f3ac0e7be55da73ce606fe97505df1c7548864c6c199ddef366a18555b9c66e13b97d9f800d72ffe699d5c7b7a8d9351d8bb4', 'user'),
+('city_foodie', '城市觅食记', '探店、做饭，分享城市里的烟火气', 12800, 230,
+ 'scrypt$d5df66d8e7d29792a084470be02a9e11$a43a5f67d2256963cacf2e4abf0f3ac0e7be55da73ce606fe97505df1c7548864c6c199ddef366a18555b9c66e13b97d9f800d72ffe699d5c7b7a8d9351d8bb4', 'user');
+```
+
+
