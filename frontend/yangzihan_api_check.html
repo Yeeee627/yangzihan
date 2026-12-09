@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：杨紫涵 | 学号：24001010129 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+<title>接口自检 · 杨紫涵 24001010129</title>
+<style>
+:root{--yz_bg:#0d0d0f;--yz_panel:#17171a;--yz_line:#26262b;--yz_txt:#e7e7ea;--yz_sub:#9a9aa3;--yz_hot:#ff8200;--yz_ok:#22c55e;--yz_bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--yz_bg);color:var(--yz_txt);font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.yangzihan_wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.yangzihan_title{font-size:22px;font-weight:700;margin:0 0 4px}
+.yangzihan_title span{color:var(--yz_hot)}
+.yangzihan_desc{color:var(--yz_sub);font-size:13px;margin:0 0 16px}
+.yangzihan_desc code,.yangzihan_note code{background:#1d1d21;padding:1px 6px;border-radius:5px;color:#e0a15a;font-family:Consolas,Monaco,monospace}
+.yangzihan_bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--yz_panel);border:1px solid var(--yz_line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.yangzihan_btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:9px 22px;font-size:14px;font-weight:600;color:#1a1207;background:linear-gradient(135deg,#ffa033,#ff7a00);transition:transform .15s ease,box-shadow .2s ease}
+.yangzihan_btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,130,0,.35)}
+.yangzihan_btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.yangzihan_btn_ghost{background:transparent;color:var(--yz_sub);border:1px solid var(--yz_line)}
+.yangzihan_stat{display:flex;gap:18px;margin-left:auto;font-size:13px;color:var(--yz_sub)}
+.yangzihan_stat b{font-size:16px;color:var(--yz_txt)}
+.yangzihan_stat .yangzihan_ok b{color:var(--yz_ok)}
+.yangzihan_stat .yangzihan_bad b{color:var(--yz_bad)}
+.yangzihan_list{display:flex;flex-direction:column;gap:10px}
+.yangzihan_item{background:var(--yz_panel);border:1px solid var(--yz_line);border-radius:12px;overflow:hidden}
+.yangzihan_item.yangzihan_pass{border-left:3px solid var(--yz_ok)}
+.yangzihan_item.yangzihan_fail{border-left:3px solid var(--yz_bad)}
+.yangzihan_row{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+.yangzihan_method{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#2a2a30;color:#c9c9d1;letter-spacing:.5px}
+.yangzihan_method.yangzihan_post{background:#3a2410;color:#ffb066}
+.yangzihan_path{flex:1;font-family:Consolas,Monaco,monospace;font-size:13px;color:#d7d7de;word-break:break-all}
+.yangzihan_tag{font-size:12px;padding:2px 10px;border-radius:999px;background:#232327;color:var(--yz_sub)}
+.yangzihan_item.yangzihan_pass .yangzihan_tag{background:rgba(34,197,94,.15);color:#4ade80}
+.yangzihan_item.yangzihan_fail .yangzihan_tag{background:rgba(239,68,68,.15);color:#f87171}
+.yangzihan_time{font-size:12px;color:#6f6f79;min-width:52px;text-align:right}
+.yangzihan_body{padding:0 14px 14px}
+.yangzihan_body pre{margin:0;background:#101013;border:1px solid #202027;border-radius:8px;padding:12px;font-family:Consolas,Monaco,monospace;font-size:12px;line-height:1.55;color:#b9d8b0;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-all}
+.yangzihan_note{color:#7d7d87;font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="yangzihan_wrap">
+  <h1 class="yangzihan_title">接口自检 <span>· 一键查询</span></h1>
+  <p class="yangzihan_desc">统一响应格式 <code>{ code, msg, data }</code>，依次请求本地 Express 接口，点击任意一条可展开完整 JSON。</p>
+  <div class="yangzihan_bar">
+    <button class="yangzihan_btn" id="yangzihan_run">一键检测</button>
+    <button class="yangzihan_btn yangzihan_btn_ghost" id="yangzihan_clear">清空结果</button>
+    <div class="yangzihan_stat">
+      <div class="yangzihan_ok">通过 <b id="yangzihan_pass">0</b></div>
+      <div class="yangzihan_bad">失败 <b id="yangzihan_fail">0</b></div>
+      <div>耗时 <b id="yangzihan_cost">0ms</b></div>
+    </div>
+  </div>
+  <div class="yangzihan_list" id="yangzihan_list"></div>
+  <p class="yangzihan_note">使用前提：先执行 <code>node backend/app.js</code> 启动后端，再访问 <code>http://localhost:8129/yangzihan_api_check.html</code>；直接双击 html 文件属于 file 协议，接口会连不上。</p>
+</div>
+<script>
+var yangzihan_base = location.protocol === 'file:' ? 'http://localhost:8129' : location.origin;
+var yangzihan_token = '';
+var yangzihan_cases = [
+  { name: '健康检查', method: 'GET', url: '/api/health' },
+  { name: '微博列表分页', method: 'GET', url: '/api/post?page=1&size=3' },
+  { name: '热搜榜单', method: 'GET', url: '/api/hot?category=all' },
+  { name: '热搜分类', method: 'GET', url: '/api/hot/categories' },
+  { name: '新闻列表', method: 'GET', url: '/api/news?page=1&size=3' },
+  { name: '图文列表', method: 'GET', url: '/api/article?page=1&size=3' },
+  { name: '用户列表', method: 'GET', url: '/api/user' },
+  { name: '登录成功', method: 'POST', url: '/api/auth/login', body: { username: 'yangzihan', password: '123456' }, saveToken: true },
+  { name: '登录失败（错误密码）', method: 'POST', url: '/api/auth/login', body: { username: 'yangzihan', password: 'wrong-password' }, expect: 'fail' },
+  { name: 'Token 鉴权', method: 'GET', url: '/api/auth/me', auth: true },
+  { name: 'AI 服务状态', method: 'GET', url: '/api/ai/status' },
+  { name: '未登录访问后台（应拒绝）', method: 'GET', url: '/api/admin/stats', expect: 'fail' },
+  { name: '评论列表', method: 'GET', url: '/api/comment?page=1&size=3' },
+  { name: '后台统计（带用户 Token）', method: 'GET', url: '/api/admin/stats', auth: true }
+];
+
+function yangzihan_addItem(item) {
+  var box = document.createElement('div');
+  box.className = 'yangzihan_item';
+  var row = document.createElement('div');
+  row.className = 'yangzihan_row';
+  var m = document.createElement('span');
+  m.className = 'yangzihan_method' + (item.method === 'POST' ? ' yangzihan_post' : '');
+  m.textContent = item.method;
+  var p = document.createElement('span');
+  p.className = 'yangzihan_path';
+  p.textContent = item.name + '  ' + item.url;
+  var tag = document.createElement('span');
+  tag.className = 'yangzihan_tag';
+  tag.textContent = '等待中';
+  var t = document.createElement('span');
+  t.className = 'yangzihan_time';
+  t.textContent = '-';
+  row.appendChild(m); row.appendChild(p); row.appendChild(tag); row.appendChild(t);
+  var body = document.createElement('div');
+  body.className = 'yangzihan_body';
+  body.style.display = 'none';
+  var pre = document.createElement('pre');
+  body.appendChild(pre);
+  row.addEventListener('click', function () {
+    body.style.display = body.style.display === 'none' ? 'block' : 'none';
+  });
+  box.appendChild(row); box.appendChild(body);
+  document.getElementById('yangzihan_list').appendChild(box);
+  return { box: box, tag: tag, time: t, pre: pre };
+}
+
+function yangzihan_clear() {
+  document.getElementById('yangzihan_list').innerHTML = '';
+  document.getElementById('yangzihan_pass').textContent = '0';
+  document.getElementById('yangzihan_fail').textContent = '0';
+  document.getElementById('yangzihan_cost').textContent = '0ms';
+}
+
+async function yangzihan_runAll() {
+  var btn = document.getElementById('yangzihan_run');
+  btn.disabled = true;
+  btn.textContent = '检测中…';
+  yangzihan_clear();
+  yangzihan_token = '';
+  var pass = 0, fail = 0, startAll = performance.now();
+  for (var i = 0; i < yangzihan_cases.length; i++) {
+    var item = yangzihan_cases[i];
+    var ref = yangzihan_addItem(item);
+    var t0 = performance.now();
+    var result = null, errMsg = '', ok = false;
+    try {
+      var opts = { method: item.method, headers: {} };
+      if (item.body) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(item.body);
+      }
+      if (item.auth && yangzihan_token) opts.headers['Authorization'] = 'Bearer ' + yangzihan_token;
+      var resp = await fetch(yangzihan_base + item.url, opts);
+      var text = await resp.text();
+      try { result = JSON.parse(text); } catch (e) { result = { code: -1, msg: text.slice(0, 200), data: null }; }
+      ok = item.expect === 'fail' ? result.code !== 0 : (resp.ok && result.code === 0);
+      if (ok && item.saveToken && result.data && result.data.token) yangzihan_token = result.data.token;
+    } catch (err) {
+      errMsg = err.message;
+    }
+    var ms = Math.round(performance.now() - t0);
+    ref.time.textContent = ms + 'ms';
+    if (ok) {
+      pass++;
+      ref.box.classList.add('yangzihan_pass');
+      ref.tag.textContent = '通过';
+      console.log('[' + item.method + '] ' + item.url + ' 通过', result);
+    } else {
+      fail++;
+      ref.box.classList.add('yangzihan_fail');
+      ref.tag.textContent = '失败';
+      console.error('[' + item.method + '] ' + item.url + ' 失败', errMsg || result);
+    }
+    ref.pre.textContent = errMsg ? '请求异常：' + errMsg : JSON.stringify(result, null, 2);
+    document.getElementById('yangzihan_pass').textContent = pass;
+    document.getElementById('yangzihan_fail').textContent = fail;
+  }
+  document.getElementById('yangzihan_cost').textContent = Math.round(performance.now() - startAll) + 'ms';
+  btn.disabled = false;
+  btn.textContent = '一键检测';
+}
+
+document.getElementById('yangzihan_run').addEventListener('click', yangzihan_runAll);
+document.getElementById('yangzihan_clear').addEventListener('click', yangzihan_clear);
+</script>
+</body>
+</html>
