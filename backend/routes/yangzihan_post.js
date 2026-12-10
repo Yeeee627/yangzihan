@@ -2,6 +2,7 @@
 const express = require('express');
 const { yangzihan_getPool } = require('../config/db');
 const { yangzihan_success, yangzihan_fail } = require('../utils/yangzihan_response');
+const { yangzihan_authRequired } = require('../middleware/yangzihan_auth');
 const router = express.Router();
 
 router.get('/', async (req, res) => {
@@ -65,12 +66,14 @@ router.post('/:id/like', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', yangzihan_authRequired, async (req, res) => {
   try {
-    const { user_id, content } = req.body;
-    if (!user_id || !content) return yangzihan_fail(res, '用户和内容不能为空');
+    const content = String(req.body.content || '').trim();
+    if (!content) return yangzihan_fail(res, '微博内容不能为空');
+    /* 用户身份取自登录 token，不再信任前端传入的 user_id */
+    const userId = req.yangzihan_user.id;
     const pool = yangzihan_getPool();
-    const [result] = await pool.query('INSERT INTO yangzihan_post (user_id, content) VALUES (?, ?)', [user_id, content]);
+    const [result] = await pool.query('INSERT INTO yangzihan_post (user_id, content) VALUES (?, ?)', [userId, content]);
     yangzihan_success(res, { id: result.insertId }, '发布成功');
   } catch (err) {
     yangzihan_fail(res, '发布失败: ' + err.message);

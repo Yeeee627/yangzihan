@@ -127,6 +127,9 @@
 <script src="js/yangzihan_mobile.js"></script>
 <script>
 /* 姓名：杨紫涵 | 学号：24001010129 | 注册页脚本 */
+/* 已登录用户无需重复注册，直接跳回目标页或主页 */
+if (yz_getToken()) { location.replace(yz_getQuery('redirect') || 'index.html'); }
+
 var yangzihan_regCode = '';
 var yangzihan_regCanvas = document.getElementById('yangzihan_reg_canvas');
 
@@ -196,7 +199,7 @@ document.getElementById('yangzihan_register_form').addEventListener('submit', as
     if (data.code === 0) {
       localStorage.setItem('yangzihan_token', data.data.token);
       localStorage.setItem('yangzihan_user', JSON.stringify(data.data.user));
-      location.href = 'me.html';
+      location.href = yz_getQuery('redirect') || 'index.html';
     } else {
       errEl.textContent = data.msg || '注册失败';
       yangzihan_drawRegCaptcha();

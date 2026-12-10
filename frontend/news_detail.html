@@ -135,8 +135,10 @@ document.getElementById('yz_comment_submit').addEventListener('click', async fun
   var input = document.getElementById('yz_comment_input');
   var text = input.value.trim();
   if (!text) return;
+  var me = yz_getUser();
+  if (!me) { alert('请先登录后再评论'); location.href = 'login.html'; return; }
   try {
-    await yz_api_post('/api/comment', { post_id: newsId, user_id: 1, content: text });
+    await yz_api_post('/api/comment', { post_id: newsId, content: text });
     input.value = '';
     loadComments();
   } catch (err) { alert('评论失败：' + err.message); }

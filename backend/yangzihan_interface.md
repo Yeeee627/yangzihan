@@ -250,3 +250,29 @@
 - 说明：后端读取 backend/.env 中的 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL，调用 OpenAI 兼容接口；未配置密钥时返回错误提示
 - 修改时间：2026-12-03
 
+---
+
+## 接口路径：/api/post
+- HTTP 方法：POST（修改：新增强制登录校验）
+- 请求头：`Authorization: Bearer <token>`（必填，未登录返回 code=1，提示“未登录或登录已过期，请先登录”）
+- 请求参数（JSON）：`{ "content": "今天也要元气满满呀～" }`（user_id 不再由前端传入，改为从 token 中解析）
+- 响应格式（示例）：
+```json
+{ "code": 0, "msg": "发布成功", "data": { "id": 10 } }
+```
+未登录响应示例：`{ "code": 1, "msg": "未登录或登录已过期，请先登录", "data": null }`
+- 修改时间：2026-12-10
+
+---
+
+## 接口路径：/api/comment
+- HTTP 方法：POST（修改：新增强制登录校验）
+- 请求头：`Authorization: Bearer <token>`（必填，未登录返回 code=1，提示“未登录或登录已过期，请先登录”）
+- 请求参数（JSON）：`{ "post_id": 1, "content": "写得太好了！" }`（user_id 不再由前端传入，改为从 token 中解析）
+- 响应格式（示例）：
+```json
+{ "code": 0, "msg": "评论成功", "data": { "id": 11 } }
+```
+未登录响应示例：`{ "code": 1, "msg": "未登录或登录已过期，请先登录", "data": null }`
+- 修改时间：2026-12-10
+

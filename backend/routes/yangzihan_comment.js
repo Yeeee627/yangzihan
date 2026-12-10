@@ -2,6 +2,7 @@
 const express = require('express');
 const { yangzihan_getPool } = require('../config/db');
 const { yangzihan_success, yangzihan_fail } = require('../utils/yangzihan_response');
+const { yangzihan_authRequired } = require('../middleware/yangzihan_auth');
 const router = express.Router();
 
 router.get('/by-post/:postId', async (req, res) => {
@@ -17,10 +18,12 @@ router.get('/by-post/:postId', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', yangzihan_authRequired, async (req, res) => {
   try {
-    const { post_id, user_id, content } = req.body;
-    if (!post_id || !user_id || !content) return yangzihan_fail(res, '参数不完整');
+    const { post_id, content } = req.body;
+    if (!post_id || !content) return yangzihan_fail(res, '参数不完整');
+    /* 用户身份取自登录 token，不再信任前端传入的 user_id */
+    const user_id = req.yangzihan_user.id;
     const pool = yangzihan_getPool();
     const [result] = await pool.query(
       'INSERT INTO yangzihan_comment (post_id, user_id, content) VALUES (?, ?, ?)',

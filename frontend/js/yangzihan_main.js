@@ -86,8 +86,10 @@
     document.getElementById('yz_publish_submit').addEventListener('click', async function () {
       var text = document.getElementById('yz_publish_text').value.trim();
       if (!text) return;
+      var me = yz_getUser();
+      if (!me) { alert('请先登录后再发布'); location.href = 'login.html'; return; }
       try {
-        var data = await yz_api_post('/api/post', { user_id: 1, content: text });
+        var data = await yz_api_post('/api/post', { content: text });
         mask.classList.remove('yz_show');
         document.getElementById('yz_publish_text').value = '';
         if (typeof yzOnPostPublished === 'function') yzOnPostPublished(data);
