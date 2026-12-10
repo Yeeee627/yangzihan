@@ -276,3 +276,35 @@
 未登录响应示例：`{ "code": 1, "msg": "未登录或登录已过期，请先登录", "data": null }`
 - 修改时间：2026-12-10
 
+
+---
+
+## 接口路径：/api/favorite（新增：微博收藏夹）
+- HTTP 方法：GET / POST / DELETE
+- 请求头：所有方法均需 Authorization: Bearer <token>
+- GET /api/favorite?page=1&size=10：获取当前用户收藏列表（带 JOIN 微博内容）
+  响应：code=0, data={ list, total, page, size }，list 项包含 fav_id, fav_time, post_id, content, likes, comments_count, nickname
+- GET /api/favorite/check/:postId：检查某条微博是否已收藏
+  响应：code=0, data={ favorited: true/false }
+- POST /api/favorite：收藏一条微博，body { post_id }，已收藏则幂等返回
+  响应：code=0, msg=收藏成功, data={ id }
+- DELETE /api/favorite/:postId：取消收藏
+  响应：code=0, msg=已取消收藏, data=null
+- 新增时间：2026-12-10
+
+---
+
+## 接口路径：/api/draft（新增：微博草稿箱）
+- HTTP 方法：GET / POST / PUT / DELETE + 特殊 POST（publish）
+- 请求头：所有方法均需 Authorization: Bearer <token>
+- GET /api/draft：获取当前用户的草稿列表（最多 50 条，按更新时间倒序）
+  响应：code=0, data=[ { id, content, created_at, updated_at } ]
+- POST /api/draft：保存草稿，body { content（≤500字）}
+  响应：code=0, msg=草稿已保存, data={ id }
+- PUT /api/draft/:id：修改草稿，body { content }
+  响应：code=0, msg=草稿已更新, data=null
+- DELETE /api/draft/:id：删除草稿
+  响应：code=0, msg=草稿已删除, data=null
+- POST /api/draft/publish/:id：从草稿发布微博（事务：发布成功后自动删除草稿）
+  响应：code=0, msg=发布成功, data={ post_id }
+- 新增时间：2026-12-10

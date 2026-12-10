@@ -151,3 +151,39 @@ INSERT INTO yangzihan_hot (rank_num, title, hot_value, category, tag) VALUES
 ```
 
 
+
+## 2026-12-10 新增收藏夹表 yangzihan_favorite
+CREATE TABLE IF NOT EXISTS yangzihan_favorite (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  post_id INT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_user_post (user_id, post_id),
+  KEY idx_post_id (post_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+## 2026-12-10 新增草稿箱表 yangzihan_draft
+CREATE TABLE IF NOT EXISTS yangzihan_draft (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  content VARCHAR(500) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_user_id (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+## 2026-12-10 收藏夹测试数据（用户 1 收藏 post_id 1-8，用户 2 收藏 1/3/5/8）
+INSERT IGNORE INTO yangzihan_favorite (user_id, post_id) VALUES
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8),
+(2, 1), (2, 3), (2, 5), (2, 8);
+
+## 2026-12-10 草稿箱测试数据（用户 1 的 8 条草稿）
+INSERT INTO yangzihan_draft (user_id, content, created_at, updated_at) VALUES
+(1, '今晚要去吃火锅！约了几个朋友，希望排队不要太恐怖 🥘', DATE_SUB(NOW(), INTERVAL 1 HOUR), DATE_SUB(NOW(), INTERVAL 65 MINUTE)),
+(1, '今天在学校图书馆偶然翻到一本旧书，扉页的笔记写得很用心，不知道前主人是谁。', DATE_SUB(NOW(), INTERVAL 2 HOUR), DATE_SUB(NOW(), INTERVAL 115 MINUTE)),
+(1, '写了一半的课程设计报告，明天要交了……今晚必须熬夜搞定', DATE_SUB(NOW(), INTERVAL 3 HOUR), DATE_SUB(NOW(), INTERVAL 170 MINUTE)),
+(1, '新买的键盘终于到了，茶轴手感比之前的薄膜键盘好太多，强烈推荐！', DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1445 MINUTE)),
+(1, '周末想去郊区露营，有没有朋友推荐一下北京周边的好地方？', DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_SUB(NOW(), INTERVAL 2885 MINUTE)),
+(1, '在 B 站刷到了一个超棒的前端教程，分享给大家：讲 CSS Grid 讲得特别清楚', DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_SUB(NOW(), INTERVAL 4325 MINUTE)),
+(1, '突然想起一个好点子，微博加个「每日一句话」的功能会不会很有意思？', DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_SUB(NOW(), INTERVAL 5765 MINUTE)),
+(1, '期末复习中……数据结构 + 操作系统 + 计算机组成原理三连跪预警 💀', DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_SUB(NOW(), INTERVAL 7205 MINUTE));

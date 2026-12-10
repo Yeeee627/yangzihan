@@ -24,6 +24,8 @@ const yangzihan_hotRouter = require('./routes/yangzihan_hot');
 const yangzihan_authRouter = require('./routes/yangzihan_auth');
 const yangzihan_adminRouter = require('./routes/yangzihan_admin');
 const yangzihan_aiRouter = require('./routes/yangzihan_ai');
+const yangzihan_favoriteRouter = require('./routes/yangzihan_favorite');
+const yangzihan_draftRouter = require('./routes/yangzihan_draft');
 
 const app = express();
 const PORT = 8129;
@@ -48,6 +50,8 @@ app.use('/api/hot', yangzihan_hotRouter);
 app.use('/api/auth', yangzihan_authRouter);
 app.use('/api/admin', yangzihan_adminRouter);
 app.use('/api/ai', yangzihan_aiRouter);
+app.use('/api/favorite', yangzihan_favoriteRouter);
+app.use('/api/draft', yangzihan_draftRouter);
 
 app.use(yangzihan_notFoundHandler);
 app.use(yangzihan_errorHandler);

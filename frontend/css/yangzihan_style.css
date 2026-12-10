@@ -163,6 +163,11 @@ a:hover { color: var(--yz_hot); }
   50% { transform: scale(1.3); }
   100% { transform: scale(1); }
 }
+/* 收藏按钮 */
+.yz_fav_btn { transition: color 0.15s; }
+.yz_fav_btn.yz_faved { color: var(--yz_hot) !important; }
+.yz_fav_btn.yz_faved .iconfont { font-weight: 900; }
+.yz_fav_btn.yz_fav_toggling { opacity: 0.5; pointer-events: none; }
 
 /* ========== 右侧边栏 ========== */
 .yz_sidebar { position: sticky; top: 72px; align-self: start; }

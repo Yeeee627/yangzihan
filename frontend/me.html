@@ -204,9 +204,9 @@
   <section class="yangzihan_me_card">
     <div class="yangzihan_me_grid">
       <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-shenghuo"></i>我的相册</a>
-      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-remen"></i>赞/收藏</a>
+      <div class="yangzihan_me_entry" data-go="favorite"><i class="iconfont icon-remen"></i>赞/收藏</div>
       <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-diqiu"></i>浏览记录</a>
-      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-a-088_wenyu"></i>草稿箱</a>
+      <div class="yangzihan_me_entry" data-go="draft"><i class="iconfont icon-a-088_wenyu"></i>草稿箱</div>
       <div class="yangzihan_me_entry"><i>¥</i>我的钱包</div>
       <div class="yangzihan_me_entry"><i>购</i>微博购订单</div>
       <a class="yangzihan_me_entry" href="admin.html"><i>创</i>创作中心</a>
@@ -249,6 +249,22 @@
         <div class="yangzihan_me_task_sub">解谜更解压</div>
       </div>
       <button class="yangzihan_me_task_more" type="button">更多</button>
+    </div>
+  </section>
+
+  <!-- ============ 收藏 & 草稿（新增） ============ -->
+  <section class="yangzihan_me_card" id="yangzihan_me_more">
+    <div class="yangzihan_me_tasktabs" id="yangzihan_fd_tabs">
+      <div class="yangzihan_me_tasktab yz_active" data-fd="favorite">我的收藏 <span id="yangzihan_fd_fav_count" style="color:var(--yz_hot);margin-left:3px">0</span></div>
+      <div class="yangzihan_me_tasktab" data-fd="draft">草稿箱 <span id="yangzihan_fd_draft_count" style="color:var(--yz_hot);margin-left:3px">0</span></div>
+    </div>
+
+    <div data-fd-pane="favorite">
+      <div id="yangzihan_fav_list"></div>
+    </div>
+
+    <div data-fd-pane="draft" style="display:none">
+      <div id="yangzihan_draft_list"></div>
     </div>
   </section>
 </div>
@@ -309,6 +325,122 @@ document.addEventListener('click', function (e) {
 
 loadMeInfo();
 renderVisits();
+
+/* ============ 收藏 & 草稿 Tab 切换 ============ */
+function yzSwitchFdPane(which) {
+  document.querySelectorAll('[data-fd-pane]').forEach(function (p) {
+    p.style.display = p.getAttribute('data-fd-pane') === which ? '' : 'none';
+  });
+  document.querySelectorAll('#yangzihan_fd_tabs .yangzihan_me_tasktab').forEach(function (t) {
+    t.classList.toggle('yz_active', t.getAttribute('data-fd') === which);
+  });
+  if (which === 'favorite') loadFavorites(); else loadDrafts();
+}
+
+document.addEventListener('click', function (e) {
+  /* Tab 切换 */
+  var tab = e.target.closest('#yangzihan_fd_tabs .yangzihan_me_tasktab');
+  if (tab) { yzSwitchFdPane(tab.getAttribute('data-fd')); return; }
+  /* 快捷入口跳转 */
+  var go = e.target.closest('[data-go]');
+  if (go) {
+    var target = go.getAttribute('data-go');
+    yzSwitchFdPane(target);
+    var el = document.getElementById('yangzihan_me_more');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+/* ============ 收藏列表 ============ */
+async function loadFavorites() {
+  var el = document.getElementById('yangzihan_fav_list');
+  try {
+    var data = await yz_api_get('/api/favorite?page=1&size=30');
+    document.getElementById('yangzihan_fd_fav_count').textContent = data.total;
+    var items = data.list || [];
+    if (!items.length) {
+      el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:30px;font-size:13px">还没有收藏过微博，快去首页发现好内容吧～</div>';
+      return;
+    }
+    el.innerHTML = items.map(function (f) {
+      var avatarColor = yz_avatarColor(f.nickname || f.username || 'U');
+      return '<div style="border-bottom:1px solid var(--yz_line);padding:12px 0">' +
+        '<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">' +
+          '<div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + avatarColor + ';color:#fff;font-size:13px;font-weight:700">' + yz_escape((f.nickname || f.username || 'U').charAt(0)) + '</div>' +
+          '<div style="font-size:13px;font-weight:600">' + yz_escape(f.nickname || f.username) + '</div>' +
+          '<div style="margin-left:auto;font-size:11px;color:var(--yz_muted)">收藏于 ' + yz_timeAgo(f.fav_time) + '</div>' +
+        '</div>' +
+        '<div style="font-size:13px;color:var(--yz_text);line-height:1.6">' + yz_escape(f.content) + '</div>' +
+        '<div style="margin-top:6px;font-size:11px;color:var(--yz_muted);display:flex;gap:14px">' +
+          '<span>💬 ' + yz_num(f.comments_count || 0) + '</span>' +
+          '<span>❤️ ' + yz_num(f.likes || 0) + '</span>' +
+          '<span style="color:var(--yz_hot);cursor:pointer" data-unfav="' + f.post_id + '">取消收藏</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    /* 取消收藏委托 */
+    el.querySelectorAll('[data-unfav]').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        var id = btn.getAttribute('data-unfav');
+        try { await yz_api_del('/api/favorite/' + id); loadFavorites(); }
+        catch (err) { alert('取消失败：' + err.message); }
+      });
+    });
+  } catch (err) {
+    el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:20px">加载失败</div>';
+  }
+}
+
+/* ============ 草稿箱 ============ */
+async function loadDrafts() {
+  var el = document.getElementById('yangzihan_draft_list');
+  try {
+    var items = await yz_api_get('/api/draft');
+    document.getElementById('yangzihan_fd_draft_count').textContent = items.length;
+    if (!items.length) {
+      el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:30px;font-size:13px">草稿箱是空的，发布框里点「存草稿」就能暂存啦～</div>';
+      return;
+    }
+    el.innerHTML = items.map(function (d) {
+      return '<div style="border-bottom:1px solid var(--yz_line);padding:12px 0">' +
+        '<div style="font-size:13px;color:var(--yz_text);line-height:1.6;white-space:pre-wrap">' + yz_escape(d.content) + '</div>' +
+        '<div style="margin-top:8px;display:flex;gap:10px;font-size:11px;color:var(--yz_muted);align-items:center">' +
+          '<span>更新于 ' + yz_timeAgo(d.updated_at) + '</span>' +
+          '<span style="flex:1"></span>' +
+          '<button class="yangzihan_draft_btn" data-edit="' + d.id + '" style="background:transparent;border:1px solid var(--yz_line);color:var(--yz_muted);border-radius:12px;padding:3px 12px;cursor:pointer;font-size:12px">编辑</button>' +
+          '<button class="yangzihan_draft_btn" data-publish="' + d.id + '" style="background:var(--yz_hot);border:none;color:#fff;border-radius:12px;padding:3px 12px;cursor:pointer;font-size:12px">发布</button>' +
+          '<button class="yangzihan_draft_btn" data-del="' + d.id + '" style="background:transparent;border:1px solid var(--yz_line);color:#ef4444;border-radius:12px;padding:3px 12px;cursor:pointer;font-size:12px">删除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    /* 按钮委托 */
+    el.querySelectorAll('.yangzihan_draft_btn').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        var id = btn.getAttribute('data-edit') || btn.getAttribute('data-publish') || btn.getAttribute('data-del');
+        if (btn.getAttribute('data-del')) {
+          if (!confirm('确定删除这条草稿吗？')) return;
+          try { await yz_api_del('/api/draft/' + id); loadDrafts(); }
+          catch (err) { alert('删除失败：' + err.message); }
+        } else if (btn.getAttribute('data-publish')) {
+          try { await yz_api_post('/api/draft/publish/' + id); alert('发布成功！'); loadDrafts(); loadFavorites(); }
+          catch (err) { alert('发布失败：' + err.message); }
+        } else if (btn.getAttribute('data-edit')) {
+          var draft = items.find(function (x) { return String(x.id) === String(id); });
+          if (!draft) return;
+          var newContent = prompt('编辑草稿（直接覆盖原内容）', draft.content);
+          if (newContent === null || newContent.trim() === '') return;
+          try { await yz_api_post('/api/draft/' + id, { content: newContent.trim() }); loadDrafts(); }
+          catch (err) { alert('更新失败：' + err.message); }
+        }
+      });
+    });
+  } catch (err) {
+    el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:20px">加载失败</div>';
+  }
+}
+
+/* 首次加载默认显示收藏 Tab */
+loadFavorites();
 </script>
 </body>
 </html>

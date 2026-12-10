@@ -118,6 +118,9 @@ function renderPost(post) {
           '<span class="yz_like_icon"><i class="iconfont icon-remen"></i></span>' +
           '<span class="yz_like_num">' + yz_num(likes) + '</span>' +
         '</span>' +
+        '<span data-fav="' + post.id + '" class="yz_fav_btn" title="收藏/取消">' +
+          '<span class="yz_like_icon"><i class="iconfont icon-a-088_wenyu"></i></span>' +
+        '</span>' +
         '<span><i class="iconfont icon-xiaoxi"></i> ' + yz_num(post.comments_count || 0) + '</span>' +
         '<span><i class="iconfont icon-diqiu"></i> ' + yz_num(post.reposts || 0) + '</span>' +
       '</div>' +

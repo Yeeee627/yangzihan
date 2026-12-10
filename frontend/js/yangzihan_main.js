@@ -45,6 +45,7 @@
         '<textarea id="yz_publish_text" placeholder="分享你此刻的想法..."></textarea>' +
         '<div class="yz_modal_actions">' +
           '<button class="yz_btn_ghost" id="yz_publish_ai">AI 生成文案</button>' +
+          '<button class="yz_btn_ghost" id="yz_publish_draft">存草稿</button>' +
           '<button class="yz_btn_ghost" id="yz_publish_cancel">取消</button>' +
           '<button class="yz_btn_primary" id="yz_publish_submit">发布</button>' +
         '</div>' +
@@ -96,6 +97,19 @@
         alert('发布成功！刷新页面查看');
       } catch (err) { alert('发布失败：' + err.message); }
     });
+    /* 存草稿 */
+    document.getElementById('yz_publish_draft').addEventListener('click', async function () {
+      var text = document.getElementById('yz_publish_text').value.trim();
+      if (!text) { alert('草稿内容不能为空'); return; }
+      var me = yz_getUser();
+      if (!me) { alert('请先登录'); location.href = 'login.html'; return; }
+      try {
+        await yz_api_post('/api/draft', { content: text });
+        mask.classList.remove('yz_show');
+        document.getElementById('yz_publish_text').value = '';
+        alert('草稿已保存，可在「我的 - 草稿箱」查看');
+      } catch (err) { alert('保存草稿失败：' + err.message); }
+    });
   }
 
   /* 效果 4：点赞 + 动画 */
@@ -113,6 +127,51 @@
         if (num) num.textContent = yz_num(data.likes);
       } catch (err) { console.error(err); }
     });
+  }
+
+  /* 效果 4.5：收藏/取消收藏 */
+  function yzInitFavorite() {
+    document.addEventListener('click', async function (e) {
+      var el = e.target.closest('[data-fav]');
+      if (!el) return;
+      var id = parseInt(el.getAttribute('data-fav'));
+      if (!id) return;
+      var me = yz_getUser();
+      if (!me) { alert('请先登录后再收藏'); location.href = 'login.html'; return; }
+      var wasFav = el.classList.contains('yz_faved');
+      el.classList.add('yz_fav_toggling');
+      try {
+        if (wasFav) {
+          await yz_api_del('/api/favorite/' + id);
+          el.classList.remove('yz_faved');
+        } else {
+          await yz_api_post('/api/favorite', { post_id: id });
+          el.classList.add('yz_faved');
+        }
+      } catch (err) { console.error('[收藏]', err); }
+      finally { el.classList.remove('yz_fav_toggling'); }
+    });
+  }
+
+  /* 效果 4.6：收藏状态初始化（当前页面所有微博卡片） */
+  async function yzInitFavoriteState() {
+    var me = yz_getUser();
+    if (!me) return;
+    var cards = document.querySelectorAll('[data-fav]');
+    if (!cards.length) return;
+    var ids = [];
+    var map = {};
+    cards.forEach(function (el) {
+      var id = el.getAttribute('data-fav');
+      if (id && ids.indexOf(id) === -1) { ids.push(id); map[id] = el; }
+    });
+    /* 逐个查询收藏状态（接口支持批量的话后续可优化） */
+    for (var i = 0; i < ids.length; i++) {
+      try {
+        var data = await yz_api_get('/api/favorite/check/' + ids[i]);
+        if (data.favorited && map[ids[i]]) map[ids[i]].classList.add('yz_faved');
+      } catch (err) { /* 忽略单条失败 */ }
+    }
   }
 
   /* 效果 5：微博卡片展开/收起 */
@@ -202,10 +261,13 @@
     yzInitSearch();
     yzInitPublishModal();
     yzInitLike();
+    yzInitFavorite();
     yzInitPostCollapse();
     yzInitSmoothAnchor();
     yzInitTabs();
     yzInitLoginState();
+    /* 首页渲染完微博后调用收藏状态初始化 */
+    setTimeout(yzInitFavoriteState, 500);
   });
 
 })();
