@@ -308,3 +308,15 @@
 - POST /api/draft/publish/:id：从草稿发布微博（事务：发布成功后自动删除草稿）
   响应：code=0, msg=发布成功, data={ post_id }
 - 新增时间：2026-12-10
+
+---
+
+## 接口路径：/api/admin/*（修改：整体改为管理员守卫）
+- 修改内容：后台路由组中间件由 yangzihan_authRequired 升级为 yangzihan_adminRequired
+- 权限规则：
+  未登录或 Token 无效 → HTTP 401 { "code": 401, "msg": "未登录或登录已过期，请先登录", "data": null }
+  已登录但 role !== 'admin'（测试用户/普通用户）→ HTTP 403 { "code": 403, "msg": "无权限访问：仅管理员可进入后台", "data": null }
+  仅 role = 'admin' 的管理员账号可正常访问
+- 覆盖接口：/api/admin/stats、/api/admin/users、/api/admin/posts、/api/admin/comments、/api/admin/hot 及全部后台增删改接口
+- 配套测试：backend/yangzihan_test_admin_guard.js（node yangzihan_test_admin_guard.js，11 项断言）
+- 修改时间：2026-12-14

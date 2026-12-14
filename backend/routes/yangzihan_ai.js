@@ -47,7 +47,11 @@ router.post('/generate', async (req, res) => {
     const data = await resp.json();
     if (!resp.ok) {
       const msg = (data && data.error && data.error.message) || ('大模型接口返回 ' + resp.status);
-      return yangzihan_fail(res, '大模型调用失败: ' + msg);
+      let hint = '';
+      if (resp.status === 401) hint = '（密钥无效，请检查 backend/.env 中的 LLM_API_KEY）';
+      else if (resp.status === 402) hint = '（账户余额不足，请为该密钥充值或更换密钥）';
+      else if (resp.status === 429) hint = '（调用频率超限，请稍后再试）';
+      return yangzihan_fail(res, '大模型调用失败: ' + msg + hint);
     }
     const text = data && data.choices && data.choices[0] && data.choices[0].message
       ? data.choices[0].message.content.trim()

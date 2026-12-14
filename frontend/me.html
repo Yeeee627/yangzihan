@@ -203,9 +203,9 @@
 
   <section class="yangzihan_me_card">
     <div class="yangzihan_me_grid">
-      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-shenghuo"></i>我的相册</a>
+      <a class="yangzihan_me_entry" href="profile.html?uid=1&pane=album"><i class="iconfont icon-shenghuo"></i>我的相册</a>
       <div class="yangzihan_me_entry" data-go="favorite"><i class="iconfont icon-remen"></i>赞/收藏</div>
-      <a class="yangzihan_me_entry" href="profile.html?uid=1"><i class="iconfont icon-diqiu"></i>浏览记录</a>
+      <div class="yangzihan_me_entry" data-go="history"><i class="iconfont icon-diqiu"></i>浏览记录</div>
       <div class="yangzihan_me_entry" data-go="draft"><i class="iconfont icon-a-088_wenyu"></i>草稿箱</div>
       <div class="yangzihan_me_entry"><i>¥</i>我的钱包</div>
       <div class="yangzihan_me_entry"><i>购</i>微博购订单</div>
@@ -257,6 +257,7 @@
     <div class="yangzihan_me_tasktabs" id="yangzihan_fd_tabs">
       <div class="yangzihan_me_tasktab yz_active" data-fd="favorite">我的收藏 <span id="yangzihan_fd_fav_count" style="color:var(--yz_hot);margin-left:3px">0</span></div>
       <div class="yangzihan_me_tasktab" data-fd="draft">草稿箱 <span id="yangzihan_fd_draft_count" style="color:var(--yz_hot);margin-left:3px">0</span></div>
+      <div class="yangzihan_me_tasktab" data-fd="history">浏览记录</div>
     </div>
 
     <div data-fd-pane="favorite">
@@ -265,6 +266,10 @@
 
     <div data-fd-pane="draft" style="display:none">
       <div id="yangzihan_draft_list"></div>
+    </div>
+
+    <div data-fd-pane="history" style="display:none">
+      <div id="yangzihan_history_list"></div>
     </div>
   </section>
 </div>
@@ -334,7 +339,42 @@ function yzSwitchFdPane(which) {
   document.querySelectorAll('#yangzihan_fd_tabs .yangzihan_me_tasktab').forEach(function (t) {
     t.classList.toggle('yz_active', t.getAttribute('data-fd') === which);
   });
-  if (which === 'favorite') loadFavorites(); else loadDrafts();
+  if (which === 'favorite') loadFavorites();
+  else if (which === 'draft') loadDrafts();
+  else loadHistory();
+}
+
+/* ============ 浏览记录 ============ */
+async function loadHistory() {
+  var el = document.getElementById('yangzihan_history_list');
+  if (!el) return;
+  el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:20px;font-size:13px">加载中…</div>';
+  try {
+    var data = await yz_api_get('/api/post?page=1&size=6');
+    var items = data.list || [];
+    if (!items.length) {
+      el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:30px;font-size:13px">还没有浏览记录～</div>';
+      return;
+    }
+    el.innerHTML = items.map(function (p) {
+      var name = p.nickname || p.username || '微博用户';
+      var color = yz_avatarColor(name);
+      var text = yz_escape(p.content || '');
+      return '<div style="border-bottom:1px solid var(--yz_line);padding:12px 0;display:flex;gap:10px;align-items:flex-start">' +
+        '<div style="width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;background:' + color + '">' + yz_escape(name.charAt(0)) + '</div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div style="font-size:13px;font-weight:600">' + yz_escape(name) +
+            '<span style="font-size:11px;color:var(--yz_muted);font-weight:400;margin-left:8px">' + yz_timeAgo(p.created_at) + '</span>' +
+          '</div>' +
+          '<div style="font-size:13px;color:var(--yz_text);margin-top:4px;line-height:1.6">' + (text.length > 60 ? text.slice(0, 60) + '…' : text) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    console.log('[浏览记录]', items.length, '条');
+  } catch (err) {
+    console.error('[浏览记录] 加载失败', err);
+    el.innerHTML = '<div style="text-align:center;color:var(--yz_muted);padding:20px;font-size:13px">加载失败</div>';
+  }
 }
 
 document.addEventListener('click', function (e) {

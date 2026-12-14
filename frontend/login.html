@@ -128,8 +128,18 @@
 <script src="js/yangzihan_mobile.js"></script>
 <script>
 /* 姓名：杨紫涵 | 学号：24001010129 | 登录页脚本 */
-/* 已登录用户无需重复登录，直接跳回目标页或主页 */
-if (yz_getToken()) { location.replace(yz_getQuery('redirect') || 'index.html'); }
+/* 已登录用户无需重复登录，直接跳回目标页或主页；
+   带 ?switch=1 表示「切换账号」：先清除旧登录态，停留在登录表单，
+   否则普通用户想改登管理员会被直接弹回原页面。 */
+if (yz_getQuery('switch') === '1') {
+  if (typeof yz_clearAuth === 'function') { yz_clearAuth(); }
+  else {
+    localStorage.removeItem('yangzihan_token');
+    localStorage.removeItem('yangzihan_user');
+  }
+} else if (yz_getToken()) {
+  location.replace(yz_getQuery('redirect') || 'index.html');
+}
 
 var yangzihan_captchaCode = '';
 var yangzihan_canvas = document.getElementById('yangzihan_canvas');

@@ -73,7 +73,7 @@ var yangzihan_cases = [
   { name: 'AI 服务状态', method: 'GET', url: '/api/ai/status' },
   { name: '未登录访问后台（应拒绝）', method: 'GET', url: '/api/admin/stats', expect: 'fail' },
   { name: '评论列表', method: 'GET', url: '/api/comment?page=1&size=3' },
-  { name: '后台统计（带用户 Token）', method: 'GET', url: '/api/admin/stats', auth: true }
+  { name: '后台统计（普通用户应被拒绝）', method: 'GET', url: '/api/admin/stats', auth: true, expect: 'fail' }
 ];
 
 function yangzihan_addItem(item) {

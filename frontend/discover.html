@@ -60,21 +60,50 @@
   border-top: 1px solid var(--yz_line); font-size: 12px; color: var(--yz_muted);
 }
 .yangzihan_disc_more:hover { color: var(--yz_hot); }
+/* ===== 广告轮播图 ===== */
 .yangzihan_disc_ad {
-  position: relative; border-radius: 10px; overflow: hidden; margin-bottom: 12px;
-  height: 150px; display: flex; align-items: flex-end;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(120, 160, 255, .35), transparent 45%),
-    linear-gradient(115deg, #171b26, #24304a 55%, #1a2333);
-  cursor: pointer;
+  position: relative; border-radius: 10px; overflow: hidden;
+  margin-bottom: 12px; height: 150px; background: #171b26;
 }
-.yangzihan_disc_ad::after {
-  content: "广告"; position: absolute; top: 10px; right: 12px;
-  font-size: 10px; color: rgba(255,255,255,.45);
+.yangzihan_disc_slides {
+  display: flex; height: 100%;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.yangzihan_disc_ad div { padding: 16px 18px; position: relative; z-index: 1; }
-.yangzihan_disc_ad b { display: block; font-size: 18px; color: #fff; margin-bottom: 4px; }
-.yangzihan_disc_ad p { font-size: 11px; color: rgba(255,255,255,.65); }
+.yangzihan_disc_slide {
+  position: relative; flex: 0 0 100%; height: 100%; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 16px 18px; background-color: #171b26;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.yangzihan_disc_slide::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.68) 100%);
+}
+.yangzihan_disc_slide b { position: relative; z-index: 1; font-size: 18px; color: #fff; margin-bottom: 4px; }
+.yangzihan_disc_slide p { position: relative; z-index: 1; font-size: 11px; color: rgba(255, 255, 255, .75); }
+.yangzihan_ad_tag {
+  position: absolute; top: 10px; right: 12px; z-index: 2;
+  font-size: 10px; color: rgba(255, 255, 255, .45);
+}
+.yangzihan_ad_arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%; border: none;
+  background: rgba(0, 0, 0, .38); color: #fff; font-size: 18px; line-height: 1;
+  cursor: pointer; opacity: 0; transition: opacity 0.2s;
+}
+.yangzihan_disc_ad:hover .yangzihan_ad_arrow { opacity: 1; }
+.yangzihan_ad_arrow.prev { left: 10px; }
+.yangzihan_ad_arrow.next { right: 10px; }
+.yangzihan_ad_arrow:hover { background: rgba(0, 0, 0, .6); }
+.yangzihan_ad_dots {
+  position: absolute; right: 14px; bottom: 12px; z-index: 3;
+  display: flex; gap: 6px;
+}
+.yangzihan_ad_dot {
+  width: 6px; height: 6px; border-radius: 3px;
+  background: rgba(255, 255, 255, .35); cursor: pointer; transition: all 0.25s;
+}
+.yangzihan_ad_dot.yz_active { width: 16px; background: #fff; }
 .yangzihan_disc_tabs {
   display: flex; align-items: center; gap: 26px;
   border-bottom: 1px solid var(--yz_line); margin-bottom: 6px; padding: 0 2px;
@@ -121,6 +150,9 @@
   .yangzihan_disc_hotitem { font-size: 12px; }
   .yangzihan_disc_tabs { gap: 20px; overflow-x: auto; }
   .yangzihan_disc_pimgs img { height: 120px; }
+  .yangzihan_disc_ad { height: 120px; }
+  .yangzihan_disc_slide b { font-size: 16px; }
+  .yangzihan_ad_arrow { display: none; }
 }
 </style>
 </head>
@@ -166,11 +198,25 @@
     <a class="yangzihan_disc_more" href="hot.html">更多热搜 &gt;</a>
   </section>
 
-  <div class="yangzihan_disc_ad">
-    <div>
-      <b>东风日产 NX7 正式上市</b>
-      <p>新车发布 · 微博汽车带你看现场</p>
+  <div class="yangzihan_disc_ad" id="yangzihan_disc_ad">
+    <div class="yangzihan_disc_slides" id="yangzihan_ad_slides">
+      <div class="yangzihan_disc_slide" style="background-image:url('images/yz_ad_1.jpg')" data-link="hot.html">
+        <b>2026 微博年度推荐</b>
+        <p>年度盘点 · 见证每一个高光时刻</p>
+      </div>
+      <div class="yangzihan_disc_slide" style="background-image:url('images/yz_ad_2.jpg')" data-link="hot.html">
+        <b>东风日产 NX8 全新上市</b>
+        <p>新车发布 · 微博汽车带你看现场</p>
+      </div>
+      <div class="yangzihan_disc_slide" style="background-image:url('images/yz_ad_3.jpg')" data-link="hot.html">
+        <b>HUAWEI Mate80 Pro Max 风驰版</b>
+        <p>实力破圈 · 微博数码首发直播</p>
+      </div>
     </div>
+    <span class="yangzihan_ad_tag">广告</span>
+    <button class="yangzihan_ad_arrow prev" id="yangzihan_ad_prev" type="button" aria-label="上一张">‹</button>
+    <button class="yangzihan_ad_arrow next" id="yangzihan_ad_next" type="button" aria-label="下一张">›</button>
+    <div class="yangzihan_ad_dots" id="yangzihan_ad_dots"></div>
   </div>
 
   <div class="yangzihan_disc_tabs" id="yangzihan_disc_tabs">
@@ -295,6 +341,79 @@ document.getElementById('yangzihan_disc_tabs').addEventListener('click', functio
   tab.classList.add('yz_active');
   loadDiscoverFeed(tab.getAttribute('data-key'));
 });
+
+/* ===== 广告轮播图 ===== */
+(function yangzihan_initAdCarousel() {
+  var bar = document.getElementById('yangzihan_disc_ad');
+  var track = document.getElementById('yangzihan_ad_slides');
+  var dotsBox = document.getElementById('yangzihan_ad_dots');
+  if (!bar || !track) return;
+
+  var total = track.children.length;
+  var index = 0;
+  var timer = null;
+
+  /* 生成圆点指示器 */
+  for (var i = 0; i < total; i++) {
+    var dot = document.createElement('span');
+    dot.className = 'yangzihan_ad_dot' + (i === 0 ? ' yz_active' : '');
+    dot.setAttribute('data-i', i);
+    dotsBox.appendChild(dot);
+  }
+  var dots = dotsBox.querySelectorAll('.yangzihan_ad_dot');
+
+  function go(i) {
+    index = (i + total) % total;
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('yz_active', k === index);
+    }
+  }
+  function start() {
+    stop();
+    timer = setInterval(function () { go(index + 1); }, 4000);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  document.getElementById('yangzihan_ad_prev').addEventListener('click', function () {
+    go(index - 1); start();
+  });
+  document.getElementById('yangzihan_ad_next').addEventListener('click', function () {
+    go(index + 1); start();
+  });
+  dotsBox.addEventListener('click', function (e) {
+    var d = e.target.closest('.yangzihan_ad_dot');
+    if (!d) return;
+    go(Number(d.getAttribute('data-i')));
+    start();
+  });
+
+  /* 鼠标悬停暂停，移出继续 */
+  bar.addEventListener('mouseenter', stop);
+  bar.addEventListener('mouseleave', start);
+
+  /* 点击广告跳转 */
+  track.addEventListener('click', function (e) {
+    var s = e.target.closest('.yangzihan_disc_slide');
+    if (s && s.getAttribute('data-link')) location.href = s.getAttribute('data-link');
+  });
+
+  /* 手机端左右滑动 */
+  var startX = 0;
+  bar.addEventListener('touchstart', function (e) {
+    startX = e.touches[0].clientX; stop();
+  }, { passive: true });
+  bar.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    start();
+  });
+
+  console.log('[发现] 广告轮播已启动，共 ' + total + ' 张');
+  start();
+})();
 
 loadDiscoverHot();
 loadDiscoverFeed('热点');

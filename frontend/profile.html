@@ -384,6 +384,40 @@ async function loadUserPosts() {
   }
 }
 
+/* 视频页签：用图文内容填充（带封面与播放角标） */
+async function yangzihan_loadVideos(el) {
+  el.innerHTML = '<div class="yz_skeleton" style="height:100px;margin-bottom:10px"></div>';
+  try {
+    var data = await yz_api_get('/api/article?size=8');
+    var items = data.list || (Array.isArray(data) ? data : []);
+    if (!items.length) { el.innerHTML = '<div class="yz_empty">暂无视频</div>'; return; }
+    el.innerHTML = items.map(function (a) {
+      var author = a.author || '微博用户';
+      return '<div class="yz_feed_post">' +
+        '<div class="yz_feed_head">' +
+          '<div class="yz_feed_avatar" style="background:' + yz_avatarColor(author) + '">' + yz_escape(author.charAt(0)) + '</div>' +
+          '<div class="yz_feed_meta">' +
+            '<div class="yz_feed_namerow"><span class="yz_feed_name">' + yz_escape(author) + '</span>' +
+            '<span class="yz_feed_super">视频</span></div>' +
+            '<div class="yz_feed_time">' + yz_timeAgo(a.created_at) + ' 来自 微博视频号</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="yz_feed_text" style="font-weight:600">' + yz_escape(a.title || '') + '</div>' +
+        (a.cover ? '<a class="yz_feed_cover" href="article_detail.html?id=' + a.id + '">' +
+          '<img src="' + a.cover + '" alt="' + yz_escape(a.title || '') + '">' +
+          '<span class="yz_feed_play">▶</span></a>' : '') +
+        '<div class="yz_feed_actions">' +
+          '<span class="yz_feed_action"><i class="iconfont icon-remen"></i><b>' + yz_num(a.likes || 0) + '</b></span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    console.log('[个人主页] 视频', items.length, '条');
+  } catch (err) {
+    console.error(err);
+    el.innerHTML = '<div class="yz_empty">加载失败</div>';
+  }
+}
+
 /* 页签切换 */
 document.getElementById('yangzihan_pf_tabs').addEventListener('click', function (e) {
   var tab = e.target.closest('.yangzihan_pf_tab');
@@ -405,7 +439,7 @@ document.getElementById('yangzihan_pf_tabs').addEventListener('click', function 
     if (pane === 'pick') {
       postsEl.innerHTML = yangzihan_posts.slice(0, 3).map(renderPost).join('') || '<div class="yz_empty">暂无内容</div>';
     } else if (pane === 'video') {
-      postsEl.innerHTML = '<div class="yz_empty">暂无视频</div>';
+      yangzihan_loadVideos(postsEl);
     } else {
       postsEl.innerHTML = yangzihan_posts.map(renderPost).join('');
     }
@@ -468,6 +502,14 @@ document.addEventListener('click', function (e) {
 loadProfile();
 loadUserPosts();
 loadPeople();
+
+/* 支持从「我的」快捷入口直接定位页签：profile.html?uid=1&pane=album */
+(function () {
+  var pane = yz_getQuery('pane');
+  if (!pane) return;
+  var tab = document.querySelector('.yangzihan_pf_tab[data-pane="' + pane + '"]');
+  if (tab) tab.click();
+})();
 </script>
 </body>
 </html>

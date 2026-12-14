@@ -3,10 +3,11 @@ const express = require('express');
 const { yangzihan_getPool } = require('../config/db');
 const { yangzihan_success, yangzihan_fail } = require('../utils/yangzihan_response');
 const { yangzihan_hashPassword } = require('../utils/yangzihan_auth');
-const { yangzihan_authRequired } = require('../middleware/yangzihan_auth');
+const { yangzihan_adminRequired } = require('../middleware/yangzihan_auth');
 
 const router = express.Router();
-router.use(yangzihan_authRequired);
+/* 整个后台路由组统一走管理员守卫：普通用户 / 未登录用户一律拒绝 */
+router.use(yangzihan_adminRequired);
 
 function yangzihan_pageParams(req) {
   const page = Math.max(1, parseInt(req.query.page) || 1);
